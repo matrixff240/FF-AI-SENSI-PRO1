@@ -107,6 +107,7 @@
     }
 
     .get-started-btn:active { transform: scale(0.97); }
+    .get-started-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .owner-credit {
       font-family: 'Orbitron', sans-serif;
@@ -147,6 +148,19 @@
 
     .app-header h1 span { color: var(--primary-red); }
     .app-header p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .admin-top-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+    }
 
     .tab-section {
       display: none;
@@ -465,6 +479,19 @@
       justify-content: center;
     }
 
+    .admin-del-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #ef4444;
+      color: #ff6b6b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
     /* HUD Gallery Cards */
     .hud-card {
       background: var(--card-bg);
@@ -484,6 +511,9 @@
 
     .hud-card-body {
       padding: 12px 14px;
+    }
+
+    .hud-card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -493,12 +523,55 @@
     .hud-desc-text {
       font-size: 12px;
       color: #d1d5db;
-      margin-top: 6px;
+      margin-top: 8px;
       line-height: 1.45;
       background: #0d0d11;
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 8px;
       border-left: 2px solid var(--primary-red);
+    }
+
+    .hud-btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .hud-copy-btn {
+      flex: 1;
+      padding: 10px 12px;
+      background: linear-gradient(135deg, rgba(229, 37, 33, 0.25), rgba(168, 16, 13, 0.35));
+      border: 1px solid var(--primary-red);
+      border-radius: 10px;
+      color: #ffffff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .hud-copy-btn:active {
+      background: var(--primary-red);
+      transform: scale(0.98);
+    }
+
+    .hud-admin-del-btn {
+      padding: 10px 13px;
+      background: #dc2626;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .hud-tag {
@@ -894,6 +967,7 @@
     <header class="app-header">
       <h1>JOD. <span>MATRIX</span></h1>
       <p>Custom Sensi Calculator &amp; 115+ Verified Devices</p>
+      <div id="adminActiveBadge" class="admin-top-pill hidden">🛡️ ADMIN MODE ACTIVE</div>
     </header>
 
     <!-- TAB 1: SENSI (CALCULATOR + ALL DEVICES) -->
@@ -1111,9 +1185,10 @@
       </div>
     </section>
 
-    <!-- TAB 4: SECRET SENSI (RAZORPAY PREMIUM) -->
+    <!-- TAB 4: SECRET SENSI (RAZORPAY PREMIUM + ADMIN DIRECT UNLOCK) -->
     <section id="tab-secret" class="tab-section">
-      <div class="premium-box">
+      <!-- Locked View (Default Users) -->
+      <div id="secretLockedView" class="premium-box">
         <div class="lock-circle"><i class="fa-solid fa-lock"></i></div>
         <h2>PREMIUM CONTENT LOCKED</h2>
         <p>Unlock Secret Sensi profiles, Matrix AI Coaching &amp; VIP pro settings securely via Razorpay.</p>
@@ -1124,6 +1199,22 @@
         <a href="https://rzp.io/rzp/r3y61Za" target="_blank" class="rzp-btn gold-plan">
           UNLOCK 3 PROFILES + AI COACH — ₹15
         </a>
+      </div>
+
+      <!-- Unlocked VIP / Admin View -->
+      <div id="secretUnlockedView" class="premium-box hidden" style="border-color: var(--gold);">
+        <div class="lock-circle" style="background: rgba(245, 176, 65, 0.2); color: var(--gold);"><i class="fa-solid fa-crown"></i></div>
+        <h2 style="color: var(--gold);">VIP SECRET SENSI UNLOCKED</h2>
+        <p style="margin-bottom: 12px;">Admin / VIP Direct Access Active</p>
+        <div style="text-align:left; background:#0d0d11; padding:12px; border-radius:12px; border:1px solid #2d2d39;">
+          <div class="sensi-stat"><span>General (Tournament Drag)</span><span>199</span></div>
+          <div class="sensi-stat"><span>Red Dot (Zero Recoil)</span><span>195</span></div>
+          <div class="sensi-stat"><span>2X Scope</span><span>190</span></div>
+          <div class="sensi-stat"><span>4X Scope</span><span>186</span></div>
+          <div class="sensi-stat"><span>Sniper Scope (Quick AWM)</span><span>166</span></div>
+          <div class="sensi-stat"><span>Fire Button Size</span><span>43%</span></div>
+          <div class="sensi-stat" style="border:none;"><span>Secret Pro DPI</span><span>535</span></div>
+        </div>
       </div>
 
       <div class="benefit-item">
@@ -1146,6 +1237,18 @@
     <!-- TAB 5: SETTINGS -->
     <section id="tab-settings" class="tab-section">
       <div class="settings-group">
+        <!-- Admin Control Panel Row -->
+        <div class="setting-row" onclick="openAdminModal()" style="border-color: rgba(16, 185, 129, 0.4);">
+          <div class="setting-left">
+            <div class="setting-icon green"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="setting-text">
+              <h4 id="adminRowTitle">Admin Control Login</h4>
+              <p id="adminRowSub">Delete posts &amp; unlock VIP access</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
+        </div>
+
         <div class="setting-row" onclick="openSignInModal()">
           <div class="setting-left">
             <div class="setting-icon"><i class="fa-solid fa-user"></i></div>
@@ -1226,7 +1329,7 @@
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
         </div>
 
-        <div class="setting-row" onclick="showToast('You are on the latest version (v1.8)!')">
+        <div class="setting-row" onclick="showToast('You are on the latest version (v1.9)!')">
           <div class="setting-left">
             <div class="setting-icon"><i class="fa-solid fa-rotate"></i></div>
             <div class="setting-text">
@@ -1265,7 +1368,7 @@
   </div>
 
   <!-- ================= MODALS ================= -->
-  <!-- 0. Welcome YouTube + Instagram Social Links Popup (Opens on Get Started) -->
+  <!-- 0. Welcome YouTube + Instagram Social Links Popup -->
   <div class="modal-overlay" id="socialPopupModal">
     <div class="modal-card" style="text-align:center; border-color: var(--primary-red);">
       <div class="modal-header">
@@ -1333,7 +1436,7 @@
     </div>
   </div>
 
-  <!-- 3. Upload Custom HUD Modal (2/3/4/5 Finger + Description) -->
+  <!-- 3. Upload Custom HUD Modal (Cloudinary Cloud Upload) -->
   <div class="modal-overlay" id="hudModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1350,21 +1453,22 @@
       </select>
 
       <input type="text" id="hudPlayerName" class="calc-input" style="margin-bottom:10px;" placeholder="Your Player Name (e.g. JOD MATRIX)">
-      <input type="text" id="hudDeviceName" class="calc-input" style="margin-bottom:10px;" placeholder="Device & HUD Code (Optional)">
+      <input type="text" id="hudDeviceName" class="calc-input" style="margin-bottom:10px;" placeholder="Device Name (e.g. Vivo T4 Ultra)">
+      <input type="text" id="hudShareCode" class="calc-input" style="margin-bottom:10px;" placeholder="Paste FF HUD Code (1-Click Copy ke liye)">
 
       <label class="field-label">HUD Description (Kitne Finger &amp; Kaise Use Karein)</label>
-      <textarea id="hudDescription" rows="3" class="calc-input" style="margin-bottom:10px; resize:none;" placeholder="e.g. Yeh 4-Finger Claw HUD fast gloo wall aur one-tap ke liye best hai. Left index se jump aur crouch control hota hai..."></textarea>
+      <textarea id="hudDescription" rows="3" class="calc-input" style="margin-bottom:10px; resize:none;" placeholder="e.g. Yeh 4-Finger Claw HUD fast gloo wall aur one-tap ke liye best hai..."></textarea>
 
       <label class="field-label">Select Custom HUD Screenshot</label>
       <input type="file" id="hudPhotoInput" accept="image/*" class="calc-input" style="margin-bottom:10px;" onchange="previewHudPhoto(this)">
 
       <img id="hudPreviewImg" class="hidden" style="width:100%; max-height:170px; object-fit:cover; border-radius:10px; border:1px solid #32323e; margin-bottom:10px;" />
 
-      <button class="get-started-btn" style="padding:12px; font-size:13px;" onclick="submitCustomHud()">PUBLISH CUSTOM HUD</button>
+      <button id="publishHudBtn" class="get-started-btn" style="padding:12px; font-size:13px;" onclick="submitCustomHud()">PUBLISH CUSTOM HUD</button>
     </div>
   </div>
 
-  <!-- 4. Firebase Sign In / Sign Up Modal (Google + Apple + Email) -->
+  <!-- 4. Firebase Sign In / Sign Up Modal -->
   <div class="modal-overlay" id="signInModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1439,9 +1543,60 @@
     </div>
   </div>
 
+  <!-- 7. Admin Login & Control Modal -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="color:#10b981;">ADMIN DASHBOARD</h3>
+        <button class="close-modal" onclick="closeModal('adminModal')">&times;</button>
+      </div>
+
+      <!-- Admin Login Form UI -->
+      <div id="adminLoginView">
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.5;">
+          Firebase Admin Email aur Password se login karke aap koi bhi HUD ya Sensi post delete kar sakte hain aur Secret VIP Sensi seedha unlock kar sakte hain.
+        </p>
+        <input type="email" id="adminIdInput" class="calc-input" style="margin-bottom:10px;" placeholder="Admin Email">
+        <input type="password" id="adminPassInput" class="calc-input" style="margin-bottom:12px;" placeholder="Admin Password">
+        <button type="button" class="get-started-btn" style="padding:12px; font-size:13px;" onclick="submitAdminLogin()">LOGIN AS ADMIN</button>
+      </div>
+
+      <!-- Admin Active Controls UI -->
+      <div id="adminActiveView" class="hidden">
+        <div class="auto-badge" style="margin-bottom:14px;">
+          ✅ Admin Logged In: Players tab me har post par Delete button chalu ho gaya hai.
+        </div>
+
+        <div class="setting-row" style="margin-bottom:12px;">
+          <div class="setting-text">
+            <h4>Secret Sensi VIP Unlock</h4>
+            <p>Apne liye Secret Sensi tab unlock/lock karein</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="adminVipToggle" onchange="toggleAdminVip(this)">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <button type="button" class="secondary-btn" style="border-color:var(--primary-red); color:#ff6b6b;" onclick="logoutAdmin()">LOGOUT ADMIN</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast"></div>
 
   <script>
+    // ==========================================
+    // CLOUDINARY CONFIG
+    // ==========================================
+    const CLOUDINARY_CLOUD_NAME = "kem3besd";
+    const CLOUDINARY_UPLOAD_PRESET = "FF AI SENSI PRO";
+
+    // Admin State
+    let isAdminLoggedIn = false;
+    let isAdminVipActive = false;
+    let currentHudFilter = 'ALL';
+
     // ==========================================
     // 115+ VERIFIED MULTI-BRAND PHONE DATABASE
     // ==========================================
@@ -1585,12 +1740,40 @@
     let isCalcManual = false;
     let lastGeneratedCalc = null;
     let isSignUpMode = false;
-    let pendingHudBase64 = "";
+    let pendingHudFile = null;
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopyText(text, successMsg);
+        });
+      } else {
+        fallbackCopyText(text, successMsg);
+      }
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Copy failed!");
+      }
+      document.body.removeChild(ta);
+    }
 
     function enterApp() {
       document.getElementById('splash-screen').classList.add('hidden');
       document.getElementById('app-container').classList.add('active');
-      // Open YouTube & Instagram Popup immediately on Get Started
       openSocialPopup();
     }
 
@@ -1783,8 +1966,7 @@
         `General: ${s.gen} | Red Dot: ${s.red}\n` +
         `2X: ${s.s2x} | 4X: ${s.s4x} | Sniper: ${s.sniper}\n` +
         `Fire Button: ${s.fire} | DPI: ${s.dpi}`;
-      navigator.clipboard?.writeText(text);
-      showToast("Copied to clipboard!");
+      copyTextToClipboard(text, "Copied to clipboard!");
     }
 
     function saveCalcResult() {
@@ -1882,21 +2064,32 @@
     }
 
     let communitySensi = JSON.parse(localStorage.getItem('jod_community_sensi')) || [
-      { name: "JOD MATRIX OFFICIAL", author: "JOD. MATRIX", device: "Vivo T4 Ultra", gen: 196, red: 189, s2x: 184, s4x: 178, sniper: 150, free: 165, fire: "43%", dpi: 530 },
-      { name: "WHITE 444 DRAG", author: "Uday Kumar", device: "All Devices", gen: 198, red: 192, s2x: 186, s4x: 180, sniper: 152, free: 168, fire: "42%", dpi: 540 },
-      { name: "RAISTAR ONE TAP", author: "Anand Chauhan", device: "iQOO 12 5G", gen: 197, red: 191, s2x: 185, s4x: 179, sniper: 148, free: 164, fire: "43%", dpi: 520 }
+      { id: 1, name: "JOD MATRIX OFFICIAL", author: "JOD. MATRIX", device: "Vivo T4 Ultra", gen: 196, red: 189, s2x: 184, s4x: 178, sniper: 150, free: 165, fire: "43%", dpi: 530 },
+      { id: 2, name: "WHITE 444 DRAG", author: "Uday Kumar", device: "All Devices", gen: 198, red: 192, s2x: 186, s4x: 180, sniper: 152, free: 168, fire: "42%", dpi: 540 },
+      { id: 3, name: "RAISTAR ONE TAP", author: "Anand Chauhan", device: "iQOO 12 5G", gen: 197, red: 191, s2x: 185, s4x: 179, sniper: 148, free: 164, fire: "43%", dpi: 520 }
     ];
 
     function renderCommunity() {
-      document.getElementById('communityList').innerHTML = communitySensi.map(c => `
+      document.getElementById('communityList').innerHTML = communitySensi.map((c, idx) => `
         <div class="player-sensi-card" onclick='openModalWithData("${c.name}", ${JSON.stringify(c)})'>
           <div>
             <h4>${c.name}</h4>
             <p>by ${c.author} • ${c.device || 'Mobile'}</p>
           </div>
-          <div class="fire-badge"><i class="fa-solid fa-fire"></i></div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div class="fire-badge"><i class="fa-solid fa-fire"></i></div>
+            ${isAdminLoggedIn ? `<button type="button" class="admin-del-icon" onclick="event.stopPropagation(); deleteCommunitySensi(${idx})"><i class="fa-solid fa-trash"></i></button>` : ''}
+          </div>
         </div>
       `).join('');
+    }
+
+    function deleteCommunitySensi(idx) {
+      if (!isAdminLoggedIn) return;
+      communitySensi.splice(idx, 1);
+      localStorage.setItem('jod_community_sensi', JSON.stringify(communitySensi));
+      renderCommunity();
+      showToast("🗑️ Sensi post deleted!");
     }
 
     function submitUserSensi() {
@@ -1912,19 +2105,21 @@
 
       if (!title || !author) { showToast("Please enter Title and Your Name!"); return; }
 
-      communitySensi.unshift({ name: title.toUpperCase(), author, device, gen, red, s2x, s4x, sniper: 145, free: 160, fire, dpi });
+      communitySensi.unshift({ id: Date.now(), name: title.toUpperCase(), author, device, gen, red, s2x, s4x, sniper: 145, free: 160, fire, dpi });
       localStorage.setItem('jod_community_sensi', JSON.stringify(communitySensi));
       renderCommunity();
       closeModal('uploadModal');
       showToast("Your Sensi is now live!");
     }
 
-    // Custom HUD Gallery & Photo Upload (with Description)
+    // Custom HUD Gallery & Cloudinary Photo Upload
     let customHuds = JSON.parse(localStorage.getItem('jod_custom_huds')) || [
       {
+        id: 101,
         finger: "5-Finger Claw",
         player: "JOD MATRIX",
         device: "Vivo T4 Ultra",
+        code: "#FFHUD-JOD-5F-9300",
         desc: "5-Finger Claw pro sniper + fast gloo wall setup. Quick weapon switch aur crouch top-left fingers par set hai.",
         img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80"
       }
@@ -1933,37 +2128,92 @@
     function previewHudPhoto(input) {
       const file = input.files && input.files[0];
       if (!file) return;
+      pendingHudFile = file;
       const reader = new FileReader();
       reader.onload = function(e) {
-        pendingHudBase64 = e.target.result;
         const img = document.getElementById('hudPreviewImg');
-        img.src = pendingHudBase64;
+        img.src = e.target.result;
         img.classList.remove('hidden');
       };
       reader.readAsDataURL(file);
     }
 
-    function submitCustomHud() {
+    async function submitCustomHud() {
       const finger = document.getElementById('hudFingerType').value;
       const player = document.getElementById('hudPlayerName').value.trim();
       const device = document.getElementById('hudDeviceName').value.trim() || "Custom Mobile Layout";
+      const code = document.getElementById('hudShareCode').value.trim();
       const desc = document.getElementById('hudDescription').value.trim() || `${finger} custom HUD layout for smooth movement and fast reaction.`;
+      const btn = document.getElementById('publishHudBtn');
 
       if (!player) { showToast("Enter your Player Name!"); return; }
-      if (!pendingHudBase64) { showToast("Please select a Custom HUD photo!"); return; }
+      if (!pendingHudFile) { showToast("Please select a Custom HUD photo!"); return; }
 
-      customHuds.unshift({ finger, player, device, desc, img: pendingHudBase64 });
+      btn.disabled = true;
+      btn.innerText = "UPLOADING TO CLOUDINARY...";
+
+      try {
+        const formData = new FormData();
+        formData.append("file", pendingHudFile);
+        formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+        formData.append("folder", "ff_custom_huds");
+
+        const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+          method: "POST",
+          body: formData
+        });
+        const data = await res.json();
+
+        if (!data.secure_url) {
+          throw new Error(data.error?.message || "Cloudinary upload failed! Check ff_hud_preset.");
+        }
+
+        customHuds.unshift({
+          id: Date.now(),
+          finger,
+          player,
+          device,
+          code,
+          desc,
+          img: data.secure_url
+        });
+
+        localStorage.setItem('jod_custom_huds', JSON.stringify(customHuds));
+        pendingHudFile = null;
+        document.getElementById('hudPreviewImg').classList.add('hidden');
+        document.getElementById('hudPhotoInput').value = "";
+        document.getElementById('hudShareCode').value = "";
+        document.getElementById('hudDescription').value = "";
+        renderCustomHuds(currentHudFilter);
+        closeModal('hudModal');
+        showToast(`✅ ${finger} HUD Uploaded to Cloud!`);
+      } catch (err) {
+        showToast("❌ " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "PUBLISH CUSTOM HUD";
+      }
+    }
+
+    function deleteCustomHud(hudId) {
+      if (!isAdminLoggedIn) return;
+      customHuds = customHuds.filter(h => h.id !== hudId);
       localStorage.setItem('jod_custom_huds', JSON.stringify(customHuds));
-      pendingHudBase64 = "";
-      document.getElementById('hudPreviewImg').classList.add('hidden');
-      document.getElementById('hudPhotoInput').value = "";
-      document.getElementById('hudDescription').value = "";
-      renderCustomHuds('ALL');
-      closeModal('hudModal');
-      showToast(`${finger} HUD Uploaded!`);
+      renderCustomHuds(currentHudFilter);
+      showToast("🗑️ Custom HUD deleted!");
+    }
+
+    function copyHudCodeByIndex(idx) {
+      const item = window._visibleHuds && window._visibleHuds[idx];
+      if (!item || !item.code) {
+        showToast("Is HUD ka code nahi dala gaya hai!");
+        return;
+      }
+      copyTextToClipboard(item.code, "HUD Code Copied: " + item.code);
     }
 
     function filterHuds(fingerType, chipEl) {
+      currentHudFilter = fingerType;
       document.querySelectorAll('.finger-chip').forEach(c => c.classList.remove('active'));
       chipEl.classList.add('active');
       renderCustomHuds(fingerType);
@@ -1971,21 +2221,36 @@
 
     function renderCustomHuds(filterType = 'ALL') {
       const list = filterType === 'ALL' ? customHuds : customHuds.filter(h => h.finger === filterType);
+      window._visibleHuds = list;
       const container = document.getElementById('hudGalleryList');
       if (list.length === 0) {
         container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:12px; padding:20px;">No ${filterType} HUD uploaded yet. Be the first!</p>`;
         return;
       }
-      container.innerHTML = list.map(h => `
+      container.innerHTML = list.map((h, idx) => `
         <div class="hud-card">
           <img src="${h.img}" alt="${h.finger}">
           <div class="hud-card-body">
-            <div style="flex:1;">
-              <h4 style="font-size:14px;">${h.player}</h4>
-              <p style="font-size:11px; color:var(--text-muted);">${h.device}</p>
-              ${h.desc ? `<div class="hud-desc-text">${h.desc}</div>` : ''}
+            <div class="hud-card-top">
+              <div>
+                <h4 style="font-size:14px;">${h.player}</h4>
+                <p style="font-size:11px; color:var(--text-muted);">${h.device}</p>
+              </div>
+              <span class="hud-tag">${h.finger}</span>
             </div>
-            <span class="hud-tag">${h.finger}</span>
+            ${h.desc ? `<div class="hud-desc-text">${h.desc}</div>` : ''}
+            <div class="hud-btn-row">
+              ${h.code ? `
+                <button type="button" class="hud-copy-btn" onclick="copyHudCodeByIndex(${idx})">
+                  <i class="fa-regular fa-copy"></i> COPY HUD CODE: ${h.code}
+                </button>
+              ` : '<div style="flex:1;"></div>'}
+              ${isAdminLoggedIn ? `
+                <button type="button" class="hud-admin-del-btn" onclick="deleteCustomHud(${h.id})">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              ` : ''}
+            </div>
           </div>
         </div>
       `).join('');
@@ -2012,8 +2277,85 @@
       const s4x = document.getElementById('s4x').innerText;
       const btn = document.getElementById('sBtn').innerText;
       const dpi = document.getElementById('sDpi').innerText;
-      navigator.clipboard?.writeText(`🔥 JOD. MATRIX (${name})\nGeneral: ${gen} | Red Dot: ${red}\n2X: ${s2x} | 4X: ${s4x}\nFire Button: ${btn} | DPI: ${dpi}`);
-      showToast("Sensitivity copied!");
+      copyTextToClipboard(`🔥 JOD. MATRIX (${name})\nGeneral: ${gen} | Red Dot: ${red}\n2X: ${s2x} | 4X: ${s4x}\nFire Button: ${btn} | DPI: ${dpi}`, "Sensitivity copied!");
+    }
+
+    // ==========================================
+    // ADMIN UI CONTROLS
+    // ==========================================
+    function openAdminModal() {
+      syncAdminUI();
+      document.getElementById('adminModal').classList.add('open');
+    }
+
+    function submitAdminLogin() {
+      const email = document.getElementById('adminIdInput').value.trim();
+      const pass = document.getElementById('adminPassInput').value.trim();
+
+      if (!email || !pass) {
+        showToast("Enter Firebase Admin Email & Password!");
+        return;
+      }
+
+      if (window._fbAdminLogin) {
+        window._fbAdminLogin(email, pass);
+      } else {
+        showToast("Connect Firebase Auth to verify Admin!");
+      }
+    }
+
+    function toggleAdminVip(checkbox) {
+      isAdminVipActive = checkbox.checked;
+      syncAdminUI();
+      showToast(isAdminVipActive ? "👑 VIP Secret Sensi Unlocked!" : "VIP Locked");
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      isAdminVipActive = false;
+      localStorage.removeItem('jod_user_session');
+      if (window._fbLogout) window._fbLogout();
+      syncAdminUI();
+      syncAuthUI();
+      closeModal('adminModal');
+      showToast("Admin Logged Out");
+    }
+
+    function syncAdminUI() {
+      const topBadge = document.getElementById('adminActiveBadge');
+      const rowTitle = document.getElementById('adminRowTitle');
+      const rowSub = document.getElementById('adminRowSub');
+      const loginView = document.getElementById('adminLoginView');
+      const activeView = document.getElementById('adminActiveView');
+      const vipToggle = document.getElementById('adminVipToggle');
+      const secretLocked = document.getElementById('secretLockedView');
+      const secretUnlocked = document.getElementById('secretUnlockedView');
+
+      if (isAdminLoggedIn) {
+        topBadge.classList.remove('hidden');
+        rowTitle.innerText = "Admin Dashboard (Active)";
+        rowSub.innerText = "Manage post deletions & VIP access";
+        loginView.classList.add('hidden');
+        activeView.classList.remove('hidden');
+        if (vipToggle) vipToggle.checked = isAdminVipActive;
+      } else {
+        topBadge.classList.add('hidden');
+        rowTitle.innerText = "Admin Control Login";
+        rowSub.innerText = "Delete posts & unlock VIP access";
+        loginView.classList.remove('hidden');
+        activeView.classList.add('hidden');
+      }
+
+      if (isAdminLoggedIn && isAdminVipActive) {
+        secretLocked.classList.add('hidden');
+        secretUnlocked.classList.remove('hidden');
+      } else {
+        secretLocked.classList.remove('hidden');
+        secretUnlocked.classList.add('hidden');
+      }
+
+      renderCommunity();
+      renderCustomHuds(currentHudFilter);
     }
 
     // ==========================================
@@ -2066,8 +2408,11 @@
     }
 
     function logoutFirebaseAccount() {
+      isAdminLoggedIn = false;
+      isAdminVipActive = false;
       localStorage.removeItem('jod_user_session');
       if (window._fbLogout) window._fbLogout();
+      syncAdminUI();
       syncAuthUI();
       closeModal('signInModal');
       showToast("Signed out!");
@@ -2122,8 +2467,7 @@
     filterCalcPhones();
     renderDevices(PHONE_DATABASE);
     renderBrazil();
-    renderCommunity();
-    renderCustomHuds('ALL');
+    syncAdminUI();
     syncAuthUI();
   </script>
 
@@ -2157,7 +2501,19 @@
     const analytics = getAnalytics(app);
     const auth = getAuth(app);
 
-    onAuthStateChanged(auth, (user) => {
+    const ADMIN_EMAIL = "rajputns016@gmail.com";
+
+    async function verifyAdminClaim(user) {
+      if (!user) return false;
+      try {
+        const tokenResult = await user.getIdTokenResult(true);
+        return tokenResult.claims?.admin === true || user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+      } catch (e) {
+        return user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+      }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
       if (user) {
         const providerId = user.providerData[0]?.providerId || "Firebase";
         localStorage.setItem('jod_user_session', JSON.stringify({
@@ -2166,6 +2522,12 @@
           provider: providerId.includes("google") ? "Google" : (providerId.includes("apple") ? "Apple" : "Email")
         }));
         syncAuthUI();
+
+        if (await verifyAdminClaim(user)) {
+          isAdminLoggedIn = true;
+          isAdminVipActive = true;
+          syncAdminUI();
+        }
       }
     });
 
@@ -2182,6 +2544,13 @@
           provider: providerName
         }));
         syncAuthUI();
+
+        if (await verifyAdminClaim(u)) {
+          isAdminLoggedIn = true;
+          isAdminVipActive = true;
+          syncAdminUI();
+        }
+
         closeModal('signInModal');
         showToast("Signed in with " + providerName + "!");
       } catch (err) {
@@ -2205,10 +2574,39 @@
           provider: "Email"
         }));
         syncAuthUI();
+
+        if (await verifyAdminClaim(u)) {
+          isAdminLoggedIn = true;
+          isAdminVipActive = true;
+          syncAdminUI();
+        }
+
         closeModal('signInModal');
         showToast(isSignUp ? "Account created on Firebase!" : "Signed in!");
       } catch (err) {
         showToast(err.message);
+      }
+    };
+
+    window._fbAdminLogin = async (email, password) => {
+      try {
+        showToast("Verifying Admin...");
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        const isAdmin = await verifyAdminClaim(cred.user);
+
+        if (!isAdmin) {
+          await signOut(auth);
+          showToast("❌ Access Denied: Yeh account Admin nahi hai!");
+          return;
+        }
+
+        isAdminLoggedIn = true;
+        isAdminVipActive = true;
+        syncAdminUI();
+        closeModal('adminModal');
+        showToast("🛡️ Admin Login Successful!");
+      } catch (err) {
+        showToast("❌ Admin Login Error: " + err.message);
       }
     };
 
