@@ -486,7 +486,19 @@
       padding: 12px 14px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hud-desc-text {
+      font-size: 12px;
+      color: #d1d5db;
+      margin-top: 6px;
+      line-height: 1.45;
+      background: #0d0d11;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border-left: 2px solid var(--primary-red);
     }
 
     .hud-tag {
@@ -498,6 +510,7 @@
       color: #ff6b6b;
       font-size: 11px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .finger-chips {
@@ -650,7 +663,7 @@
     input:checked + .slider { background-color: var(--primary-red); }
     input:checked + .slider:before { transform: translateX(20px); }
 
-    /* ================= SOCIAL AUTH BUTTONS ================= */
+    /* ================= SOCIAL AUTH & FOLLOW BUTTONS ================= */
     .social-auth-btn {
       width: 100%;
       padding: 12px;
@@ -664,6 +677,7 @@
       cursor: pointer;
       margin-bottom: 10px;
       border: 1px solid #2e2e38;
+      text-decoration: none;
     }
 
     .google-auth-btn {
@@ -676,6 +690,20 @@
       background: #000000;
       color: #ffffff;
       border-color: #3f3f46;
+    }
+
+    .yt-popup-btn {
+      background: linear-gradient(135deg, #ff0000, #b91c1c);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 15px rgba(255, 0, 0, 0.35);
+    }
+
+    .ig-popup-btn {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 15px rgba(253, 29, 29, 0.35);
     }
 
     .auth-divider {
@@ -1140,6 +1168,17 @@
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
         </div>
 
+        <div class="setting-row" onclick="openSocialPopup()">
+          <div class="setting-left">
+            <div class="setting-icon"><i class="fa-brands fa-youtube"></i></div>
+            <div class="setting-text">
+              <h4>Official YouTube &amp; Instagram</h4>
+              <p>@jod.matrixff &amp; @jod.matrix</p>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
+        </div>
+
         <div class="setting-row">
           <div class="setting-left">
             <div class="setting-icon"><i class="fa-solid fa-bell"></i></div>
@@ -1187,7 +1226,7 @@
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
         </div>
 
-        <div class="setting-row" onclick="showToast('You are on the latest version (v1.7)!')">
+        <div class="setting-row" onclick="showToast('You are on the latest version (v1.8)!')">
           <div class="setting-left">
             <div class="setting-icon"><i class="fa-solid fa-rotate"></i></div>
             <div class="setting-text">
@@ -1226,6 +1265,33 @@
   </div>
 
   <!-- ================= MODALS ================= -->
+  <!-- 0. Welcome YouTube + Instagram Social Links Popup (Opens on Get Started) -->
+  <div class="modal-overlay" id="socialPopupModal">
+    <div class="modal-card" style="text-align:center; border-color: var(--primary-red);">
+      <div class="modal-header">
+        <h3>JOIN JOD. MATRIX</h3>
+        <button class="close-modal" onclick="closeModal('socialPopupModal')">&times;</button>
+      </div>
+      <p style="font-size:13px; color:#d1d5db; margin-bottom:16px; line-height:1.5;">
+        Latest Free Fire MAX Headshot Sensi, Sniper Drills aur Custom HUD codes ke liye humein YouTube aur Instagram par follow karein!
+      </p>
+
+      <a href="https://youtube.com/@jod.matrixff" target="_blank" rel="noopener noreferrer" class="social-auth-btn yt-popup-btn">
+        <i class="fa-brands fa-youtube" style="font-size:19px;"></i>
+        <span>OPEN YOUTUBE (@jod.matrixff)</span>
+      </a>
+
+      <a href="https://instagram.com/jod.matrix" target="_blank" rel="noopener noreferrer" class="social-auth-btn ig-popup-btn">
+        <i class="fa-brands fa-instagram" style="font-size:19px;"></i>
+        <span>OPEN INSTAGRAM (@jod.matrix)</span>
+      </a>
+
+      <button type="button" class="secondary-btn" style="margin-top:6px;" onclick="closeModal('socialPopupModal')">
+        CONTINUE TO APP
+      </button>
+    </div>
+  </div>
+
   <!-- 1. Quick Device / Preset Modal -->
   <div class="modal-overlay" id="sensiModal">
     <div class="modal-card">
@@ -1267,7 +1333,7 @@
     </div>
   </div>
 
-  <!-- 3. Upload Custom HUD Modal (2/3/4/5 Finger Screenshot) -->
+  <!-- 3. Upload Custom HUD Modal (2/3/4/5 Finger + Description) -->
   <div class="modal-overlay" id="hudModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1285,6 +1351,9 @@
 
       <input type="text" id="hudPlayerName" class="calc-input" style="margin-bottom:10px;" placeholder="Your Player Name (e.g. JOD MATRIX)">
       <input type="text" id="hudDeviceName" class="calc-input" style="margin-bottom:10px;" placeholder="Device & HUD Code (Optional)">
+
+      <label class="field-label">HUD Description (Kitne Finger &amp; Kaise Use Karein)</label>
+      <textarea id="hudDescription" rows="3" class="calc-input" style="margin-bottom:10px; resize:none;" placeholder="e.g. Yeh 4-Finger Claw HUD fast gloo wall aur one-tap ke liye best hai. Left index se jump aur crouch control hota hai..."></textarea>
 
       <label class="field-label">Select Custom HUD Screenshot</label>
       <input type="file" id="hudPhotoInput" accept="image/*" class="calc-input" style="margin-bottom:10px;" onchange="previewHudPhoto(this)">
@@ -1521,6 +1590,12 @@
     function enterApp() {
       document.getElementById('splash-screen').classList.add('hidden');
       document.getElementById('app-container').classList.add('active');
+      // Open YouTube & Instagram Popup immediately on Get Started
+      openSocialPopup();
+    }
+
+    function openSocialPopup() {
+      document.getElementById('socialPopupModal').classList.add('open');
     }
 
     function switchTab(tabName, el) {
@@ -1844,12 +1919,13 @@
       showToast("Your Sensi is now live!");
     }
 
-    // Custom HUD Gallery & Photo Upload
+    // Custom HUD Gallery & Photo Upload (with Description)
     let customHuds = JSON.parse(localStorage.getItem('jod_custom_huds')) || [
       {
         finger: "5-Finger Claw",
         player: "JOD MATRIX",
-        device: "Vivo T4 Ultra • Pro Sniper & Fast Gloo",
+        device: "Vivo T4 Ultra",
+        desc: "5-Finger Claw pro sniper + fast gloo wall setup. Quick weapon switch aur crouch top-left fingers par set hai.",
         img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80"
       }
     ];
@@ -1871,15 +1947,17 @@
       const finger = document.getElementById('hudFingerType').value;
       const player = document.getElementById('hudPlayerName').value.trim();
       const device = document.getElementById('hudDeviceName').value.trim() || "Custom Mobile Layout";
+      const desc = document.getElementById('hudDescription').value.trim() || `${finger} custom HUD layout for smooth movement and fast reaction.`;
 
       if (!player) { showToast("Enter your Player Name!"); return; }
       if (!pendingHudBase64) { showToast("Please select a Custom HUD photo!"); return; }
 
-      customHuds.unshift({ finger, player, device, img: pendingHudBase64 });
+      customHuds.unshift({ finger, player, device, desc, img: pendingHudBase64 });
       localStorage.setItem('jod_custom_huds', JSON.stringify(customHuds));
       pendingHudBase64 = "";
       document.getElementById('hudPreviewImg').classList.add('hidden');
       document.getElementById('hudPhotoInput').value = "";
+      document.getElementById('hudDescription').value = "";
       renderCustomHuds('ALL');
       closeModal('hudModal');
       showToast(`${finger} HUD Uploaded!`);
@@ -1902,9 +1980,10 @@
         <div class="hud-card">
           <img src="${h.img}" alt="${h.finger}">
           <div class="hud-card-body">
-            <div>
+            <div style="flex:1;">
               <h4 style="font-size:14px;">${h.player}</h4>
               <p style="font-size:11px; color:var(--text-muted);">${h.device}</p>
+              ${h.desc ? `<div class="hud-desc-text">${h.desc}</div>` : ''}
             </div>
             <span class="hud-tag">${h.finger}</span>
           </div>
@@ -2106,7 +2185,7 @@
         closeModal('signInModal');
         showToast("Signed in with " + providerName + "!");
       } catch (err) {
-        showToast(err.message || "Popup blocked in local file preview. Host on web/APK for OAuth.");
+        showToast(err.message || "Authentication failed. Check authorized domains in Firebase.");
       }
     };
 
