@@ -544,19 +544,14 @@
       <li><strong>5-Step Guided Aim Fix:</strong> Weapon &amp; scope specific adjustments.</li>
       <li><strong>Before / After Tuning:</strong> Safe micro-adjustments + Ad-Free app.</li>
     </ul>
-    <button type="button" onclick="premium(9)">UNLOCK 1 PROFILE + AI COACH – ₹9</button>
-    <button type="button" class="secondary" onclick="premium(15)">UNLOCK 3 PROFILES + AI COACH – ₹15</button>
+    <button type="button" onclick="window.location.href='https://rzp.io/rzp/pztmgll6'">UNLOCK 1 PROFILE + AI COACH – ₹9</button>
+    <button type="button" class="secondary" onclick="window.location.href='https://rzp.io/rzp/pztmgll6'">UNLOCK 3 PROFILES + AI COACH – ₹15</button>
     <button type="button" class="ghost-btn" onclick="restorePurchases()">RESTORE PURCHASES</button>
     <p class="small lock" id="premiumMessage">
-      🔒 Exclusive to Premium members. Connect Google Play Billing in Phase 4 to enable live payments.
+      🔒 Exclusive to Premium members. Pay securely via Razorpay (UPI / Cards / NetBanking) to unlock.
     </p>
   </div>
 
-  <!-- UNLOCKED STATE (SHOWN ONLY WHEN isPremiumUser === true) -->
-  <div id="coachUnlockedView" class="hidden">
-    <div class="ok-note" style="margin-bottom:10px;" id="coachModeBadge">
-      👑 Premium Active — AI Gaming Coach Unlocked
-    </div>
 
     <div class="tab-row">
       <button type="button" class="tab-btn active" id="tabChatBtn" onclick="switchCoachTab('chat')">💬 AI Chat Coach</button>
@@ -1443,6 +1438,9 @@ function applySuggestedSensitivity() {
   localStorage.setItem("ffSensiProfileV2", JSON.stringify(currentProfile));
   document.getElementById("aiSuggestionBox").classList.add("hidden");
   alert("AI Coach sensitivity applied and saved to your profile!");
+}
+function premium(plan) {
+  window.location.href = "https://rzp.io/rzp/pztmgll6";
 }
 
 function discardSuggestedSensitivity() {
