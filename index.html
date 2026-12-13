@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#100b0d">
+<title>FF SENSI AI – YOUR DEVICE. YOUR SENSI.</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #100b0d;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    padding: 16px;
+    padding-bottom: 85px; /* Bottom banner ad space */
+  }
+  header {
+    text-align: center;
+    padding: 12px 0 8px;
+  }
+  h1 {
+    color: #ff303b;
+    font-size: 30px;
+    margin: 4px 0;
+    letter-spacing: 1px;
+  }
+  .sub {
+    color: #b8a6ab;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+  .badge-bar {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: #26161b;
+    border: 1px solid #5c2732;
+    color: #ff7a82;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .card {
+    background: #1d1216;
+    border: 1px solid #4e222b;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 14px 0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  h3 {
+    color: #ff454f;
+    margin: 0 0 12px 0;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  label {
+    display: block;
+    margin: 12px 0 5px;
+    color: #e2d6d9;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #63323a;
+    background: #140d10;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #ff303b;
+  }
+  input[readonly], select:disabled {
+    background: #191014;
+    color: #ff9aa0;
+    border-style: dashed;
+    opacity: 0.95;
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  button {
+    width: 100%;
+    padding: 13px;
+    border: 0;
+    border-radius: 9px;
+    background: #ed2635;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    margin-top: 12px;
+    cursor: pointer;
+    letter-spacing: 0.4px;
+  }
+  button:active {
+    transform: scale(0.99);
+    opacity: 0.92;
+  }
+  .secondary {
+    background: #351d24;
+    border: 1px solid #61303b;
+  }
+  .ghost-btn {
+    background: transparent;
+    border: 1px dashed #6e3541;
+    color: #ff8e95;
+    font-size: 13px;
+    padding: 9px;
+    margin-top: 8px;
+  }
+  .result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 6px;
+    border-bottom: 1px solid #3d242c;
+    font-size: 15px;
+  }
+  .result:last-of-type {
+    border-bottom: none;
+  }
+  .value {
+    color: #ff525d;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .meta-box {
+    background: #140d10;
+    border: 1px solid #442129;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #cbb8bd;
+    line-height: 1.5;
+  }
+  .small {
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+  .warn-note {
+    background: #291b12;
+    border: 1px solid #6e4726;
+    color: #ffd089;
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-top: 10px;
+    line-height: 1.4;
+  }
+  .ok-note {
+    background: #13261b;
+    border: 1px solid #266340;
+    color: #8ce8b2;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  /* PREMIUM AI GAMING COACH UI */
+  .premium-perks {
+    margin: 8px 0 12px;
+    padding-left: 18px;
+    font-size: 13px;
+    color: #e6d5d9;
+    line-height: 1.6;
+  }
+  .tab-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    margin-top: 0;
+    padding: 10px;
+    font-size: 13px;
+    background: #26161b;
+    border: 1px solid #5c2732;
+    color: #d6c2c7;
+  }
+  .tab-btn.active {
+    background: #ed2635;
+    border-color: #ff525d;
+    color: #ffffff;
+  }
+  .chat-box {
+    background: #120b0e;
+    border: 1px solid #442129;
+    border-radius: 10px;
+    padding: 10px;
+    max-height: 240px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+  }
+  .msg {
+    padding: 9px 11px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .msg.user {
+    background: #3b1c24;
+    border: 1px solid #6e303e;
+    margin-left: 18px;
+    color: #ffffff;
+  }
+  .msg.ai {
+    background: #1c1317;
+    border: 1px solid #4a2630;
+    margin-right: 18px;
+    color: #f0dfe3;
+  }
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .chip {
+    background: #26161b;
+    border: 1px solid #592b35;
+    color: #ff9aa0;
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    width: auto;
+    margin: 0;
+  }
+  .diff-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .diff-table th, .diff-table td {
+    padding: 7px 6px;
+    border-bottom: 1px solid #3d242c;
+    text-align: left;
+  }
+  .diff-table th {
+    color: #b8a6ab;
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+  .diff-new {
+    color: #6df0a4;
+    font-weight: 800;
+  }
+  .diff-delta {
+    font-size: 11px;
+    color: #ffc45d;
+  }
+  /* LIMITED AD SLOTS (ADMOB READY) */
+  .ad-slot-inline {
+    background: #150e11;
+    border: 1px dashed #522932;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 12px 0;
+    text-align: center;
+    font-size: 11px;
+    color: #9e878d;
+  }
+  .ad-slot-inline strong {
+    color: #d69aa3;
+    display: block;
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+  .ad-banner-fixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    background: #180f12;
+    border-top: 1px solid #4e222b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #9e878d;
+    z-index: 999;
+    padding: 0 12px;
+  }
+  /* OWNER & SOCIAL LINKS FOOTER */
+  .owner-card {
+    background: linear-gradient(145deg, #211318, #160d10);
+    border: 1px solid #632934;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0 8px;
+    text-align: center;
+  }
+  .owner-title {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: #b8a6ab;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .owner-name {
+    font-size: 19px;
+    font-weight: 800;
+    color: #ff3b46;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+  .social-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    border: 1px solid #5c2732;
+    transition: opacity 0.2s;
+  }
+  .social-btn:active {
+    opacity: 0.85;
+  }
+  .yt-btn {
+    background: #2b1317;
+    border-color: #ff2a36;
+  }
+  .ig-btn {
+    background: #261422;
+    border-color: #d62976;
+  }
+  .social-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  .lock { color: #ffc45d; font-weight: 600; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔥 FF SENSI AI</h1>
+  <div class="sub">YOUR DEVICE. YOUR SENSI.</div>
+  <div class="badge-bar">
+    <span class="badge">Deterministic Engine v1.4</span>
+    <span class="badge" id="dbCountBadge">95+ Verified Phones</span>
+  </div>
+</header>
+
+<!-- GAME & DEVICE CARD -->
+<div class="card">
+  <h3>🎮 Game &amp; Phone Selection</h3>
+
+  <label for="gameVersion">Free Fire Version</label>
+  <select id="gameVersion">
+    <option value="ff_max" selected>Free Fire MAX</option>
+    <option value="ff_standard">Garena Free Fire</option>
+    <option value="ff_india">Free Fire India</option>
+    <option value="ff_regional">Other Regional Variant</option>
+  </select>
+
+  <div id="dbSelectSection">
+    <label for="brandFilter">Filter by Brand</label>
+    <select id="brandFilter" onchange="filterPhones()">
+      <option value="ALL">All Brands (15 Brands)</option>
+      <option value="Samsung">Samsung</option>
+      <option value="Xiaomi">Xiaomi</option>
+      <option value="Redmi">Redmi</option>
+      <option value="POCO">POCO</option>
+      <option value="Realme">Realme</option>
+      <option value="Vivo">Vivo</option>
+      <option value="iQOO">iQOO</option>
+      <option value="OPPO">OPPO</option>
+      <option value="OnePlus">OnePlus</option>
+      <option value="Motorola">Motorola</option>
+      <option value="Infinix">Infinix</option>
+      <option value="Tecno">Tecno</option>
+      <option value="Nothing">Nothing</option>
+      <option value="Google Pixel">Google Pixel</option>
+      <option value="Apple iPhone">Apple iPhone</option>
+    </select>
+
+    <label for="phoneSearch">Search Phone Model</label>
+    <input id="phoneSearch" type="text" placeholder="Type model e.g. Vivo T4 Ultra, iPhone 15 Pro..." oninput="filterPhones()">
+
+    <label for="phoneSelect">Select Phone Model</label>
+    <select id="phoneSelect" onchange="onPhoneSelected()"></select>
+
+    <div id="verifiedBanner" class="ok-note hidden"></div>
+    <button type="button" class="ghost-btn" onclick="toggleManualMode(true)">
+      Phone not listed? Enter Model Manually
+    </button>
+  </div>
+
+  <div id="manualPhoneSection" class="hidden">
+    <label for="manualPhone">Manual Phone Brand &amp; Model</label>
+    <input id="manualPhone" type="text" placeholder="Example: Redmi Note 14 Pro+ 5G">
+    <button type="button" class="ghost-btn" onclick="toggleManualMode(false)">
+      ← Back to Phone Database
+    </button>
+  </div>
+</div>
+
+<!-- HARDWARE & PLAYSTYLE CARD -->
+<div class="card">
+  <h3>⚙️ Hardware &amp; Playstyle</h3>
+
+  <label for="processor">Processor (Auto-Detected)</label>
+  <input id="processor" type="text" placeholder="Select a phone above or enter manually">
+
+  <label for="perfTier">Device Performance Tier (Auto-Detected)</label>
+  <select id="perfTier">
+    <option value="flagship">Flagship Tier (Pro / Ultra Performance)</option>
+    <option value="upper_mid">Upper Mid-Range Tier (High Gaming Performance)</option>
+    <option value="mid" selected>Mid-Range Tier (Balanced Performance)</option>
+    <option value="entry">Entry / Budget Tier (Standard Performance)</option>
+  </select>
+
+  <div class="row-2">
+    <div>
+      <label for="ram">RAM</label>
+      <select id="ram">
+        <option value="3">3 GB</option>
+        <option value="4">4 GB</option>
+        <option value="6" selected>6 GB</option>
+        <option value="8">8 GB</option>
+        <option value="12">12 GB</option>
+        <option value="16">16 GB</option>
+      </select>
+    </div>
+    <div>
+      <label for="storage">Storage</label>
+      <select id="storage">
+        <option value="32 GB">32 GB</option>
+        <option value="64 GB">64 GB</option>
+        <option value="128 GB" selected>128 GB</option>
+        <option value="256 GB">256 GB</option>
+        <option value="512 GB">512 GB</option>
+        <option value="1 TB">1 TB</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row-2">
+    <div>
+      <label for="refresh">Refresh Rate</label>
+      <select id="refresh">
+        <option value="60">60 Hz</option>
+        <option value="90">90 Hz</option>
+        <option value="120" selected>120 Hz</option>
+        <option value="144">144 Hz</option>
+      </select>
+    </div>
+    <div>
+      <label for="style">Gameplay Style</label>
+      <select id="style">
+        <option value="one">One Tap Headshot</option>
+        <option value="drag" selected>Drag Headshot</option>
+        <option value="balanced">Balanced Gameplay</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="warn-note">
+    Database phones auto-fill verified hardware specs. You can still adjust RAM if your phone has multiple RAM variants.
+  </div>
+
+  <button type="button" onclick="generate()">GENERATE MY SENSITIVITY</button>
+</div>
+
+<!-- RESULTS CARD -->
+<div class="card hidden" id="results">
+  <h3>🔥 Your Starting Sensitivity</h3>
+  <div class="meta-box" id="profileSummary"></div>
+  <div id="values"></div>
+  <div class="result">
+    <span>Fire Button Size</span>
+    <span class="value" id="fire"></span>
+  </div>
+
+  <!-- LIMITED IN-CARD AD SLOT (SHOWN ONLY FOR FREE USERS) -->
+  <div class="ad-slot-inline" id="resultAdSlot">
+    <strong>📢 ADVERTISEMENT SPACE (LIMITED)</strong>
+    AdMob Native/Banner slot — active only in compiled APK for free users.
+  </div>
+
+  <button type="button" onclick="copyResult()">COPY SENSITIVITY</button>
+  <div class="row-2">
+    <button type="button" class="secondary" onclick="saveSensitivity()">SAVE PROFILE</button>
+    <button type="button" class="secondary" onclick="loadSensitivity()">LOAD SAVED</button>
+  </div>
+  <p class="small" id="adStatusNote">
+    Note: These are deterministic starting recommendations—not guaranteed headshots. Apply manually inside Free Fire Settings → Sensitivity.
+  </p>
+</div>
+
+<!-- QUICK LOAD CARD WHEN RESULTS HIDDEN -->
+<div class="card" id="quickLoadCard">
+  <h3>💾 Saved Profile</h3>
+  <p class="small" style="margin-top:0;">Already saved a sensitivity profile on this device? Restore it anytime.</p>
+  <button type="button" class="secondary" onclick="loadSensitivity()">LOAD SAVED SENSITIVITY</button>
+</div>
+
+<!-- PHASE 3: PREMIUM-ONLY AI GAMING COACH CARD -->
+<div class="card" id="premiumCoachCard">
+  <h3>👑 Premium AI Gaming Coach</h3>
+
+  <!-- LOCKED STATE (VISIBLE TO ALL FREE USERS) -->
+  <div id="coachLockedView">
+    <p class="small" style="margin-top:0;">
+      Upgrade to Premium to unlock personalized AI Coaching for your exact device:
+    </p>
+    <ul class="premium-perks">
+      <li><strong>AI Chat Coach:</strong> Ask aim questions &amp; get instant sensitivity fixes.</li>
+      <li><strong>5-Step Guided Aim Fix:</strong> Weapon &amp; scope specific adjustments.</li>
+      <li><strong>Before / After Tuning:</strong> Safe micro-adjustments + Ad-Free app.</li>
+    </ul>
+    <button type="button" onclick="premium(9)">UNLOCK 1 PROFILE + AI COACH – ₹9</button>
+    <button type="button" class="secondary" onclick="premium(15)">UNLOCK 3 PROFILES + AI COACH – ₹15</button>
+    <button type="button" class="ghost-btn" onclick="restorePurchases()">RESTORE PURCHASES</button>
+    <p class="small lock" id="premiumMessage">
+      🔒 Exclusive to Premium members. Connect Google Play Billing in Phase 4 to enable live payments.
+    </p>
+  </div>
+
+  <!-- UNLOCKED STATE (SHOWN ONLY WHEN isPremiumUser === true) -->
+  <div id="coachUnlockedView" class="hidden">
+    <div class="ok-note" style="margin-bottom:10px;" id="coachModeBadge">
+      👑 Premium Active — AI Gaming Coach Unlocked
+    </div>
+
+    <div class="tab-row">
+      <button type="button" class="tab-btn active" id="tabChatBtn" onclick="switchCoachTab('chat')">💬 AI Chat Coach</button>
+      <button type="button" class="tab-btn" id="tabGuidedBtn" onclick="switchCoachTab('guided')">🎯 Guided Aim Fix</button>
+    </div>
+
+    <!-- MODE A: AI CHAT COACH -->
+    <div id="coachChatPanel">
+      <div class="chat-box" id="chatHistory">
+        <div class="msg ai">
+          <strong>FF SENSI AI Coach:</strong> Tell me what's happening with your aim in Training Ground or Clash Squad, and I will tune your current sensitivity safely.
+        </div>
+      </div>
+
+      <div class="quick-chips">
+        <button type="button" class="chip" onclick="sendQuickPrompt('My aim goes above the enemy head')">Aim goes over head</button>
+        <button type="button" class="chip" onclick="sendQuickPrompt('My aim stops at the chest')">Stops at chest</button>
+        <button type="button" class="chip" onclick="sendQuickPrompt('My scope aim is shaking')">Scope shaking</button>
+        <button type="button" class="chip" onclick="sendQuickPrompt('Cannot track moving enemies')">Moving enemy tracking</button>
+      </div>
+
+      <textarea id="coachChatInput" rows="2" placeholder="Describe your aim issue (e.g., UMP drag goes over head in close range)..."></textarea>
+      <button type="button" onclick="submitChatCoach()">ASK AI COACH</button>
+    </div>
+
+    <!-- MODE B: GUIDED 5-QUESTION AI COACHING -->
+    <div id="coachGuidedPanel" class="hidden">
+      <label for="q1Issue">1. What happens when you aim?</label>
+      <select id="q1Issue">
+        <option value="over_head">Aim goes above the head (Overshooting)</option>
+        <option value="body_stop">Aim stops at the body / chest</option>
+        <option value="shakes">Aim shakes / feels unstable</option>
+        <option value="tracking">Cannot track moving enemies</option>
+        <option value="minor_polish">No major problem — want slight polish</option>
+      </select>
+
+      <label for="q2Control">2. Which control style do you use?</label>
+      <select id="q2Control">
+        <option value="finger_drag">Finger Drag (2/3-Finger)</option>
+        <option value="one_tap">One Tap Headshot</option>
+        <option value="claw">Multi-Finger Claw (4/5-Finger)</option>
+      </select>
+
+      <label for="q3Scope">3. Where is the problem happening?</label>
+      <select id="q3Scope">
+        <option value="general">General (No Scope / Close Range)</option>
+        <option value="red_dot">Red Dot</option>
+        <option value="2x">2X Scope</option>
+        <option value="4x">4X Scope</option>
+        <option value="sniper">Sniper Scope</option>
+        <option value="all">All Scopes &amp; General</option>
+      </select>
+
+      <label for="q4Weapon">4. Which weapon do you mainly use?</label>
+      <select id="q4Weapon">
+        <option value="M1887">M1887 / Shotgun</option>
+        <option value="MP40">MP40</option>
+        <option value="UMP">UMP</option>
+        <option value="SCAR">SCAR / M4A1</option>
+        <option value="AK">AK / Woodpecker</option>
+        <option value="OTHER">Other Weapons</option>
+      </select>
+
+      <label for="q5Style">5. What is your preferred gameplay?</label>
+      <select id="q5Style">
+        <option value="rush">Close-Range Rush</option>
+        <option value="long">Long-Range Precision</option>
+        <option value="balanced">Balanced</option>
+      </select>
+
+      <button type="button" onclick="runGuidedCoach()">ANALYZE &amp; SUGGEST ADJUSTMENT</button>
+    </div>
+
+    <!-- MODE C: BEFORE / AFTER COMPARISON & APPLY -->
+    <div id="aiSuggestionBox" class="meta-box hidden" style="margin-top:12px;">
+      <strong>📊 AI Suggested Sensitivity Adjustment</strong>
+      <p class="small" id="aiExplanationText" style="margin:6px 0;color:#f0dfe3;"></p>
+      <table class="diff-table">
+        <thead>
+          <tr>
+            <th>Setting</th>
+            <th>Current</th>
+            <th>AI Suggested</th>
+            <th>Change</th>
+          </tr>
+        </thead>
+        <tbody id="diffTableBody"></tbody>
+      </table>
+      <div class="row-2">
+        <button type="button" onclick="applySuggestedSensitivity()">APPLY &amp; SAVE</button>
+        <button type="button" class="secondary" onclick="discardSuggestedSensitivity()">DISCARD</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OWNER & OFFICIAL SOCIAL LINKS FOOTER -->
+<div class="owner-card">
+  <div class="owner-title">OWNER</div>
+  <div class="owner-name">JOD MATRIX</div>
+  <div class="social-row">
+    <a class="social-btn yt-btn" href="https://www.youtube.com/@jod.matrixff" target="_blank" rel="noopener noreferrer">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true">
+        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+      </svg>
+      <span>@jod.matrixff</span>
+    </a>
+    <a class="social-btn ig-btn" href="https://www.instagram.com/jod.matrix" target="_blank" rel="noopener noreferrer">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="url(#igGrad)" aria-hidden="true">
+        <defs>
+          <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#feda75"/>
+            <stop offset="30%" stop-color="#fa7e1e"/>
+            <stop offset="60%" stop-color="#d62976"/>
+            <stop offset="100%" stop-color="#4f5bd5"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+      </svg>
+      <span>jod.matrix</span>
+    </a>
+  </div>
+</div>
+
+<!-- FIXED BOTTOM BANNER AD SLOT (LIMITED, NON-INTRUSIVE) -->
+<div class="ad-banner-fixed" id="bottomBannerAd">
+  📢 AdMob Banner Space (320×50) • Hidden automatically for Premium users
+</div>
+
+<script>
+// ==========================================
+// BACKEND ENDPOINT CONFIG (KEEP GEMINI API KEY ONLY ON SERVER .ENV)
+// ==========================================
+const COACH_BACKEND_URL = ""; // Set to your deployed backend server URL e.g. "https://your-server.com/api/coach"
+
+// ==========================================
+// VERIFIED MULTI-BRAND PHONE DATABASE
+// ==========================================
+const PHONE_DATABASE = [
+  // Vivo
+  { brand: "Vivo", model: "Vivo T4 Ultra", processor: "MediaTek Dimensity 9300+", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
+  { brand: "Vivo", model: "Vivo T3 Pro 5G", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Vivo", model: "Vivo T3 5G", processor: "MediaTek Dimensity 7200", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Vivo", model: "Vivo T3x 5G", processor: "Qualcomm Snapdragon 6 Gen 1", tier: "mid", defaultRam: 6, suggestedHz: 120 },
+  { brand: "Vivo", model: "Vivo V30 Pro", processor: "MediaTek Dimensity 8200", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Vivo", model: "Vivo V40 5G", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Vivo", model: "Vivo X100 Pro", processor: "MediaTek Dimensity 9300", tier: "flagship", defaultRam: 16, suggestedHz: 120 },
+  { brand: "Vivo", model: "Vivo Y28 5G", processor: "MediaTek Dimensity 6020", tier: "entry", defaultRam: 6, suggestedHz: 90 },
+
+  // iQOO
+  { brand: "iQOO", model: "iQOO 12 5G", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 144 },
+  { brand: "iQOO", model: "iQOO Neo 9 Pro", processor: "Qualcomm Snapdragon 8 Gen 2", tier: "flagship", defaultRam: 8, suggestedHz: 144 },
+  { brand: "iQOO", model: "iQOO Neo 7 Pro", processor: "Qualcomm Snapdragon 8+ Gen 1", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+  { brand: "iQOO", model: "iQOO Z9s Pro 5G", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "iQOO", model: "iQOO Z9 5G", processor: "MediaTek Dimensity 7200", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "iQOO", model: "iQOO Z9x 5G", processor: "Qualcomm Snapdragon 6 Gen 1", tier: "mid", defaultRam: 6, suggestedHz: 120 },
+
+  // Redmi & Xiaomi
+  { brand: "Redmi", model: "Redmi Note 13 Pro+ 5G", processor: "MediaTek Dimensity 7200-Ultra", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Redmi", model: "Redmi Note 13 Pro 5G", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Redmi", model: "Redmi Note 13 5G", processor: "MediaTek Dimensity 6080", tier: "mid", defaultRam: 6, suggestedHz: 120 },
+  { brand: "Redmi", model: "Redmi Note 13 4G", processor: "Qualcomm Snapdragon 685", tier: "entry", defaultRam: 6, suggestedHz: 120 },
+  { brand: "Redmi", model: "Redmi Note 12 5G", processor: "Qualcomm Snapdragon 4 Gen 1", tier: "mid", defaultRam: 6, suggestedHz: 120 },
+  { brand: "Redmi", model: "Redmi 13C 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 4, suggestedHz: 90 },
+  { brand: "Redmi", model: "Redmi 12 5G", processor: "Qualcomm Snapdragon 4 Gen 2", tier: "mid", defaultRam: 6, suggestedHz: 90 },
+  { brand: "Xiaomi", model: "Xiaomi 14", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
+  { brand: "Xiaomi", model: "Xiaomi 14 CIVI", processor: "Qualcomm Snapdragon 8s Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+
+  // POCO
+  { brand: "POCO", model: "POCO F6 5G", processor: "Qualcomm Snapdragon 8s Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+  { brand: "POCO", model: "POCO X6 Pro 5G", processor: "MediaTek Dimensity 8300-Ultra", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "POCO", model: "POCO X6 5G", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "POCO", model: "POCO M6 Pro 5G", processor: "Qualcomm Snapdragon 4 Gen 2", tier: "mid", defaultRam: 6, suggestedHz: 90 },
+  { brand: "POCO", model: "POCO C65", processor: "MediaTek Helio G85", tier: "entry", defaultRam: 4, suggestedHz: 90 },
+
+  // Samsung
+  { brand: "Samsung", model: "Samsung Galaxy S24 Ultra", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
+  { brand: "Samsung", model: "Samsung Galaxy S23 FE", processor: "Samsung Exynos 2200", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Samsung", model: "Samsung Galaxy A55 5G", processor: "Samsung Exynos 1480", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Samsung", model: "Samsung Galaxy A35 5G", processor: "Samsung Exynos 1380", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Samsung", model: "Samsung Galaxy M34 5G", processor: "Samsung Exynos 1280", tier: "mid", defaultRam: 6, suggestedHz: 120 },
+  { brand: "Samsung", model: "Samsung Galaxy A15 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 6, suggestedHz: 90 },
+  { brand: "Samsung", model: "Samsung Galaxy F15 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 4, suggestedHz: 90 },
+
+  // Realme
+  { brand: "Realme", model: "Realme GT 6T", processor: "Qualcomm Snapdragon 7+ Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Realme", model: "Realme 13 Pro+ 5G", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Realme", model: "Realme 12 Pro 5G", processor: "Qualcomm Snapdragon 6 Gen 1", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Realme", model: "Realme 12x 5G", processor: "MediaTek Dimensity 6100+", tier: "mid", defaultRam: 6, suggestedHz: 120 },
+  { brand: "Realme", model: "Realme Narzo 70 Pro 5G", processor: "MediaTek Dimensity 7050", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Realme", model: "Realme Narzo 60x 5G", processor: "MediaTek Dimensity 6100+", tier: "mid", defaultRam: 6, suggestedHz: 120 },
+  { brand: "Realme", model: "Realme C67 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 4, suggestedHz: 120 },
+
+  // OnePlus
+  { brand: "OnePlus", model: "OnePlus 12", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
+  { brand: "OnePlus", model: "OnePlus 12R", processor: "Qualcomm Snapdragon 8 Gen 2", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+  { brand: "OnePlus", model: "OnePlus Nord 4", processor: "Qualcomm Snapdragon 7+ Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+  { brand: "OnePlus", model: "OnePlus Nord CE 4", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "OnePlus", model: "OnePlus Nord CE 4 Lite", processor: "Qualcomm Snapdragon 695", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "OnePlus", model: "OnePlus Nord CE 3 Lite", processor: "Qualcomm Snapdragon 695", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+
+  // OPPO
+  { brand: "OPPO", model: "OPPO Reno 12 Pro 5G", processor: "MediaTek Dimensity 7300-Energy", tier: "upper_mid", defaultRam: 12, suggestedHz: 120 },
+  { brand: "OPPO", model: "OPPO Reno 11 5G", processor: "MediaTek Dimensity 7050", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "OPPO", model: "OPPO F27 Pro+ 5G", processor: "MediaTek Dimensity 7050", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "OPPO", model: "OPPO K12x 5G", processor: "MediaTek Dimensity 6300", tier: "mid", defaultRam: 6, suggestedHz: 120 },
+  { brand: "OPPO", model: "OPPO A59 5G", processor: "MediaTek Dimensity 6020", tier: "entry", defaultRam: 4, suggestedHz: 90 },
+
+  // Motorola
+  { brand: "Motorola", model: "Motorola Edge 50 Pro", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 144 },
+  { brand: "Motorola", model: "Motorola Edge 50 Fusion", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 144 },
+  { brand: "Motorola", model: "Moto G85 5G", processor: "Qualcomm Snapdragon 6s Gen 3", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Motorola", model: "Moto G64 5G", processor: "MediaTek Dimensity 7025", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Motorola", model: "Moto G34 5G", processor: "Qualcomm Snapdragon 695", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+
+  // Nothing
+  { brand: "Nothing", model: "Nothing Phone (2)", processor: "Qualcomm Snapdragon 8+ Gen 1", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
+  { brand: "Nothing", model: "Nothing Phone (2a)", processor: "MediaTek Dimensity 7200 Pro", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Nothing", model: "CMF Phone 1", processor: "MediaTek Dimensity 7300", tier: "mid", defaultRam: 6, suggestedHz: 120 },
+
+  // Infinix & Tecno
+  { brand: "Infinix", model: "Infinix GT 20 Pro", processor: "MediaTek Dimensity 8200 Ultimate", tier: "upper_mid", defaultRam: 8, suggestedHz: 144 },
+  { brand: "Infinix", model: "Infinix Note 40 Pro 5G", processor: "MediaTek Dimensity 7020", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Infinix", model: "Infinix Hot 40i", processor: "Unisoc T606", tier: "entry", defaultRam: 4, suggestedHz: 90 },
+  { brand: "Tecno", model: "Tecno Pova 6 Pro 5G", processor: "MediaTek Dimensity 6080", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Tecno", model: "Tecno Camon 30 5G", processor: "MediaTek Dimensity 7020", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Tecno", model: "Tecno Spark 20C", processor: "MediaTek Helio G36", tier: "entry", defaultRam: 4, suggestedHz: 90 },
+
+  // Google Pixel
+  { brand: "Google Pixel", model: "Google Pixel 9 Pro XL", processor: "Google Tensor G4", tier: "flagship", defaultRam: 16, suggestedHz: 120 },
+  { brand: "Google Pixel", model: "Google Pixel 8 Pro", processor: "Google Tensor G3", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
+  { brand: "Google Pixel", model: "Google Pixel 8a", processor: "Google Tensor G3", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Google Pixel", model: "Google Pixel 7a", processor: "Google Tensor G2", tier: "upper_mid", defaultRam: 8, suggestedHz: 90 },
+
+  // Apple iPhone (11 to 18 — Base, Pro, Pro Max)
+  { brand: "Apple iPhone", model: "iPhone 18 Pro Max", processor: "Apple A20 Pro (Expected / Confirm)", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
+  { brand: "Apple iPhone", model: "iPhone 18 Pro", processor: "Apple A20 Pro (Expected / Confirm)", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
+  { brand: "Apple iPhone", model: "iPhone 18", processor: "Apple A20 (Expected / Confirm)", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+
+  { brand: "Apple iPhone", model: "iPhone 17 Pro Max", processor: "Apple A19 Pro", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
+  { brand: "Apple iPhone", model: "iPhone 17 Pro", processor: "Apple A19 Pro", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
+  { brand: "Apple iPhone", model: "iPhone 17", processor: "Apple A19", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+
+  { brand: "Apple iPhone", model: "iPhone 16 Pro Max", processor: "Apple A18 Pro", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Apple iPhone", model: "iPhone 16 Pro", processor: "Apple A18 Pro", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Apple iPhone", model: "iPhone 16", processor: "Apple A18", tier: "flagship", defaultRam: 8, suggestedHz: 60 },
+
+  { brand: "Apple iPhone", model: "iPhone 15 Pro Max", processor: "Apple A17 Pro", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Apple iPhone", model: "iPhone 15 Pro", processor: "Apple A17 Pro", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+  { brand: "Apple iPhone", model: "iPhone 15", processor: "Apple A16 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 60 },
+
+  { brand: "Apple iPhone", model: "iPhone 14 Pro Max", processor: "Apple A16 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 120 },
+  { brand: "Apple iPhone", model: "iPhone 14 Pro", processor: "Apple A16 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 120 },
+  { brand: "Apple iPhone", model: "iPhone 14", processor: "Apple A15 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 60 },
+
+  { brand: "Apple iPhone", model: "iPhone 13 Pro Max", processor: "Apple A15 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 120 },
+  { brand: "Apple iPhone", model: "iPhone 13 Pro", processor: "Apple A15 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 120 },
+  { brand: "Apple iPhone", model: "iPhone 13", processor: "Apple A15 Bionic", tier: "flagship", defaultRam: 4, suggestedHz: 60 },
+
+  { brand: "Apple iPhone", model: "iPhone 12 Pro Max", processor: "Apple A14 Bionic", tier: "upper_mid", defaultRam: 6, suggestedHz: 60 },
+  { brand: "Apple iPhone", model: "iPhone 12 Pro", processor: "Apple A14 Bionic", tier: "upper_mid", defaultRam: 6, suggestedHz: 60 },
+  { brand: "Apple iPhone", model: "iPhone 12", processor: "Apple A14 Bionic", tier: "upper_mid", defaultRam: 4, suggestedHz: 60 },
+
+  { brand: "Apple iPhone", model: "iPhone 11 Pro Max", processor: "Apple A13 Bionic", tier: "upper_mid", defaultRam: 4, suggestedHz: 60 },
+  { brand: "Apple iPhone", model: "iPhone 11 Pro", processor: "Apple A13 Bionic", tier: "upper_mid", defaultRam: 4, suggestedHz: 60 },
+  { brand: "Apple iPhone", model: "iPhone 11", processor: "Apple A13 Bionic", tier: "upper_mid", defaultRam: 4, suggestedHz: 60 }
+];
+
+let isManualMode = false;
+let currentProfile = null;
+let pendingSuggestedSensi = null;
+let generateCount = 0;
+let isPremiumUser = false; // Unlocked only via verified Google Play Billing
+
+window.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("dbCountBadge").textContent = PHONE_DATABASE.length + "+ Verified Phones";
+  filterPhones();
+  syncPremiumUI();
+});
+
+// Syncs AI Coach lock state and Ad visibility based on verified isPremiumUser flag
+function syncPremiumUI() {
+  const lockedView = document.getElementById("coachLockedView");
+  const unlockedView = document.getElementById("coachUnlockedView");
+  const resultAd = document.getElementById("resultAdSlot");
+  const bottomAd = document.getElementById("bottomBannerAd");
+
+  if (isPremiumUser) {
+    lockedView.classList.add("hidden");
+    unlockedView.classList.remove("hidden");
+    resultAd.classList.add("hidden");
+    bottomAd.classList.add("hidden");
+  } else {
+    lockedView.classList.remove("hidden");
+    unlockedView.classList.add("hidden");
+    resultAd.classList.remove("hidden");
+    bottomAd.classList.remove("hidden");
+  }
+}
+
+// Called by Android Kotlin Google Play Billing bridge once purchase is verified on server
+window.onPremiumEntitlementVerified = function(planType) {
+  isPremiumUser = true;
+  syncPremiumUI();
+  alert("Premium activated (" + planType + ")! AI Gaming Coach unlocked and ads removed.");
+};
+
+function maybeShowLimitedInterstitial() {
+  if (isPremiumUser) return;
+  generateCount += 1;
+  if (generateCount % 3 === 0) {
+    if (window.AndroidAdBridge && typeof window.AndroidAdBridge.showInterstitial === "function") {
+      window.AndroidAdBridge.showInterstitial();
+    } else {
+      console.log("[AdMob Hook] Limited Interstitial triggered on generation #" + generateCount);
+    }
+  }
+}
+
+function filterPhones() {
+  const brand = document.getElementById("brandFilter").value;
+  const query = document.getElementById("phoneSearch").value.trim().toLowerCase();
+  const select = document.getElementById("phoneSelect");
+
+  const filtered = PHONE_DATABASE.filter(item => {
+    const matchesBrand = (brand === "ALL" || item.brand === brand);
+    const matchesQuery = !query ||
+      item.model.toLowerCase().includes(query) ||
+      item.processor.toLowerCase().includes(query);
+    return matchesBrand && matchesQuery;
+  });
+
+  select.innerHTML = "";
+  if (filtered.length === 0) {
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = "No matching phone found — tap Manual Entry below";
+    select.appendChild(opt);
+    document.getElementById("verifiedBanner").classList.add("hidden");
+    return;
+  }
+
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = `-- Choose Phone (${filtered.length} models) --`;
+  select.appendChild(placeholder);
+
+  filtered.forEach(item => {
+    const opt = document.createElement("option");
+    opt.value = item.model;
+    opt.textContent = `${item.model} (${item.processor})`;
+    select.appendChild(opt);
+  });
+}
+
+function onPhoneSelected() {
+  const modelName = document.getElementById("phoneSelect").value;
+  const banner = document.getElementById("verifiedBanner");
+  const procInput = document.getElementById("processor");
+  const tierSelect = document.getElementById("perfTier");
+  const ramSelect = document.getElementById("ram");
+  const hzSelect = document.getElementById("refresh");
+
+  if (!modelName) {
+    banner.classList.add("hidden");
+    procInput.readOnly = false;
+    tierSelect.disabled = false;
+    hzSelect.disabled = false;
+    return;
+  }
+
+  const entry = PHONE_DATABASE.find(p => p.model === modelName);
+  if (entry) {
+    const isExpected = entry.processor.includes("Expected");
+    procInput.value = entry.processor;
+    procInput.readOnly = !isExpected;
+
+    tierSelect.value = entry.tier;
+    tierSelect.disabled = true;
+
+    ramSelect.value = String(entry.defaultRam || 8);
+
+    hzSelect.value = String(entry.suggestedHz);
+    hzSelect.disabled = !isExpected;
+
+    banner.textContent = `✓ Auto-Configured: ${entry.processor} • ${entry.defaultRam}GB RAM • ${entry.suggestedHz}Hz Display`;
+    banner.classList.remove("hidden");
+  }
+}
+
+function toggleManualMode(manual) {
+  isManualMode = manual;
+  const dbSec = document.getElementById("dbSelectSection");
+  const manSec = document.getElementById("manualPhoneSection");
+  const procInput = document.getElementById("processor");
+  const tierSelect = document.getElementById("perfTier");
+  const hzSelect = document.getElementById("refresh");
+
+  if (manual) {
+    dbSec.classList.add("hidden");
+    manSec.classList.remove("hidden");
+    procInput.readOnly = false;
+    procInput.value = "";
+    tierSelect.disabled = false;
+    hzSelect.disabled = false;
+    document.getElementById("verifiedBanner").classList.add("hidden");
+  } else {
+    manSec.classList.add("hidden");
+    dbSec.classList.remove("hidden");
+    onPhoneSelected();
+  }
+}
+
+function computeSensitivity(params) {
+  const tierBaseMap = {
+    flagship: 156,
+    upper_mid: 162,
+    mid: 168,
+    entry: 175
+  };
+  let base = tierBaseMap[params.perfTier] || 165;
+
+  const hzAdjustMap = {
+    60: 6,
+    90: 2,
+    120: -2,
+    144: -5
+  };
+  base += (hzAdjustMap[params.hz] ?? 0);
+
+  if (params.ram <= 4) base += 4;
+  else if (params.ram >= 12) base -= 2;
+
+  const gameAdjustMap = {
+    ff_max: 2,
+    ff_standard: 0,
+    ff_india: 1,
+    ff_regional: 0
+  };
+  base += (gameAdjustMap[params.gameVersion] ?? 0);
+
+  const styleAdjustMap = {
+    one: 9,
+    drag: 4,
+    balanced: -4
+  };
+  base += (styleAdjustMap[params.style] ?? 0);
+
+  const clamp = (val, min = 60, max = 200) => Math.max(min, Math.min(max, Math.round(val)));
+
+  const general = clamp(base + 14);
+  const redDot = clamp(base + 8);
+  const scope2x = clamp(base - 2);
+  const scope4x = clamp(base - 14);
+  const sniper = clamp(base - 58, 40, 175);
+  const freeLook = clamp(base - 6);
+
+  let fireSize = 48;
+  if (params.style === "one") fireSize = 44;
+  if (params.style === "drag") fireSize = 47;
+  if (params.style === "balanced") fireSize = 52;
+  if (params.hz >= 120) fireSize -= 1;
+  fireSize = Math.max(38, Math.min(62, fireSize));
+
+  return {
+    "General": general,
+    "Red Dot": redDot,
+    "2X Scope": scope2x,
+    "4X Scope": scope4x,
+    "Sniper Scope": sniper,
+    "Free Look": freeLook,
+    "Fire Button": fireSize
+  };
+}
+
+function generate() {
+  const gameSelect = document.getElementById("gameVersion");
+  const gameVersion = gameSelect.value;
+  const gameLabel = gameSelect.options[gameSelect.selectedIndex].text;
+
+  const phone = isManualMode
+    ? document.getElementById("manualPhone").value.trim()
+    : document.getElementById("phoneSelect").value.trim();
+
+  const processor = document.getElementById("processor").value.trim();
+  const perfTier = document.getElementById("perfTier").value;
+  const ram = Number(document.getElementById("ram").value);
+  const storage = document.getElementById("storage").value;
+  const hz = Number(document.getElementById("refresh").value);
+  const styleSelect = document.getElementById("style");
+  const style = styleSelect.value;
+  const styleLabel = styleSelect.options[styleSelect.selectedIndex].text;
+
+  if (!phone) {
+    alert("Please select a phone model from the list or enter it manually.");
+    return;
+  }
+  if (!processor) {
+    alert("Please enter your phone's processor.");
+    return;
+  }
+
+  const params = {
+    gameVersion,
+    gameLabel,
+    phone,
+    processor,
+    perfTier,
+    ram,
+    storage,
+    hz,
+    style,
+    styleLabel
+  };
+
+  const sensitivity = computeSensitivity(params);
+
+  currentProfile = {
+    ...params,
+    sensitivity,
+    savedAt: new Date().toLocaleString()
+  };
+
+  renderProfile(currentProfile);
+  maybeShowLimitedInterstitial();
+}
+
+function renderProfile(profile) {
+  const summary = document.getElementById("profileSummary");
+  summary.innerHTML =
+    `<strong>${profile.gameLabel}</strong> • ${profile.phone}<br>` +
+    `Chipset: ${profile.processor} | ${profile.ram}GB / ${profile.storage} | ${profile.hz}Hz<br>` +
+    `Style: ${profile.styleLabel}`;
+
+  const area = document.getElementById("values");
+  area.innerHTML = "";
+
+  Object.entries(profile.sensitivity).forEach(([name, value]) => {
+    if (name === "Fire Button") return;
+    const row = document.createElement("div");
+    row.className = "result";
+
+    const labelSpan = document.createElement("span");
+    labelSpan.textContent = name;
+
+    const valSpan = document.createElement("span");
+    valSpan.className = "value";
+    valSpan.textContent = value;
+
+    row.append(labelSpan, valSpan);
+    area.appendChild(row);
+  });
+
+  document.getElementById("fire").textContent = profile.sensitivity["Fire Button"] + "%";
+  document.getElementById("results").classList.remove("hidden");
+  document.getElementById("quickLoadCard").classList.add("hidden");
+}
+
+function copyResult() {
+  if (!currentProfile) return;
+  const s = currentProfile.sensitivity;
+  const text =
+    `🔥 FF SENSI AI (${currentProfile.gameLabel})\n` +
+    `Device: ${currentProfile.phone} (${currentProfile.ram}GB, ${currentProfile.hz}Hz)\n` +
+    `Style: ${currentProfile.styleLabel}\n` +
+    `------------------------\n` +
+    `General: ${s["General"]}\n` +
+    `Red Dot: ${s["Red Dot"]}\n` +
+    `2X Scope: ${s["2X Scope"]}\n` +
+    `4X Scope: ${s["4X Scope"]}\n` +
+    `Sniper Scope: ${s["Sniper Scope"]}\n` +
+    `Free Look: ${s["Free Look"]}\n` +
+    `Fire Button Size: ${s["Fire Button"]}%`;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert("Sensitivity copied to clipboard!"))
+      .catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  alert("Sensitivity copied!");
+}
+
+function saveSensitivity() {
+  if (!currentProfile) {
+    alert("Generate a sensitivity profile first!");
+    return;
+  }
+  localStorage.setItem("ffSensiProfileV2", JSON.stringify(currentProfile));
+  alert(`Profile saved for ${currentProfile.phone} (${currentProfile.gameLabel})!`);
+}
+
+function loadSensitivity() {
+  const raw = localStorage.getItem("ffSensiProfileV2");
+  if (!raw) {
+    alert("No saved profile found on this device.");
+    return;
+  }
+  try {
+    currentProfile = JSON.parse(raw);
+
+    document.getElementById("gameVersion").value = currentProfile.gameVersion || "ff_max";
+    document.getElementById("processor").value = currentProfile.processor || "";
+    document.getElementById("perfTier").value = currentProfile.perfTier || "mid";
+    document.getElementById("ram").value = String(currentProfile.ram || 6);
+    document.getElementById("storage").value = currentProfile.storage || "128 GB";
+    document.getElementById("refresh").value = String(currentProfile.hz || 120);
+    document.getElementById("style").value = currentProfile.style || "drag";
+
+    const inDb = PHONE_DATABASE.some(p => p.model === currentProfile.phone);
+    if (inDb) {
+      toggleManualMode(false);
+      document.getElementById("brandFilter").value = "ALL";
+      document.getElementById("phoneSearch").value = "";
+      filterPhones();
+      document.getElementById("phoneSelect").value = currentProfile.phone;
+      onPhoneSelected();
+    } else {
+      toggleManualMode(true);
+      document.getElementById("manualPhone").value = currentProfile.phone;
+    }
+
+    renderProfile(currentProfile);
+    alert(`Loaded saved profile for ${currentProfile.phone}!`);
+  } catch (e) {
+    alert("Saved profile data was corrupted. Please generate and save again.");
+  }
+}
+
+// ==========================================
+// PREMIUM BILLING HOOK & AI GAMING COACH (PREMIUM ONLY)
+// ==========================================
+function premium(price) {
+  if (window.AndroidBillingBridge && typeof window.AndroidBillingBridge.launchPurchase === "function") {
+    window.AndroidBillingBridge.launchPurchase(price === 9 ? "premium_1_profile" : "premium_3_profiles");
+  } else {
+    alert("Google Play Billing is not connected in HTML preview yet. Connect AndroidBillingBridge in Phase 4 to unlock Premium AI Coach.");
+  }
+}
+
+function restorePurchases() {
+  if (window.AndroidBillingBridge && typeof window.AndroidBillingBridge.restorePurchases === "function") {
+    window.AndroidBillingBridge.restorePurchases();
+  } else {
+    alert("Restore Purchases requires compiled Android APK with Google Play Billing.");
+  }
+}
+
+function switchCoachTab(tab) {
+  if (!isPremiumUser) return;
+  const chatPanel = document.getElementById("coachChatPanel");
+  const guidedPanel = document.getElementById("coachGuidedPanel");
+  const chatBtn = document.getElementById("tabChatBtn");
+  const guidedBtn = document.getElementById("tabGuidedBtn");
+
+  if (tab === "chat") {
+    chatPanel.classList.remove("hidden");
+    guidedPanel.classList.add("hidden");
+    chatBtn.classList.add("active");
+    guidedBtn.classList.remove("active");
+  } else {
+    guidedPanel.classList.remove("hidden");
+    chatPanel.classList.add("hidden");
+    guidedBtn.classList.add("active");
+    chatBtn.classList.remove("active");
+  }
+}
+
+function appendChatMessage(sender, text) {
+  const history = document.getElementById("chatHistory");
+  const div = document.createElement("div");
+  div.className = "msg " + sender;
+  div.innerHTML = sender === "user"
+    ? `<strong>You:</strong> ${escapeHtml(text)}`
+    : `<strong>FF SENSI AI Coach:</strong> ${escapeHtml(text)}`;
+  history.appendChild(div);
+  history.scrollTop = history.scrollHeight;
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+function sendQuickPrompt(text) {
+  if (!isPremiumUser) return;
+  document.getElementById("coachChatInput").value = text;
+  submitChatCoach();
+}
+
+async function submitChatCoach() {
+  if (!isPremiumUser) {
+    alert("AI Chat Coach is available only for Premium users.");
+    return;
+  }
+  if (!currentProfile) {
+    alert("Generate your sensitivity profile first so the AI Coach knows your device.");
+    return;
+  }
+  const input = document.getElementById("coachChatInput");
+  const message = input.value.trim();
+  if (!message) return;
+
+  appendChatMessage("user", message);
+  input.value = "";
+
+  if (COACH_BACKEND_URL) {
+    try {
+      const res = await fetch(COACH_BACKEND_URL + "/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message,
+          deviceProfile: currentProfile
+        })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        appendChatMessage("ai", data.advice);
+        if (data.suggestedSensitivity) {
+          showComparison(data.suggestedSensitivity, data.advice);
+        }
+        return;
+      }
+    } catch (err) {
+      console.warn("Backend unreachable, using fallback coach:", err);
+    }
+  }
+
+  const localResult = generateLocalCoachResponse(message, currentProfile.sensitivity);
+  appendChatMessage("ai", localResult.advice);
+  if (localResult.suggested) {
+    showComparison(localResult.suggested, localResult.advice);
+  }
+}
+
+function generateLocalCoachResponse(text, cur) {
+  const q = text.toLowerCase();
+  const next = { ...cur };
+  const clamp = (v, min = 50, max = 200) => Math.max(min, Math.min(max, Math.round(v)));
+
+  if (q.includes("above") || q.includes("over") || q.includes("upar") || q.includes("overshoot")) {
+    next["General"] = clamp(cur["General"] - 5);
+    next["Red Dot"] = clamp(cur["Red Dot"] - 4);
+    return {
+      advice: "Your aim is overshooting above the head. I reduced General (-5) and Red Dot (-4) slightly for smoother drag control.",
+      suggested: next
+    };
+  }
+  if (q.includes("chest") || q.includes("body") || q.includes("short") || q.includes("ruk")) {
+    next["General"] = clamp(cur["General"] + 5);
+    next["Red Dot"] = clamp(cur["Red Dot"] + 5);
+    return {
+      advice: "Your drag is stopping short at the chest. I increased General (+5) and Red Dot (+5) so your flick reaches head level faster.",
+      suggested: next
+    };
+  }
+  if (q.includes("shake") || q.includes("shaking") || q.includes("hil") || q.includes("unstable")) {
+    next["2X Scope"] = clamp(cur["2X Scope"] - 5);
+    next["4X Scope"] = clamp(cur["4X Scope"] - 6);
+    next["Sniper Scope"] = clamp(cur["Sniper Scope"] - 5, 40, 175);
+    return {
+      advice: "Scope shake comes from high scoped sensitivity. I lowered 2X (-5), 4X (-6), and Sniper Scope (-5) for steadier tracking.",
+      suggested: next
+    };
+  }
+  if (q.includes("track") || q.includes("moving") || q.includes("slow")) {
+    next["General"] = clamp(cur["General"] + 4);
+    next["2X Scope"] = clamp(cur["2X Scope"] + 4);
+    next["Free Look"] = clamp(cur["Free Look"] + 5);
+    return {
+      advice: "To track moving targets better, I added +4 to General and 2X Scope and +5 to Free Look.",
+      suggested: next
+    };
+  }
+
+  next["General"] = clamp(cur["General"] - 2);
+  next["Red Dot"] = clamp(cur["Red Dot"] - 2);
+  return {
+    advice: "Applied a subtle -2 stabilization to General and Red Dot. Tell me if shots go over the head or stop at the chest.",
+    suggested: next
+  };
+}
+
+function runGuidedCoach() {
+  if (!isPremiumUser || !currentProfile) return;
+
+  const issue = document.getElementById("q1Issue").value;
+  const control = document.getElementById("q2Control").value;
+  const scope = document.getElementById("q3Scope").value;
+  const weapon = document.getElementById("q4Weapon").value;
+  const style = document.getElementById("q5Style").value;
+
+  const cur = currentProfile.sensitivity;
+  const next = { ...cur };
+  const clamp = (v, min = 50, max = 200) => Math.max(min, Math.min(max, Math.round(v)));
+
+  let delta = 0;
+  let reason = "";
+
+  if (issue === "over_head") {
+    delta = -5;
+    reason = `Overshooting detected with ${weapon}. Reduced sensitivity slightly to stop aim lock above the head.`;
+  } else if (issue === "body_stop") {
+    delta = 5;
+    reason = `Aim stopping at chest with ${weapon}. Increased drag responsiveness to help bullets snap upward.`;
+  } else if (issue === "shakes") {
+    delta = -6;
+    reason = `Aim instability detected. Tightened sensitivity for cleaner recoil and micro-control.`;
+  } else if (issue === "tracking") {
+    delta = 4;
+    reason = `Increased horizontal tracking speed for moving targets in ${style} fights.`;
+  } else {
+    delta = control === "one_tap" ? 2 : -2;
+    reason = `Applied a subtle ±2 precision polish tailored for ${weapon}.`;
+  }
+
+  if (scope === "general" || scope === "all") next["General"] = clamp(cur["General"] + delta);
+  if (scope === "red_dot" || scope === "all") next["Red Dot"] = clamp(cur["Red Dot"] + delta);
+  if (scope === "2x" || scope === "all") next["2X Scope"] = clamp(cur["2X Scope"] + delta);
+  if (scope === "4x" || scope === "all") next["4X Scope"] = clamp(cur["4X Scope"] + delta);
+  if (scope === "sniper" || scope === "all") next["Sniper Scope"] = clamp(cur["Sniper Scope"] + delta, 40, 175);
+
+  if (weapon === "M1887" && issue === "over_head") {
+    next["Fire Button"] = Math.min(60, cur["Fire Button"] + 2);
+  }
+
+  showComparison(next, reason);
+}
+
+function showComparison(suggestedSensi, explanation) {
+  const validated = {};
+  Object.keys(currentProfile.sensitivity).forEach(key => {
+    const rawVal = Number(suggestedSensi[key] ?? currentProfile.sensitivity[key]);
+    if (key === "Fire Button") {
+      validated[key] = Math.max(35, Math.min(65, Math.round(rawVal)));
+    } else {
+      validated[key] = Math.max(40, Math.min(200, Math.round(rawVal)));
+    }
+  });
+
+  pendingSuggestedSensi = validated;
+  document.getElementById("aiExplanationText").textContent = explanation;
+
+  const tbody = document.getElementById("diffTableBody");
+  tbody.innerHTML = "";
+
+  Object.keys(currentProfile.sensitivity).forEach(key => {
+    const oldVal = currentProfile.sensitivity[key];
+    const newVal = validated[key];
+    const diff = newVal - oldVal;
+    const suffix = key === "Fire Button" ? "%" : "";
+
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      `<td>${key}</td>` +
+      `<td>${oldVal}${suffix}</td>` +
+      `<td class="diff-new">${newVal}${suffix}</td>` +
+      `<td class="diff-delta">${diff === 0 ? "—" : (diff > 0 ? "+" + diff : diff)}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById("aiSuggestionBox").classList.remove("hidden");
+}
+
+function applySuggestedSensitivity() {
+  if (!isPremiumUser || !currentProfile || !pendingSuggestedSensi) return;
+  currentProfile.sensitivity = { ...pendingSuggestedSensi };
+  currentProfile.savedAt = new Date().toLocaleString();
+  pendingSuggestedSensi = null;
+
+  renderProfile(currentProfile);
+  localStorage.setItem("ffSensiProfileV2", JSON.stringify(currentProfile));
+  document.getElementById("aiSuggestionBox").classList.add("hidden");
+  alert("AI Coach sensitivity applied and saved to your profile!");
+}
+
+function discardSuggestedSensitivity() {
+  pendingSuggestedSensi = null;
+  document.getElementById("aiSuggestionBox").classList.add("hidden");
+}
+</script>
+</body>
+</html>
