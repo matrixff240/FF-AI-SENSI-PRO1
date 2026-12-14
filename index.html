@@ -383,9 +383,16 @@
       padding: 14px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 14px;
       margin-bottom: 10px;
       cursor: pointer;
+    }
+
+    .pro-card-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
     .pro-avatar {
@@ -445,6 +452,13 @@
       margin-bottom: 16px;
       cursor: pointer;
       box-shadow: 0 4px 18px var(--primary-glow);
+    }
+
+    .upload-banner-btn.locked-upload {
+      background: linear-gradient(135deg, #272730, #1c1c24);
+      border: 1px dashed rgba(245, 176, 65, 0.6);
+      color: var(--gold);
+      box-shadow: none;
     }
 
     .player-sensi-card {
@@ -611,31 +625,31 @@
       color: #fff;
     }
 
-    /* ================= TAB 4: SECRET SENSI (RAZORPAY PREMIUM) ================= */
+    /* ================= TAB 4: SECRET SENSI (RAZORPAY PREMIUM + AI DIAGNOSTIC) ================= */
     .premium-box {
       background: linear-gradient(180deg, rgba(155, 89, 182, 0.18) 0%, var(--card-bg) 100%);
       border: 1px solid rgba(155, 89, 182, 0.4);
       border-radius: 18px;
-      padding: 24px 18px;
+      padding: 20px 16px;
       text-align: center;
       margin-bottom: 16px;
     }
 
     .lock-circle {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       background: rgba(155, 89, 182, 0.2);
       color: #c084fc;
-      font-size: 26px;
+      font-size: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
     }
 
-    .premium-box h2 { font-family: 'Orbitron', sans-serif; font-size: 18px; margin-bottom: 8px; }
-    .premium-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; }
+    .premium-box h2 { font-family: 'Orbitron', sans-serif; font-size: 17px; margin-bottom: 6px; }
+    .premium-box p { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5; }
 
     .rzp-btn {
       display: block;
@@ -645,7 +659,7 @@
       background: linear-gradient(135deg, #e52521, #a8100d);
       color: #fff;
       font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       text-decoration: none;
       text-align: center;
@@ -659,6 +673,57 @@
       box-shadow: 0 4px 15px rgba(245, 176, 65, 0.35);
     }
 
+    .plan-status-bar {
+      background: #0d0d11;
+      border: 1px solid rgba(245, 176, 65, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .saved-model-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .vip-step-badge {
+      display: inline-block;
+      background: rgba(245, 176, 65, 0.15);
+      border: 1px solid rgba(245, 176, 65, 0.45);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .ai-diagnosis-note {
+      background: rgba(16, 185, 129, 0.1);
+      border-left: 3px solid #10b981;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #d1fae5;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
     .benefit-item {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -667,12 +732,98 @@
       margin-bottom: 10px;
       display: flex;
       gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .benefit-item:active {
+      border-color: #c084fc;
+      transform: scale(0.99);
+    }
+
+    .benefit-left {
+      display: flex;
+      gap: 12px;
       align-items: flex-start;
     }
 
-    .benefit-item i { color: #c084fc; font-size: 18px; margin-top: 2px; }
-    .benefit-item h4 { font-size: 14px; margin-bottom: 2px; }
-    .benefit-item p { font-size: 12px; color: var(--text-muted); }
+    .benefit-left i { color: #c084fc; font-size: 18px; margin-top: 2px; }
+    .benefit-left h4 { font-size: 14px; margin-bottom: 2px; }
+    .benefit-left p { font-size: 12px; color: var(--text-muted); }
+
+    /* ================= AI CHAT SUPPORT UI ================= */
+    .ai-chat-box {
+      background: #0b0b0e;
+      border: 1px solid #292933;
+      border-radius: 12px;
+      height: 290px;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .chat-msg {
+      max-width: 85%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .chat-msg.ai {
+      align-self: flex-start;
+      background: #1a1a24;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      color: #f3f4f6;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #e52521, #a8100d);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-send-btn {
+      padding: 0 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary-red);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .chat-quick-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 6px;
+    }
+
+    .chat-quick-chip {
+      white-space: nowrap;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 16px;
+      background: #1a1a22;
+      border: 1px solid #32323e;
+      color: #d1d5db;
+      cursor: pointer;
+    }
 
     /* ================= TAB 5: SETTINGS ================= */
     .settings-group { display: flex; flex-direction: column; gap: 10px; }
@@ -1021,13 +1172,19 @@
           <label class="field-label">Select Phone Model (Auto-Fills Specs)</label>
           <select id="calcPhoneSelect" class="calc-input" onchange="onCalcPhoneSelect()"></select>
           <div id="calcAutoBanner" class="auto-badge hidden"></div>
-          <button type="button" class="ghost-btn" onclick="toggleCalcManual(true)">Phone not listed? Enter Model Manually</button>
+          <button type="button" class="ghost-btn" onclick="toggleCalcManual(true)">Phone not listed? Enter Model Manually (AI Auto-Search)</button>
         </div>
 
-        <!-- Manual Phone Entry -->
+        <!-- Manual Phone Entry with AI Spec Finder -->
         <div id="calcManualBox" class="hidden">
-          <label class="field-label">Enter Phone Brand &amp; Model</label>
-          <input type="text" id="calcManualPhone" class="calc-input" placeholder="e.g. Vivo T4 Ultra / Redmi Note 14 Pro">
+          <label class="field-label">Enter Phone Brand &amp; Model (AI Khud Specs Dhoondhega)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="calcManualPhone" class="calc-input" placeholder="e.g. Poco X7 Pro / Vivo V50 / iPhone 16e" onblur="autoFillNormalManualSpecs()">
+            <button type="button" id="aiNormalDetectBtn" class="secondary-btn" style="width:auto; padding:0 12px; border-color:var(--primary-red); color:#ff8e95;" onclick="autoFillNormalManualSpecs()">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> AI Fill
+            </button>
+          </div>
+          <div id="calcManualAiBanner" class="auto-badge hidden"></div>
           <button type="button" class="ghost-btn" onclick="toggleCalcManual(false)">← Back to Phone Search</button>
         </div>
 
@@ -1087,8 +1244,8 @@
           </div>
         </div>
 
-        <button type="button" class="get-started-btn" style="margin-top:14px; padding:13px;" onclick="runCustomCalculator()">
-          GENERATE MY SENSITIVITY
+        <button type="button" id="normalCalcSubmitBtn" class="get-started-btn" style="margin-top:14px; padding:13px;" onclick="runCustomCalculator()">
+          GENERATE NORMAL SENSITIVITY
         </button>
 
         <!-- Calculator Output -->
@@ -1145,12 +1302,15 @@
       <div class="device-list" id="deviceList"></div>
     </section>
 
-    <!-- TAB 2: BRAZILIAN SENSI -->
+    <!-- TAB 2: BRAZILIAN SENSI (ADMIN CAN ADD & DELETE) -->
     <section id="tab-brazil" class="tab-section">
+      <button id="adminAddBrazilBtn" class="upload-banner-btn hidden" style="background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);" onclick="openAddBrazilModal()">
+        <i class="fa-solid fa-plus"></i> Add Brazilian Pro Sensi (Admin)
+      </button>
       <div id="brazilList"></div>
     </section>
 
-    <!-- TAB 3: PLAYERS (COMMUNITY SENSI + CUSTOM HUD UPLOAD) -->
+    <!-- TAB 3: PLAYERS (COMMUNITY SENSI + CUSTOM HUD UPLOAD — PREMIUM ONLY UPLOAD) -->
     <section id="tab-players" class="tab-section">
       <div class="sub-tab-row">
         <button type="button" class="sub-tab-btn active" id="subSensiBtn" onclick="switchPlayersSubTab('sensi')">🔥 Player Sensi</button>
@@ -1159,7 +1319,7 @@
 
       <!-- Sub-View A: Player Sensi -->
       <div id="playersSensiView">
-        <button class="upload-banner-btn" onclick="openUploadModal()">
+        <button id="uploadSensiGateBtn" class="upload-banner-btn" onclick="handlePremiumUploadClick('sensi')">
           <i class="fa-solid fa-circle-plus"></i> Upload Your Sensi
         </button>
         <div id="communityList"></div>
@@ -1167,7 +1327,7 @@
 
       <!-- Sub-View B: Custom HUD (2, 3, 4, 5 Finger Photo Upload) -->
       <div id="playersHudView" class="hidden">
-        <button class="upload-banner-btn" onclick="openHudModal()">
+        <button id="uploadHudGateBtn" class="upload-banner-btn" onclick="handlePremiumUploadClick('hud')">
           <i class="fa-solid fa-camera"></i> Upload Custom HUD (2/3/4/5 Finger)
         </button>
 
@@ -1185,52 +1345,219 @@
       </div>
     </section>
 
-    <!-- TAB 4: SECRET SENSI (RAZORPAY PREMIUM + ADMIN DIRECT UNLOCK) -->
+    <!-- TAB 4: SECRET SENSI (RAZORPAY PREMIUM + AI DIAGNOSTIC ANALYZER) -->
     <section id="tab-secret" class="tab-section">
-      <!-- Locked View (Default Users) -->
+      <!-- Locked View (Default Users / Expired Plan) -->
       <div id="secretLockedView" class="premium-box">
         <div class="lock-circle"><i class="fa-solid fa-lock"></i></div>
         <h2>PREMIUM CONTENT LOCKED</h2>
-        <p>Unlock Secret Sensi profiles, Matrix AI Coaching &amp; VIP pro settings securely via Razorpay.</p>
+        <p id="secretLockSubtitle">Unlock Personal AI Sensitivity Analyzer, Live AI Chat Coach &amp; VIP uploads securely via Razorpay.</p>
 
-        <a href="https://rzp.io/rzp/f4Dw8dI" target="_blank" class="rzp-btn">
-          UNLOCK 1 PROFILE + AI COACH — ₹9
+        <div id="ffUpdateLockNotice" style="background:rgba(229,37,33,0.12); border:1px solid rgba(229,37,33,0.35); border-radius:10px; padding:8px 10px; font-size:11px; color:#fca5a5; margin-bottom:14px;">
+          ⏳ Note: Har Free Fire OB Update se 1 din pehle sabhi VIP plans auto-expire hote hain taaki naye update ki fresh sensi mile.
+        </div>
+
+        <a href="https://rzp.io/rzp/f4Dw8dI" target="_blank" onclick="onSelectPlanPurchase(1)" class="rzp-btn">
+          UNLOCK 1 MODEL + AI CHAT COACH — ₹9
         </a>
-        <a href="https://rzp.io/rzp/r3y61Za" target="_blank" class="rzp-btn gold-plan">
-          UNLOCK 3 PROFILES + AI COACH — ₹15
+        <a href="https://rzp.io/rzp/r3y61Za" target="_blank" onclick="onSelectPlanPurchase(3)" class="rzp-btn gold-plan">
+          UNLOCK 3 MODELS + AI CHAT COACH — ₹15
         </a>
-      </div>
 
-      <!-- Unlocked VIP / Admin View -->
-      <div id="secretUnlockedView" class="premium-box hidden" style="border-color: var(--gold);">
-        <div class="lock-circle" style="background: rgba(245, 176, 65, 0.2); color: var(--gold);"><i class="fa-solid fa-crown"></i></div>
-        <h2 style="color: var(--gold);">VIP SECRET SENSI UNLOCKED</h2>
-        <p style="margin-bottom: 12px;">Admin / VIP Direct Access Active</p>
-        <div style="text-align:left; background:#0d0d11; padding:12px; border-radius:12px; border:1px solid #2d2d39;">
-          <div class="sensi-stat"><span>General (Tournament Drag)</span><span>199</span></div>
-          <div class="sensi-stat"><span>Red Dot (Zero Recoil)</span><span>195</span></div>
-          <div class="sensi-stat"><span>2X Scope</span><span>190</span></div>
-          <div class="sensi-stat"><span>4X Scope</span><span>186</span></div>
-          <div class="sensi-stat"><span>Sniper Scope (Quick AWM)</span><span>166</span></div>
-          <div class="sensi-stat"><span>Fire Button Size</span><span>43%</span></div>
-          <div class="sensi-stat" style="border:none;"><span>Secret Pro DPI</span><span>535</span></div>
+        <!-- Payment Confirmation / Activation Box -->
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid #262630;">
+          <p style="font-size:11px; margin-bottom:8px;">Razorpay payment complete karne ke baad apna plan activate karein:</p>
+          <div class="grid-2">
+            <button type="button" class="secondary-btn" onclick="activatePaidPlan(1)">Activate ₹9 (1 Model)</button>
+            <button type="button" class="secondary-btn" style="border-color:var(--gold); color:var(--gold);" onclick="activatePaidPlan(3)">Activate ₹15 (3 Models)</button>
+          </div>
         </div>
       </div>
 
-      <div class="benefit-item">
-        <i class="fa-solid fa-wand-magic-sparkles"></i>
-        <div>
-          <h4>Matrix AI Sensi Coach</h4>
-          <p>Personal sensitivity guidance for DPI, scope settings, claw grip, and practice.</p>
+      <!-- Unlocked VIP / Admin AI Diagnostic View -->
+      <div id="secretUnlockedView" class="premium-box hidden" style="border-color: var(--gold); text-align: left;">
+        <div style="text-align:center;">
+          <div class="lock-circle" style="background: rgba(245, 176, 65, 0.2); color: var(--gold);"><i class="fa-solid fa-robot"></i></div>
+          <h2 style="color: var(--gold);">VIP AI SENSI ANALYZER</h2>
+          <p style="margin-bottom: 10px;">Phone model likhte hi AI khud uske specs (OS, UI, RAM) dhoondhega aur aapki aim problem ke hisaab se VIP sensitivity banayega.</p>
+        </div>
+
+        <!-- Active Plan & Remaining Device Slots Status -->
+        <div class="plan-status-bar">
+          <div>
+            <strong id="vipPlanTitle" style="color:var(--gold);">Plan: Active</strong><br>
+            <span id="vipPlanExpiryInfo" style="color:var(--text-muted); font-size:10px;">Valid till 1 day before FF Update</span>
+          </div>
+          <div style="text-align:right;">
+            <span id="vipSlotsRemaining" style="color:#6ee7b7; font-weight:700;">Slots: 1/1</span>
+          </div>
+        </div>
+
+        <!-- Previously Generated VIP Models Chips -->
+        <div id="vipSavedModelsWrap" class="hidden" style="margin-bottom:12px;">
+          <label class="field-label" style="margin-top:0;">Aapke Unlocked Models (Tap to View):</label>
+          <div id="vipSavedModelsList" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;"></div>
+        </div>
+
+        <!-- Step 1: Full Device & Software Details (AI Auto-Detects Specs) -->
+        <div id="vipStep1">
+          <div class="vip-step-badge">STEP 1 OF 3 • DEVICE &amp; AI SPEC FINDER</div>
+
+          <label class="field-label">Phone Brand &amp; Exact Model</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="vipPhoneModel" class="calc-input" placeholder="e.g. iPhone 15 Pro / Vivo T4 Ultra / Redmi Note 13" oninput="onVipModelTyping()" onblur="autoFillVipDeviceSpecs()">
+            <button type="button" id="vipAiDetectBtn" class="secondary-btn" style="width:auto; padding:0 12px; border-color:var(--gold); color:var(--gold);" onclick="autoFillVipDeviceSpecs(true)">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> AI Detect
+            </button>
+          </div>
+          <div id="vipAutoSpecBanner" class="auto-badge hidden"></div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label">Phone Kitna Purana Hai?</label>
+              <select id="vipPhoneAge" class="calc-input">
+                <option value="new">New (0 - 6 Months)</option>
+                <option value="1yr" selected>6 Months - 1.5 Year</option>
+                <option value="2yr">1.5 - 3 Years</option>
+                <option value="old">3+ Years Purana</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Android / iOS Version</label>
+              <select id="vipOsVersion" class="calc-input">
+                <option value="android15">Android 15 / 16</option>
+                <option value="android14" selected>Android 14</option>
+                <option value="android13">Android 13</option>
+                <option value="android12">Android 11 / 12</option>
+                <option value="ios">iOS 17 / 18</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="field-label">Software / UI Skin</label>
+          <select id="vipSoftware" class="calc-input">
+            <option value="funtouch">Funtouch OS / OriginOS (Vivo / iQOO)</option>
+            <option value="hyperos">HyperOS / MIUI (Xiaomi / Redmi / POCO)</option>
+            <option value="oneui">One UI (Samsung)</option>
+            <option value="oxygen">OxygenOS / ColorOS / Realme UI</option>
+            <option value="stock">Stock Android (Motorola / Pixel / Nothing)</option>
+            <option value="ios_ui">Apple iOS</option>
+          </select>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label">RAM</label>
+              <select id="vipRam" class="calc-input">
+                <option value="3">3 GB RAM</option>
+                <option value="4">4 GB RAM</option>
+                <option value="6">6 GB RAM</option>
+                <option value="8" selected>8 GB RAM</option>
+                <option value="12">12 GB RAM</option>
+                <option value="16">16 GB RAM</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">ROM Storage (Total / Free)</label>
+              <select id="vipStorage" class="calc-input">
+                <option value="64_low">64 GB (Almost Full)</option>
+                <option value="128_ok" selected>128 GB (Normal Free)</option>
+                <option value="128_full">128 GB (Storage Full)</option>
+                <option value="256_high">256 GB / 512 GB+</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="get-started-btn" style="margin-top:14px; padding:12px; font-size:13px;" onclick="goVipStep(2)">
+            NEXT: GRIP &amp; OLD SENSI →
+          </button>
+        </div>
+
+        <!-- Step 2: Finger Grip, Old Sensi & Aim Problem -->
+        <div id="vipStep2" class="hidden">
+          <div class="vip-step-badge">STEP 2 OF 3 • GRIP &amp; AIM DIAGNOSIS</div>
+
+          <label class="field-label">Kitni Finger (Claw) Se Khelte Ho?</label>
+          <select id="vipFingers" class="calc-input">
+            <option value="2">2-Finger (Thumb Player)</option>
+            <option value="3" selected>3-Finger Claw</option>
+            <option value="4">4-Finger Claw</option>
+            <option value="5">5-Finger Claw (Pro Sniper / Rush)</option>
+          </select>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label">Pehle Wali General Sensi</label>
+              <input type="number" id="vipOldGen" class="calc-input" value="185" min="0" max="200" placeholder="e.g. 185">
+            </div>
+            <div>
+              <label class="field-label">Pehle Wali Red Dot Sensi</label>
+              <input type="number" id="vipOldRed" class="calc-input" value="180" min="0" max="200" placeholder="e.g. 180">
+            </div>
+          </div>
+
+          <label class="field-label">Training / Match Mein Kya Problem Aa Rahi Hai?</label>
+          <select id="vipProblem" class="calc-input">
+            <option value="overdrag">Head ke upar se goli ja rahi hai (Over-Drag / High Recoil)</option>
+            <option value="bodylock">Aim chest/body par chipak raha hai (Head par nahi uthta)</option>
+            <option value="shake">Aim aage-peeche ya left-right bhaag raha hai (Unstable Aim)</option>
+            <option value="lag">Phone purana / storage full hone se touch delay &amp; frame drop</option>
+            <option value="sniper">AWM / Sniper aur One-Tap timing miss ho rahi hai</option>
+          </select>
+
+          <div class="grid-2" style="margin-top:14px;">
+            <button type="button" class="secondary-btn" onclick="goVipStep(1)">← BACK</button>
+            <button type="button" id="vipGenerateBtn" class="get-started-btn" style="padding:12px; font-size:12px;" onclick="generateVipAiSensi()">
+              ANALYZE &amp; GENERATE
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Personalized AI Sensitivity Output -->
+        <div id="vipStep3" class="hidden">
+          <div class="vip-step-badge">STEP 3 OF 3 • AI CUSTOM CALIBRATION READY</div>
+
+          <div class="ai-diagnosis-note" id="vipAiReportText"></div>
+
+          <div style="background:#0d0d11; padding:12px; border-radius:12px; border:1px solid #2d2d39;">
+            <div class="sensi-stat"><span>Model</span><span id="vModelName" style="color:#fff; font-size:12px;">-</span></div>
+            <div class="sensi-stat"><span>General (AI Calibrated)</span><span id="vGen">0</span></div>
+            <div class="sensi-stat"><span>Red Dot (Head Lock)</span><span id="vRed">0</span></div>
+            <div class="sensi-stat"><span>2X Scope</span><span id="v2x">0</span></div>
+            <div class="sensi-stat"><span>4X Scope</span><span id="v4x">0</span></div>
+            <div class="sensi-stat"><span>Sniper Scope</span><span id="vSniper">0</span></div>
+            <div class="sensi-stat"><span>Free Look</span><span id="vFree">0</span></div>
+            <div class="sensi-stat"><span>Custom Fire Button Size</span><span id="vFire">0%</span></div>
+            <div class="sensi-stat" style="border:none;"><span>Recommended DPI</span><span id="vDpi">500</span></div>
+          </div>
+
+          <div class="grid-2" style="margin-top:12px;">
+            <button type="button" class="secondary-btn" onclick="goVipStep(1)">NEW MODEL / RE-CHECK</button>
+            <button type="button" class="get-started-btn" style="padding:11px; font-size:12px;" onclick="copyVipAiSensi()">COPY VIP SENSI</button>
+          </div>
         </div>
       </div>
 
-      <div class="benefit-item">
-        <i class="fa-solid fa-users"></i>
-        <div>
-          <h4>Community &amp; Pro Presets</h4>
-          <p>Access tournament-ready drag headshot &amp; one-tap settings for all devices.</p>
+      <!-- Matrix AI Sensi Coach (Premium & Admin Live AI Chat Support) -->
+      <div class="benefit-item" id="aiCoachFeatureCard" onclick="openAiCoachModal()">
+        <div class="benefit-left">
+          <i class="fa-solid fa-robot"></i>
+          <div>
+            <h4>Matrix AI Sensi Coach <span id="aiCoachBadge" style="font-size:10px; color:var(--gold); border:1px solid rgba(245,176,65,0.45); padding:1px 6px; border-radius:10px; margin-left:4px;">VIP AI CHAT</span></h4>
+            <p id="aiCoachCardSub">Personal AI Chat Support: DPI, drag speed, recoil &amp; HUD help ke liye AI se seedha baat karein.</p>
+          </div>
         </div>
+        <i id="aiCoachArrow" class="fa-solid fa-chevron-right" style="color: var(--text-muted); font-size: 13px;"></i>
+      </div>
+
+      <div class="benefit-item" onclick="goToProPresets()">
+        <div class="benefit-left">
+          <i class="fa-solid fa-users"></i>
+          <div>
+            <h4>Community &amp; Pro Presets</h4>
+            <p>Tap karein: Tournament drag headshot &amp; pro players ke presets dekhein.</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); font-size: 13px;"></i>
       </div>
     </section>
 
@@ -1243,7 +1570,7 @@
             <div class="setting-icon green"><i class="fa-solid fa-shield-halved"></i></div>
             <div class="setting-text">
               <h4 id="adminRowTitle">Admin Control Login</h4>
-              <p id="adminRowSub">Delete posts &amp; unlock VIP access</p>
+              <p id="adminRowSub">Delete posts, set FF Update date &amp; VIP access</p>
             </div>
           </div>
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
@@ -1265,7 +1592,7 @@
             <div class="setting-icon gold"><i class="fa-solid fa-crown"></i></div>
             <div class="setting-text">
               <h4>Premium Upgrade (Razorpay)</h4>
-              <p>Plans starting at ₹9 • Instant access</p>
+              <p>₹9 (1 Model) • ₹15 (3 Models) • AI Chat &amp; Uploads</p>
             </div>
           </div>
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
@@ -1296,7 +1623,7 @@
           </label>
         </div>
 
-        <div class="setting-row" onclick="openInfoModal('About JOD. MATRIX', 'JOD. MATRIX (FF SENSI AI) is a professional sensitivity, Custom HUD & DPI optimization app featuring a custom sensitivity calculator and 115+ verified devices. Owner: JOD. MATRIX | YouTube: @jod.matrixff | Instagram: @jod.matrix')">
+        <div class="setting-row" onclick="openInfoModal('About JOD. MATRIX', 'JOD. MATRIX (FF AI SENSI PRO) is a professional sensitivity, Custom HUD & DPI optimization app featuring an AI Diagnostic Analyzer and 115+ verified devices. Owner: JOD. MATRIX | YouTube: @jod.matrixff | Instagram: @jod.matrix')">
           <div class="setting-left">
             <div class="setting-icon blue"><i class="fa-solid fa-circle-info"></i></div>
             <div class="setting-text">
@@ -1329,7 +1656,7 @@
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
         </div>
 
-        <div class="setting-row" onclick="showToast('You are on the latest version (v1.9)!')">
+        <div class="setting-row" onclick="showToast('You are on the latest version (v2.2)!')">
           <div class="setting-left">
             <div class="setting-icon"><i class="fa-solid fa-rotate"></i></div>
             <div class="setting-text">
@@ -1344,23 +1671,23 @@
 
     <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-      <div class="nav-item active" onclick="switchTab('sensi', this)">
+      <div class="nav-item active" id="nav-sensi" onclick="switchTab('sensi', this)">
         <i class="fa-solid fa-house"></i>
         <span>Sensi</span>
       </div>
-      <div class="nav-item" onclick="switchTab('brazil', this)">
+      <div class="nav-item" id="nav-brazil" onclick="switchTab('brazil', this)">
         <i class="fa-solid fa-flag"></i>
         <span>Brazilian</span>
       </div>
-      <div class="nav-item center-btn" onclick="switchTab('players', this)">
+      <div class="nav-item center-btn" id="nav-players" onclick="switchTab('players', this)">
         <div class="center-circle"><i class="fa-solid fa-users"></i></div>
         <span>Players</span>
       </div>
-      <div class="nav-item" onclick="switchTab('secret', this)">
+      <div class="nav-item" id="nav-secret" onclick="switchTab('secret', this)">
         <i class="fa-solid fa-lock"></i>
         <span>Secret Sensi</span>
       </div>
-      <div class="nav-item" onclick="switchTab('settings', this)">
+      <div class="nav-item" id="nav-settings" onclick="switchTab('settings', this)">
         <i class="fa-solid fa-gear"></i>
         <span>Settings</span>
       </div>
@@ -1414,7 +1741,7 @@
     </div>
   </div>
 
-  <!-- 2. Upload Your Sensi Modal -->
+  <!-- 2. Upload Your Sensi Modal (Premium & Admin) -->
   <div class="modal-overlay" id="uploadModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1436,7 +1763,7 @@
     </div>
   </div>
 
-  <!-- 3. Upload Custom HUD Modal (Cloudinary Cloud Upload) -->
+  <!-- 3. Upload Custom HUD Modal (Premium & Admin) -->
   <div class="modal-overlay" id="hudModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1520,15 +1847,19 @@
         <h3 style="color:var(--gold);">PREMIUM ACCESS</h3>
         <button class="close-modal" onclick="closeModal('premiumModal')">&times;</button>
       </div>
-      <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">
-        Choose your plan below to pay securely via Razorpay and unlock Secret Sensi &amp; AI Coach.
+      <p id="premiumModalReason" style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">
+        Premium pack lene par aapko VIP AI Sensi Analyzer, Live AI Chat Support aur Community HUD/Sensi Upload access milta hai.
       </p>
-      <a href="https://rzp.io/rzp/f4Dw8dI" target="_blank" class="rzp-btn">
-        UNLOCK 1 PROFILE + AI COACH — ₹9
+      <a href="https://rzp.io/rzp/f4Dw8dI" target="_blank" onclick="onSelectPlanPurchase(1)" class="rzp-btn">
+        UNLOCK 1 MODEL + AI CHAT — ₹9
       </a>
-      <a href="https://rzp.io/rzp/r3y61Za" target="_blank" class="rzp-btn gold-plan" style="margin-bottom:0;">
-        UNLOCK 3 PROFILES + AI COACH — ₹15
+      <a href="https://rzp.io/rzp/r3y61Za" target="_blank" onclick="onSelectPlanPurchase(3)" class="rzp-btn gold-plan" style="margin-bottom:10px;">
+        UNLOCK 3 MODELS + AI CHAT — ₹15
       </a>
+      <div class="grid-2">
+        <button type="button" class="secondary-btn" onclick="activatePaidPlan(1)">Activate ₹9 Plan</button>
+        <button type="button" class="secondary-btn" style="border-color:var(--gold); color:var(--gold);" onclick="activatePaidPlan(3)">Activate ₹15 Plan</button>
+      </div>
     </div>
   </div>
 
@@ -1539,7 +1870,7 @@
         <h3 id="infoModalTitle">Info</h3>
         <button class="close-modal" onclick="closeModal('infoModal')">&times;</button>
       </div>
-      <p id="infoModalBody" style="font-size:13px; color:#d1d5db; line-height:1.6;"></p>
+      <div id="infoModalBody" style="font-size:13px; color:#d1d5db; line-height:1.6;"></div>
     </div>
   </div>
 
@@ -1554,7 +1885,7 @@
       <!-- Admin Login Form UI -->
       <div id="adminLoginView">
         <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.5;">
-          Firebase Admin Email aur Password se login karke aap koi bhi HUD ya Sensi post delete kar sakte hain aur Secret VIP Sensi seedha unlock kar sakte hain.
+          Firebase Admin Email aur Password se login karke aap koi bhi HUD ya Sensi post delete kar sakte hain, Brazilian Sensi add kar sakte hain aur Unlimited VIP AI chala sakte hain.
         </p>
         <input type="email" id="adminIdInput" class="calc-input" style="margin-bottom:10px;" placeholder="Admin Email">
         <input type="password" id="adminPassInput" class="calc-input" style="margin-bottom:12px;" placeholder="Admin Password">
@@ -1563,14 +1894,14 @@
 
       <!-- Admin Active Controls UI -->
       <div id="adminActiveView" class="hidden">
-        <div class="auto-badge" style="margin-bottom:14px;">
-          ✅ Admin Logged In: Players tab me har post par Delete button chalu ho gaya hai.
+        <div class="auto-badge" style="margin-bottom:12px;">
+          ✅ Admin Logged In: Unlimited VIP AI, AI Chat Support &amp; Full Edit Controls Active.
         </div>
 
         <div class="setting-row" style="margin-bottom:12px;">
           <div class="setting-text">
-            <h4>Secret Sensi VIP Unlock</h4>
-            <p>Apne liye Secret Sensi tab unlock/lock karein</p>
+            <h4>VIP AI Analyzer View</h4>
+            <p>ON = Unlimited Admin AI | OFF = Lock Screen Preview</p>
           </div>
           <label class="switch">
             <input type="checkbox" id="adminVipToggle" onchange="toggleAdminVip(this)">
@@ -1578,7 +1909,71 @@
           </label>
         </div>
 
+        <!-- Next FF Update Date Control -->
+        <div style="background:#0d0d11; border:1px solid #292933; border-radius:12px; padding:12px; margin-bottom:12px;">
+          <label class="field-label" style="margin-top:0; color:var(--gold);">Next Free Fire OB Update Date</label>
+          <p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
+            Is date se <strong>1 din pehle</strong> sabhi paid users ka premium pack auto-expire ho jayega.
+          </p>
+          <div style="display:flex; gap:8px;">
+            <input type="date" id="adminFfUpdateDateInput" class="calc-input" style="flex:1;">
+            <button type="button" class="secondary-btn" style="width:auto; padding:0 14px; background:#10b981; color:#000; border:none;" onclick="saveFfUpdateDate()">SAVE</button>
+          </div>
+          <p id="adminExpirySummary" style="font-size:11px; color:#6ee7b7; margin-top:6px;"></p>
+        </div>
+
         <button type="button" class="secondary-btn" style="border-color:var(--primary-red); color:#ff6b6b;" onclick="logoutAdmin()">LOGOUT ADMIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Add Brazilian Pro Sensi Modal (Admin Only) -->
+  <div class="modal-overlay" id="addBrazilModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="color:#10b981;">ADD BRAZILIAN SENSI</h3>
+        <button class="close-modal" onclick="closeModal('addBrazilModal')">&times;</button>
+      </div>
+      <input type="text" id="brName" class="calc-input" style="margin-bottom:10px;" placeholder="Player Name (e.g. Brazil Apelapato)">
+      <div class="grid-2" style="margin-bottom:10px;">
+        <input type="number" id="brDpi" class="calc-input" placeholder="DPI (e.g. 560)">
+        <input type="number" id="brFire" class="calc-input" placeholder="Fire Button % (e.g. 42)">
+        <input type="number" id="brGen" class="calc-input" placeholder="General (0-200)">
+        <input type="number" id="brRed" class="calc-input" placeholder="Red Dot (0-200)">
+        <input type="number" id="br2x" class="calc-input" placeholder="2X Scope (0-200)">
+        <input type="number" id="br4x" class="calc-input" placeholder="4X Scope (0-200)">
+        <input type="number" id="brSniper" class="calc-input" placeholder="Sniper (0-200)">
+        <input type="number" id="brFree" class="calc-input" placeholder="Free Look (0-200)">
+      </div>
+      <button type="button" class="get-started-btn" style="background: linear-gradient(135deg, #10b981, #047857); padding:12px; font-size:13px;" onclick="submitBrazilianSensi()">SAVE BRAZILIAN SENSI</button>
+    </div>
+  </div>
+
+  <!-- 9. Matrix AI Sensi Coach Live Chat Modal (Premium & Admin Only) -->
+  <div class="modal-overlay" id="aiChatModal">
+    <div class="modal-card" style="border-color: var(--gold);">
+      <div class="modal-header">
+        <h3 style="color:var(--gold);"><i class="fa-solid fa-robot"></i> MATRIX AI CHAT COACH</h3>
+        <button class="close-modal" onclick="closeModal('aiChatModal')">&times;</button>
+      </div>
+
+      <div class="chat-quick-chips">
+        <span class="chat-quick-chip" onclick="sendQuickChat('Mera aim head ke upar ja raha hai, kya karun?')">Aim upar ja raha hai</span>
+        <span class="chat-quick-chip" onclick="sendQuickChat('Best DPI aur Fire button size batao one-tap ke liye')">Best DPI &amp; Fire %</span>
+        <span class="chat-quick-chip" onclick="sendQuickChat('3-Finger aur 4-Finger claw grip tips do')">Claw Grip Tips</span>
+      </div>
+
+      <div class="ai-chat-box" id="aiChatMessages">
+        <div class="chat-msg ai">
+          Namaste Champion! Main <strong>Matrix AI Sensi Coach</strong> hoon. Apne phone ka model, sensitivity, DPI ya headshot problem poochhiye—main turant solve karunga!
+        </div>
+      </div>
+
+      <div class="chat-input-row">
+        <input type="text" id="aiChatInput" class="calc-input" placeholder="Apna sawal likhein..." onkeypress="if(event.key==='Enter') sendAiChatMessage()">
+        <button type="button" id="aiChatSendBtn" class="chat-send-btn" onclick="sendAiChatMessage()">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
       </div>
     </div>
   </div>
@@ -1587,154 +1982,239 @@
 
   <script>
     // ==========================================
-    // CLOUDINARY CONFIG
+    // CLOUDINARY & GEMINI / VERTEX AI CONFIG
     // ==========================================
     const CLOUDINARY_CLOUD_NAME = "kem3besd";
     const CLOUDINARY_UPLOAD_PRESET = "FF AI SENSI PRO";
+    const GEMINI_AI_API_KEY = "AQ.Ab8RN6JctgrdhGGQmdlzfK4HhFR_1wB5IDjKmIqO1e959NBZDA";
 
-    // Admin State
+    // Admin & Plan State
     let isAdminLoggedIn = false;
     let isAdminVipActive = false;
     let currentHudFilter = 'ALL';
+    let lastVipAiResult = null;
+    let lastDetectedVipModel = "";
+    let lastDetectedNormalModel = "";
+    let aiChatHistory = [];
+
+    // Default Next FF Update Date (Admin can update anytime from Admin Dashboard)
+    const DEFAULT_FF_UPDATE_DATE = "2027-02-05";
+
+    function getFfUpdateDateStr() {
+      return localStorage.getItem('jod_ff_next_update_date') || DEFAULT_FF_UPDATE_DATE;
+    }
+
+    function getAutoExpiryTimestamp() {
+      const updateStr = getFfUpdateDateStr();
+      const parts = updateStr.split('-');
+      if (parts.length !== 3) return Date.now() + (30 * 24 * 60 * 60 * 1000);
+      const updateDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 0, 0, 0);
+      return updateDate.getTime() - (24 * 60 * 60 * 1000);
+    }
+
+    function formatReadableDate(ts) {
+      const d = new Date(ts);
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    // ==========================================
+    // USER PREMIUM ACCESS CHECK (9 RS / 15 RS / ADMIN)
+    // ==========================================
+    function getUserPremiumState() {
+      const raw = localStorage.getItem('jod_user_vip_plan');
+      if (!raw) return null;
+      try {
+        const plan = JSON.parse(raw);
+        const expiryTs = getAutoExpiryTimestamp();
+        if (Date.now() >= expiryTs) {
+          localStorage.removeItem('jod_user_vip_plan');
+          return { expired: true };
+        }
+        return plan;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function hasPremiumOrAdminAccess() {
+      if (isAdminLoggedIn && isAdminVipActive) return true;
+      const plan = getUserPremiumState();
+      return !!(plan && !plan.expired);
+    }
+
+    function saveUserPremiumState(planObj) {
+      localStorage.setItem('jod_user_vip_plan', JSON.stringify(planObj));
+    }
+
+    function onSelectPlanPurchase(maxModels) {
+      localStorage.setItem('jod_pending_plan_models', String(maxModels));
+      showToast(`Razorpay khul raha hai (${maxModels === 1 ? '₹9 • 1 Model' : '₹15 • 3 Models'})...`);
+    }
+
+    function activatePaidPlan(maxModels) {
+      const expiryTs = getAutoExpiryTimestamp();
+      if (Date.now() >= expiryTs) {
+        showToast("⚠️ FF Update kal hai! Naya update aane ke baad plan active hoga.");
+        return;
+      }
+      const planData = {
+        planPrice: maxModels === 1 ? 9 : 15,
+        maxModels: maxModels,
+        generatedProfiles: [],
+        activatedAt: Date.now()
+      };
+      saveUserPremiumState(planData);
+      closeModal('premiumModal');
+      syncAdminUI();
+      showToast(`🎉 ₹${planData.planPrice} Premium Active! AI Analyzer, Live AI Chat & Uploads unlock ho gaye hain.`);
+    }
+
+    function saveFfUpdateDate() {
+      const val = document.getElementById('adminFfUpdateDateInput').value;
+      if (!val) { showToast("Valid date chunein!"); return; }
+      localStorage.setItem('jod_ff_next_update_date', val);
+      syncAdminUI();
+      showToast("✅ FF Update Date saved! Plans 1 din pehle auto-expire honge.");
+    }
 
     // ==========================================
     // 115+ VERIFIED MULTI-BRAND PHONE DATABASE
     // ==========================================
     const PHONE_DATABASE = [
       // Vivo
-      { brand: "Vivo", model: "Vivo T4 Ultra", processor: "MediaTek Dimensity 9300+", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
-      { brand: "Vivo", model: "Vivo T3 Ultra", processor: "MediaTek Dimensity 9200+", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Vivo", model: "Vivo T3 Pro 5G", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Vivo", model: "Vivo T3 5G", processor: "MediaTek Dimensity 7200", tier: "mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Vivo", model: "Vivo T3x 5G", processor: "Qualcomm Snapdragon 6 Gen 1", tier: "mid", defaultRam: 6, suggestedHz: 120 },
-      { brand: "Vivo", model: "Vivo T2 Pro 5G", processor: "MediaTek Dimensity 7200", tier: "mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Vivo", model: "Vivo V40 Pro", processor: "MediaTek Dimensity 9200+", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Vivo", model: "Vivo V40 5G", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Vivo", model: "Vivo V30 Pro", processor: "MediaTek Dimensity 8200", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Vivo", model: "Vivo X100 Pro", processor: "MediaTek Dimensity 9300", tier: "flagship", defaultRam: 16, suggestedHz: 120 },
-      { brand: "Vivo", model: "Vivo Y28 5G", processor: "MediaTek Dimensity 6020", tier: "entry", defaultRam: 6, suggestedHz: 90 },
+      { brand: "Vivo", model: "Vivo T4 Ultra", processor: "MediaTek Dimensity 9300+", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo T3 Ultra", processor: "MediaTek Dimensity 9200+", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo T3 Pro 5G", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo T3 5G", processor: "MediaTek Dimensity 7200", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo T3x 5G", processor: "Qualcomm Snapdragon 6 Gen 1", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo T2 Pro 5G", processor: "MediaTek Dimensity 7200", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo V40 Pro", processor: "MediaTek Dimensity 9200+", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo V40 5G", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo V30 Pro", processor: "MediaTek Dimensity 8200", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo X100 Pro", processor: "MediaTek Dimensity 9300", tier: "flagship", defaultRam: 16, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo Y28 5G", processor: "MediaTek Dimensity 6020", tier: "entry", defaultRam: 6, suggestedHz: 90, os: "android14", ui: "funtouch" },
 
       // iQOO
-      { brand: "iQOO", model: "iQOO 13 5G", processor: "Qualcomm Snapdragon 8 Elite", tier: "flagship", defaultRam: 12, suggestedHz: 144 },
-      { brand: "iQOO", model: "iQOO 12 5G", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 144 },
-      { brand: "iQOO", model: "iQOO Neo 9 Pro", processor: "Qualcomm Snapdragon 8 Gen 2", tier: "flagship", defaultRam: 8, suggestedHz: 144 },
-      { brand: "iQOO", model: "iQOO Neo 7 Pro", processor: "Qualcomm Snapdragon 8+ Gen 1", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "iQOO", model: "iQOO Z9s Pro 5G", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "iQOO", model: "iQOO Z9 5G", processor: "MediaTek Dimensity 7200", tier: "mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "iQOO", model: "iQOO Z9x 5G", processor: "Qualcomm Snapdragon 6 Gen 1", tier: "mid", defaultRam: 6, suggestedHz: 120 },
-      { brand: "iQOO", model: "iQOO Z7 Pro 5G", processor: "MediaTek Dimensity 7200", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+      { brand: "iQOO", model: "iQOO 13 5G", processor: "Qualcomm Snapdragon 8 Elite", tier: "flagship", defaultRam: 12, suggestedHz: 144, os: "android15", ui: "funtouch" },
+      { brand: "iQOO", model: "iQOO 12 5G", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 144, os: "android14", ui: "funtouch" },
+      { brand: "iQOO", model: "iQOO Neo 9 Pro", processor: "Qualcomm Snapdragon 8 Gen 2", tier: "flagship", defaultRam: 8, suggestedHz: 144, os: "android14", ui: "funtouch" },
+      { brand: "iQOO", model: "iQOO Neo 7 Pro", processor: "Qualcomm Snapdragon 8+ Gen 1", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "iQOO", model: "iQOO Z9s Pro 5G", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "iQOO", model: "iQOO Z9 5G", processor: "MediaTek Dimensity 7200", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "iQOO", model: "iQOO Z9x 5G", processor: "Qualcomm Snapdragon 6 Gen 1", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "iQOO", model: "iQOO Z7 Pro 5G", processor: "MediaTek Dimensity 7200", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
 
       // Redmi & Xiaomi
-      { brand: "Redmi", model: "Redmi Note 14 Pro+ 5G", processor: "Qualcomm Snapdragon 7s Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Redmi", model: "Redmi Note 13 Pro+ 5G", processor: "MediaTek Dimensity 7200-Ultra", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Redmi", model: "Redmi Note 13 Pro 5G", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Redmi", model: "Redmi Note 13 5G", processor: "MediaTek Dimensity 6080", tier: "mid", defaultRam: 6, suggestedHz: 120 },
-      { brand: "Redmi", model: "Redmi Note 13 4G", processor: "Qualcomm Snapdragon 685", tier: "entry", defaultRam: 6, suggestedHz: 120 },
-      { brand: "Redmi", model: "Redmi Note 12 5G", processor: "Qualcomm Snapdragon 4 Gen 1", tier: "mid", defaultRam: 6, suggestedHz: 120 },
-      { brand: "Redmi", model: "Redmi 13C 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 4, suggestedHz: 90 },
-      { brand: "Redmi", model: "Redmi 12 5G", processor: "Qualcomm Snapdragon 4 Gen 2", tier: "mid", defaultRam: 6, suggestedHz: 90 },
-      { brand: "Xiaomi", model: "Xiaomi 14", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
-      { brand: "Xiaomi", model: "Xiaomi 14 CIVI", processor: "Qualcomm Snapdragon 8s Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
+      { brand: "Redmi", model: "Redmi Note 14 Pro+ 5G", processor: "Qualcomm Snapdragon 7s Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
+      { brand: "Redmi", model: "Redmi Note 13 Pro+ 5G", processor: "MediaTek Dimensity 7200-Ultra", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
+      { brand: "Redmi", model: "Redmi Note 13 Pro 5G", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
+      { brand: "Redmi", model: "Redmi Note 13 5G", processor: "MediaTek Dimensity 6080", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "hyperos" },
+      { brand: "Redmi", model: "Redmi Note 13 4G", processor: "Qualcomm Snapdragon 685", tier: "entry", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "hyperos" },
+      { brand: "Redmi", model: "Redmi Note 12 5G", processor: "Qualcomm Snapdragon 4 Gen 1", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android13", ui: "hyperos" },
+      { brand: "Redmi", model: "Redmi 13C 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 4, suggestedHz: 90, os: "android14", ui: "hyperos" },
+      { brand: "Redmi", model: "Redmi 12 5G", processor: "Qualcomm Snapdragon 4 Gen 2", tier: "mid", defaultRam: 6, suggestedHz: 90, os: "android14", ui: "hyperos" },
+      { brand: "Xiaomi", model: "Xiaomi 14", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "hyperos" },
+      { brand: "Xiaomi", model: "Xiaomi 14 CIVI", processor: "Qualcomm Snapdragon 8s Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
 
       // POCO
-      { brand: "POCO", model: "POCO F6 5G", processor: "Qualcomm Snapdragon 8s Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "POCO", model: "POCO X6 Pro 5G", processor: "MediaTek Dimensity 8300-Ultra", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "POCO", model: "POCO X6 5G", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "POCO", model: "POCO M6 Pro 5G", processor: "Qualcomm Snapdragon 4 Gen 2", tier: "mid", defaultRam: 6, suggestedHz: 90 },
-      { brand: "POCO", model: "POCO C65", processor: "MediaTek Helio G85", tier: "entry", defaultRam: 4, suggestedHz: 90 },
+      { brand: "POCO", model: "POCO F6 5G", processor: "Qualcomm Snapdragon 8s Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
+      { brand: "POCO", model: "POCO X6 Pro 5G", processor: "MediaTek Dimensity 8300-Ultra", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
+      { brand: "POCO", model: "POCO X6 5G", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
+      { brand: "POCO", model: "POCO M6 Pro 5G", processor: "Qualcomm Snapdragon 4 Gen 2", tier: "mid", defaultRam: 6, suggestedHz: 90, os: "android14", ui: "hyperos" },
+      { brand: "POCO", model: "POCO C65", processor: "MediaTek Helio G85", tier: "entry", defaultRam: 4, suggestedHz: 90, os: "android13", ui: "hyperos" },
 
       // Samsung
-      { brand: "Samsung", model: "Samsung Galaxy S24 Ultra", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
-      { brand: "Samsung", model: "Samsung Galaxy S23 Ultra", processor: "Qualcomm Snapdragon 8 Gen 2", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
-      { brand: "Samsung", model: "Samsung Galaxy S23 FE", processor: "Samsung Exynos 2200", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Samsung", model: "Samsung Galaxy A55 5G", processor: "Samsung Exynos 1480", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Samsung", model: "Samsung Galaxy A35 5G", processor: "Samsung Exynos 1380", tier: "mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Samsung", model: "Samsung Galaxy M35 5G", processor: "Samsung Exynos 1380", tier: "mid", defaultRam: 6, suggestedHz: 120 },
-      { brand: "Samsung", model: "Samsung Galaxy M34 5G", processor: "Samsung Exynos 1280", tier: "mid", defaultRam: 6, suggestedHz: 120 },
-      { brand: "Samsung", model: "Samsung Galaxy A15 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 6, suggestedHz: 90 },
-      { brand: "Samsung", model: "Samsung Galaxy F15 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 4, suggestedHz: 90 },
+      { brand: "Samsung", model: "Samsung Galaxy S24 Ultra", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "oneui" },
+      { brand: "Samsung", model: "Samsung Galaxy S23 Ultra", processor: "Qualcomm Snapdragon 8 Gen 2", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android14", ui: "oneui" },
+      { brand: "Samsung", model: "Samsung Galaxy S23 FE", processor: "Samsung Exynos 2200", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oneui" },
+      { brand: "Samsung", model: "Samsung Galaxy A55 5G", processor: "Samsung Exynos 1480", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oneui" },
+      { brand: "Samsung", model: "Samsung Galaxy A35 5G", processor: "Samsung Exynos 1380", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oneui" },
+      { brand: "Samsung", model: "Samsung Galaxy M35 5G", processor: "Samsung Exynos 1380", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "oneui" },
+      { brand: "Samsung", model: "Samsung Galaxy M34 5G", processor: "Samsung Exynos 1280", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "oneui" },
+      { brand: "Samsung", model: "Samsung Galaxy A15 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 6, suggestedHz: 90, os: "android14", ui: "oneui" },
+      { brand: "Samsung", model: "Samsung Galaxy F15 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 4, suggestedHz: 90, os: "android14", ui: "oneui" },
 
       // Realme
-      { brand: "Realme", model: "Realme GT 6", processor: "Qualcomm Snapdragon 8s Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
-      { brand: "Realme", model: "Realme GT 6T", processor: "Qualcomm Snapdragon 7+ Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Realme", model: "Realme 13 Pro+ 5G", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Realme", model: "Realme 12 Pro 5G", processor: "Qualcomm Snapdragon 6 Gen 1", tier: "mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Realme", model: "Realme 12x 5G", processor: "MediaTek Dimensity 6100+", tier: "mid", defaultRam: 6, suggestedHz: 120 },
-      { brand: "Realme", model: "Realme Narzo 70 Pro 5G", processor: "MediaTek Dimensity 7050", tier: "mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Realme", model: "Realme Narzo 60x 5G", processor: "MediaTek Dimensity 6100+", tier: "mid", defaultRam: 6, suggestedHz: 120 },
-      { brand: "Realme", model: "Realme C67 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 4, suggestedHz: 120 },
+      { brand: "Realme", model: "Realme GT 6", processor: "Qualcomm Snapdragon 8s Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "Realme", model: "Realme GT 6T", processor: "Qualcomm Snapdragon 7+ Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "Realme", model: "Realme 13 Pro+ 5G", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "Realme", model: "Realme 12 Pro 5G", processor: "Qualcomm Snapdragon 6 Gen 1", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "Realme", model: "Realme 12x 5G", processor: "MediaTek Dimensity 6100+", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "Realme", model: "Realme Narzo 70 Pro 5G", processor: "MediaTek Dimensity 7050", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "Realme", model: "Realme Narzo 60x 5G", processor: "MediaTek Dimensity 6100+", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android13", ui: "oxygen" },
+      { brand: "Realme", model: "Realme C67 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 4, suggestedHz: 120, os: "android13", ui: "oxygen" },
 
       // OnePlus
-      { brand: "OnePlus", model: "OnePlus 13", processor: "Qualcomm Snapdragon 8 Elite", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
-      { brand: "OnePlus", model: "OnePlus 12", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
-      { brand: "OnePlus", model: "OnePlus 12R", processor: "Qualcomm Snapdragon 8 Gen 2", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "OnePlus", model: "OnePlus Nord 4", processor: "Qualcomm Snapdragon 7+ Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "OnePlus", model: "OnePlus Nord CE 4", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "OnePlus", model: "OnePlus Nord CE 4 Lite", processor: "Qualcomm Snapdragon 695", tier: "mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "OnePlus", model: "OnePlus Nord CE 3 Lite", processor: "Qualcomm Snapdragon 695", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+      { brand: "OnePlus", model: "OnePlus 13", processor: "Qualcomm Snapdragon 8 Elite", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "oxygen" },
+      { brand: "OnePlus", model: "OnePlus 12", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "OnePlus", model: "OnePlus 12R", processor: "Qualcomm Snapdragon 8 Gen 2", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "OnePlus", model: "OnePlus Nord 4", processor: "Qualcomm Snapdragon 7+ Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "OnePlus", model: "OnePlus Nord CE 4", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "OnePlus", model: "OnePlus Nord CE 4 Lite", processor: "Qualcomm Snapdragon 695", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "OnePlus", model: "OnePlus Nord CE 3 Lite", processor: "Qualcomm Snapdragon 695", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android13", ui: "oxygen" },
 
       // OPPO
-      { brand: "OPPO", model: "OPPO Reno 12 Pro 5G", processor: "MediaTek Dimensity 7300-Energy", tier: "upper_mid", defaultRam: 12, suggestedHz: 120 },
-      { brand: "OPPO", model: "OPPO Reno 11 5G", processor: "MediaTek Dimensity 7050", tier: "mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "OPPO", model: "OPPO F27 Pro+ 5G", processor: "MediaTek Dimensity 7050", tier: "mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "OPPO", model: "OPPO K12x 5G", processor: "MediaTek Dimensity 6300", tier: "mid", defaultRam: 6, suggestedHz: 120 },
-      { brand: "OPPO", model: "OPPO A59 5G", processor: "MediaTek Dimensity 6020", tier: "entry", defaultRam: 4, suggestedHz: 90 },
+      { brand: "OPPO", model: "OPPO Reno 12 Pro 5G", processor: "MediaTek Dimensity 7300-Energy", tier: "upper_mid", defaultRam: 12, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "OPPO", model: "OPPO Reno 11 5G", processor: "MediaTek Dimensity 7050", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "OPPO", model: "OPPO F27 Pro+ 5G", processor: "MediaTek Dimensity 7050", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "OPPO", model: "OPPO K12x 5G", processor: "MediaTek Dimensity 6300", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "OPPO", model: "OPPO A59 5G", processor: "MediaTek Dimensity 6020", tier: "entry", defaultRam: 4, suggestedHz: 90, os: "android13", ui: "oxygen" },
 
       // Motorola
-      { brand: "Motorola", model: "Motorola Edge 50 Pro", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 144 },
-      { brand: "Motorola", model: "Motorola Edge 50 Fusion", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 144 },
-      { brand: "Motorola", model: "Moto G85 5G", processor: "Qualcomm Snapdragon 6s Gen 3", tier: "mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Motorola", model: "Moto G64 5G", processor: "MediaTek Dimensity 7025", tier: "mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Motorola", model: "Moto G34 5G", processor: "Qualcomm Snapdragon 695", tier: "mid", defaultRam: 8, suggestedHz: 120 },
+      { brand: "Motorola", model: "Motorola Edge 50 Pro", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 144, os: "android14", ui: "stock" },
+      { brand: "Motorola", model: "Motorola Edge 50 Fusion", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 144, os: "android14", ui: "stock" },
+      { brand: "Motorola", model: "Moto G85 5G", processor: "Qualcomm Snapdragon 6s Gen 3", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
+      { brand: "Motorola", model: "Moto G64 5G", processor: "MediaTek Dimensity 7025", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
+      { brand: "Motorola", model: "Moto G34 5G", processor: "Qualcomm Snapdragon 695", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
 
       // Nothing
-      { brand: "Nothing", model: "Nothing Phone (2)", processor: "Qualcomm Snapdragon 8+ Gen 1", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
-      { brand: "Nothing", model: "Nothing Phone (2a)", processor: "MediaTek Dimensity 7200 Pro", tier: "upper_mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Nothing", model: "CMF Phone 1", processor: "MediaTek Dimensity 7300", tier: "mid", defaultRam: 6, suggestedHz: 120 },
+      { brand: "Nothing", model: "Nothing Phone (2)", processor: "Qualcomm Snapdragon 8+ Gen 1", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android14", ui: "stock" },
+      { brand: "Nothing", model: "Nothing Phone (2a)", processor: "MediaTek Dimensity 7200 Pro", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
+      { brand: "Nothing", model: "CMF Phone 1", processor: "MediaTek Dimensity 7300", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "stock" },
 
       // Infinix & Tecno
-      { brand: "Infinix", model: "Infinix GT 20 Pro", processor: "MediaTek Dimensity 8200 Ultimate", tier: "upper_mid", defaultRam: 8, suggestedHz: 144 },
-      { brand: "Infinix", model: "Infinix Note 40 Pro 5G", processor: "MediaTek Dimensity 7020", tier: "mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Infinix", model: "Infinix Hot 40i", processor: "Unisoc T606", tier: "entry", defaultRam: 4, suggestedHz: 90 },
-      { brand: "Tecno", model: "Tecno Pova 6 Pro 5G", processor: "MediaTek Dimensity 6080", tier: "mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Tecno", model: "Tecno Camon 30 5G", processor: "MediaTek Dimensity 7020", tier: "mid", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Tecno", model: "Tecno Spark 20C", processor: "MediaTek Helio G36", tier: "entry", defaultRam: 4, suggestedHz: 90 },
+      { brand: "Infinix", model: "Infinix GT 20 Pro", processor: "MediaTek Dimensity 8200 Ultimate", tier: "upper_mid", defaultRam: 8, suggestedHz: 144, os: "android14", ui: "stock" },
+      { brand: "Infinix", model: "Infinix Note 40 Pro 5G", processor: "MediaTek Dimensity 7020", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
+      { brand: "Infinix", model: "Infinix Hot 40i", processor: "Unisoc T606", tier: "entry", defaultRam: 4, suggestedHz: 90, os: "android13", ui: "stock" },
+      { brand: "Tecno", model: "Tecno Pova 6 Pro 5G", processor: "MediaTek Dimensity 6080", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
+      { brand: "Tecno", model: "Tecno Camon 30 5G", processor: "MediaTek Dimensity 7020", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
+      { brand: "Tecno", model: "Tecno Spark 20C", processor: "MediaTek Helio G36", tier: "entry", defaultRam: 4, suggestedHz: 90, os: "android13", ui: "stock" },
 
       // Asus ROG
-      { brand: "Asus", model: "Asus ROG Phone 8 Pro", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 16, suggestedHz: 144 },
-      { brand: "Asus", model: "Asus ROG Phone 7 Ultimate", processor: "Qualcomm Snapdragon 8 Gen 2", tier: "flagship", defaultRam: 16, suggestedHz: 144 },
+      { brand: "Asus", model: "Asus ROG Phone 8 Pro", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 16, suggestedHz: 144, os: "android14", ui: "stock" },
+      { brand: "Asus", model: "Asus ROG Phone 7 Ultimate", processor: "Qualcomm Snapdragon 8 Gen 2", tier: "flagship", defaultRam: 16, suggestedHz: 144, os: "android14", ui: "stock" },
 
       // Google Pixel
-      { brand: "Google Pixel", model: "Google Pixel 9 Pro XL", processor: "Google Tensor G4", tier: "flagship", defaultRam: 16, suggestedHz: 120 },
-      { brand: "Google Pixel", model: "Google Pixel 8 Pro", processor: "Google Tensor G3", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
-      { brand: "Google Pixel", model: "Google Pixel 8a", processor: "Google Tensor G3", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Google Pixel", model: "Google Pixel 7a", processor: "Google Tensor G2", tier: "upper_mid", defaultRam: 8, suggestedHz: 90 },
+      { brand: "Google Pixel", model: "Google Pixel 9 Pro XL", processor: "Google Tensor G4", tier: "flagship", defaultRam: 16, suggestedHz: 120, os: "android15", ui: "stock" },
+      { brand: "Google Pixel", model: "Google Pixel 8 Pro", processor: "Google Tensor G3", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android14", ui: "stock" },
+      { brand: "Google Pixel", model: "Google Pixel 8a", processor: "Google Tensor G3", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
+      { brand: "Google Pixel", model: "Google Pixel 7a", processor: "Google Tensor G2", tier: "upper_mid", defaultRam: 8, suggestedHz: 90, os: "android14", ui: "stock" },
 
       // Apple iPhone (11 to 18)
-      { brand: "Apple iPhone", model: "iPhone 18 Pro Max", processor: "Apple A20 Pro", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
-      { brand: "Apple iPhone", model: "iPhone 18 Pro", processor: "Apple A20 Pro", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
-      { brand: "Apple iPhone", model: "iPhone 18", processor: "Apple A20", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Apple iPhone", model: "iPhone 17 Pro Max", processor: "Apple A19 Pro", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
-      { brand: "Apple iPhone", model: "iPhone 17 Pro", processor: "Apple A19 Pro", tier: "flagship", defaultRam: 12, suggestedHz: 120 },
-      { brand: "Apple iPhone", model: "iPhone 17", processor: "Apple A19", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Apple iPhone", model: "iPhone 16 Pro Max", processor: "Apple A18 Pro", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Apple iPhone", model: "iPhone 16 Pro", processor: "Apple A18 Pro", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Apple iPhone", model: "iPhone 16", processor: "Apple A18", tier: "flagship", defaultRam: 8, suggestedHz: 60 },
-      { brand: "Apple iPhone", model: "iPhone 15 Pro Max", processor: "Apple A17 Pro", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Apple iPhone", model: "iPhone 15 Pro", processor: "Apple A17 Pro", tier: "flagship", defaultRam: 8, suggestedHz: 120 },
-      { brand: "Apple iPhone", model: "iPhone 15", processor: "Apple A16 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 60 },
-      { brand: "Apple iPhone", model: "iPhone 14 Pro Max", processor: "Apple A16 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 120 },
-      { brand: "Apple iPhone", model: "iPhone 14 Pro", processor: "Apple A16 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 120 },
-      { brand: "Apple iPhone", model: "iPhone 14", processor: "Apple A15 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 60 },
-      { brand: "Apple iPhone", model: "iPhone 13 Pro Max", processor: "Apple A15 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 120 },
-      { brand: "Apple iPhone", model: "iPhone 13 Pro", processor: "Apple A15 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 120 },
-      { brand: "Apple iPhone", model: "iPhone 13", processor: "Apple A15 Bionic", tier: "flagship", defaultRam: 4, suggestedHz: 60 },
-      { brand: "Apple iPhone", model: "iPhone 12 Pro Max", processor: "Apple A14 Bionic", tier: "upper_mid", defaultRam: 6, suggestedHz: 60 },
-      { brand: "Apple iPhone", model: "iPhone 12 Pro", processor: "Apple A14 Bionic", tier: "upper_mid", defaultRam: 6, suggestedHz: 60 },
-      { brand: "Apple iPhone", model: "iPhone 12", processor: "Apple A14 Bionic", tier: "upper_mid", defaultRam: 4, suggestedHz: 60 },
-      { brand: "Apple iPhone", model: "iPhone 11 Pro Max", processor: "Apple A13 Bionic", tier: "upper_mid", defaultRam: 4, suggestedHz: 60 },
-      { brand: "Apple iPhone", model: "iPhone 11 Pro", processor: "Apple A13 Bionic", tier: "upper_mid", defaultRam: 4, suggestedHz: 60 },
-      { brand: "Apple iPhone", model: "iPhone 11", processor: "Apple A13 Bionic", tier: "upper_mid", defaultRam: 4, suggestedHz: 60 }
+      { brand: "Apple iPhone", model: "iPhone 18 Pro Max", processor: "Apple A20 Pro", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 18 Pro", processor: "Apple A20 Pro", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 18", processor: "Apple A20", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 17 Pro Max", processor: "Apple A19 Pro", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 17 Pro", processor: "Apple A19 Pro", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 17", processor: "Apple A19", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 16 Pro Max", processor: "Apple A18 Pro", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 16 Pro", processor: "Apple A18 Pro", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 16", processor: "Apple A18", tier: "flagship", defaultRam: 8, suggestedHz: 60, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 15 Pro Max", processor: "Apple A17 Pro", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 15 Pro", processor: "Apple A17 Pro", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 15", processor: "Apple A16 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 60, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 14 Pro Max", processor: "Apple A16 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 14 Pro", processor: "Apple A16 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 14", processor: "Apple A15 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 60, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 13 Pro Max", processor: "Apple A15 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 13 Pro", processor: "Apple A15 Bionic", tier: "flagship", defaultRam: 6, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 13", processor: "Apple A15 Bionic", tier: "flagship", defaultRam: 4, suggestedHz: 60, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 12 Pro Max", processor: "Apple A14 Bionic", tier: "upper_mid", defaultRam: 6, suggestedHz: 60, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 12 Pro", processor: "Apple A14 Bionic", tier: "upper_mid", defaultRam: 6, suggestedHz: 60, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 12", processor: "Apple A14 Bionic", tier: "upper_mid", defaultRam: 4, suggestedHz: 60, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 11 Pro Max", processor: "Apple A13 Bionic", tier: "upper_mid", defaultRam: 4, suggestedHz: 60, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 11 Pro", processor: "Apple A13 Bionic", tier: "upper_mid", defaultRam: 4, suggestedHz: 60, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 11", processor: "Apple A13 Bionic", tier: "upper_mid", defaultRam: 4, suggestedHz: 60, os: "ios", ui: "ios_ui" }
     ];
 
     let isCalcManual = false;
@@ -1785,11 +2265,497 @@
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
       document.getElementById('tab-' + tabName).classList.add('active');
       document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-      el.classList.add('active');
+      if (el) el.classList.add('active');
     }
 
     // ==========================================
-    // CALCULATOR SEARCH & FILTER
+    // AI PHONE SPECS LOOKUP HELPER (LOCAL DB + GEMINI AI)
+    // ==========================================
+    function guessSpecsFromBrandHeuristics(modelName) {
+      const m = modelName.toLowerCase();
+      // First check exact or partial match in verified database
+      const exact = PHONE_DATABASE.find(p => p.model.toLowerCase() === m) ||
+                    PHONE_DATABASE.find(p => p.model.toLowerCase().includes(m) || m.includes(p.model.toLowerCase()));
+      if (exact) {
+        return {
+          processor: exact.processor,
+          tier: exact.tier,
+          ram: exact.defaultRam,
+          hz: exact.suggestedHz,
+          os: exact.os,
+          ui: exact.ui,
+          storage: exact.defaultRam >= 12 ? "256 GB" : "128 GB"
+        };
+      }
+
+      // Brand & tier heuristics for unknown models
+      let os = "android14";
+      let ui = "stock";
+      let processor = "Octa-Core Gaming Processor";
+      let tier = "mid";
+      let ram = 8;
+      let hz = 120;
+
+      if (m.includes("iphone") || m.includes("apple")) {
+        os = "ios"; ui = "ios_ui"; processor = "Apple Bionic Chipset"; tier = "flagship"; ram = 8;
+        hz = m.includes("pro") ? 120 : 60;
+      } else if (m.includes("vivo") || m.includes("iqoo")) {
+        ui = "funtouch"; processor = m.includes("iqoo") ? "Snapdragon / Dimensity Gaming" : "MediaTek Dimensity Series";
+      } else if (m.includes("redmi") || m.includes("poco") || m.includes("xiaomi") || m.includes("mi ")) {
+        ui = "hyperos"; processor = m.includes("poco f") || m.includes("pro+") ? "Snapdragon 7/8 Series" : "MediaTek Dimensity / Snapdragon";
+      } else if (m.includes("samsung") || m.includes("galaxy")) {
+        ui = "oneui"; processor = m.includes("s2") ? "Snapdragon 8 Gen Series" : "Samsung Exynos / Snapdragon";
+      } else if (m.includes("oneplus") || m.includes("realme") || m.includes("oppo")) {
+        ui = "oxygen"; processor = "Snapdragon / Dimensity Octa-Core";
+      }
+
+      if (m.includes("ultra") || m.includes("pro max") || m.includes("rog") || m.includes("gt ")) {
+        tier = "flagship"; ram = 12; hz = m.includes("rog") ? 144 : 120;
+      } else if (m.includes("pro") || m.includes("plus") || m.includes("neo")) {
+        tier = "upper_mid"; ram = 8;
+      }
+
+      return { processor, tier, ram, hz, os, ui, storage: ram >= 12 ? "256 GB" : "128 GB" };
+    }
+
+    async function fetchAiDeviceSpecs(modelName) {
+      const heuristic = guessSpecsFromBrandHeuristics(modelName);
+      if (!GEMINI_AI_API_KEY) return heuristic;
+
+      try {
+        const promptText =
+          `Return ONLY valid JSON for mobile phone "${modelName}" with keys: ` +
+          `processor (string chipset name), tier ("flagship"|"upper_mid"|"mid"|"entry"), ` +
+          `ram (number: 3,4,6,8,12, or 16), hz (number: 60,90,120, or 144), ` +
+          `os ("android15"|"android14"|"android13"|"android12"|"ios"), ` +
+          `ui ("funtouch"|"hyperos"|"oneui"|"oxygen"|"stock"|"ios_ui").`;
+
+        const url = `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash-lite:generateContent?key=${encodeURIComponent(GEMINI_AI_API_KEY)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: promptText }] }],
+            generationConfig: { temperature: 0.1, maxOutputTokens: 160 }
+          })
+        });
+        if (!res.ok) return heuristic;
+        const data = await res.json();
+        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const match = txt.match(/\{[\s\S]*\}/);
+        if (!match) return heuristic;
+        const parsed = JSON.parse(match[0]);
+
+        const validTiers = ["flagship", "upper_mid", "mid", "entry"];
+        const validRams = [3, 4, 6, 8, 12, 16];
+        const validHz = [60, 90, 120, 144];
+        const validOs = ["android15", "android14", "android13", "android12", "ios"];
+        const validUi = ["funtouch", "hyperos", "oneui", "oxygen", "stock", "ios_ui"];
+
+        return {
+          processor: parsed.processor || heuristic.processor,
+          tier: validTiers.includes(parsed.tier) ? parsed.tier : heuristic.tier,
+          ram: validRams.includes(Number(parsed.ram)) ? Number(parsed.ram) : heuristic.ram,
+          hz: validHz.includes(Number(parsed.hz)) ? Number(parsed.hz) : heuristic.hz,
+          os: validOs.includes(parsed.os) ? parsed.os : heuristic.os,
+          ui: validUi.includes(parsed.ui) ? parsed.ui : heuristic.ui,
+          storage: Number(parsed.ram) >= 12 ? "256 GB" : "128 GB"
+        };
+      } catch (e) {
+        return heuristic;
+      }
+    }
+
+    // Auto-fill specs in Normal Calculator when manual phone name is entered
+    async function autoFillNormalManualSpecs() {
+      const model = document.getElementById('calcManualPhone').value.trim();
+      if (!model || model.toLowerCase() === lastDetectedNormalModel.toLowerCase()) return;
+
+      const btn = document.getElementById('aiNormalDetectBtn');
+      const banner = document.getElementById('calcManualAiBanner');
+      if (btn) { btn.disabled = true; btn.innerText = "..."; }
+
+      const specs = await fetchAiDeviceSpecs(model);
+      lastDetectedNormalModel = model;
+
+      document.getElementById('calcProcessor').value = specs.processor;
+      document.getElementById('calcTier').value = specs.tier;
+      document.getElementById('calcRam').value = String(specs.ram);
+      document.getElementById('calcHz').value = String(specs.hz);
+      document.getElementById('calcStorage').value = specs.storage;
+
+      if (banner) {
+        banner.innerText = `🤖 AI Found Specs: ${specs.processor} • ${specs.ram}GB RAM • ${specs.hz}Hz`;
+        banner.classList.remove('hidden');
+      }
+      if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> AI Fill`; }
+    }
+
+    // Auto-fill specs in VIP Calculator when phone model is typed
+    let vipTypingTimer = null;
+    function onVipModelTyping() {
+      clearTimeout(vipTypingTimer);
+      vipTypingTimer = setTimeout(() => {
+        autoFillVipDeviceSpecs(false);
+      }, 650);
+    }
+
+    async function autoFillVipDeviceSpecs(forceToast = false) {
+      const model = document.getElementById('vipPhoneModel').value.trim();
+      if (!model || model.length < 3) return;
+      if (!forceToast && model.toLowerCase() === lastDetectedVipModel.toLowerCase()) return;
+
+      const btn = document.getElementById('vipAiDetectBtn');
+      const banner = document.getElementById('vipAutoSpecBanner');
+      if (btn) { btn.disabled = true; btn.innerText = "..."; }
+
+      const specs = await fetchAiDeviceSpecs(model);
+      lastDetectedVipModel = model;
+
+      document.getElementById('vipOsVersion').value = specs.os;
+      document.getElementById('vipSoftware').value = specs.ui;
+      document.getElementById('vipRam').value = String(specs.ram);
+      document.getElementById('vipStorage').value = specs.ram >= 12 ? "256_high" : "128_ok";
+
+      if (banner) {
+        banner.innerText = `🤖 AI Auto-Detected (${model}): ${specs.processor} • ${specs.ram}GB RAM • ${specs.hz}Hz`;
+        banner.classList.remove('hidden');
+      }
+      if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> AI Detect`; }
+      if (forceToast) showToast(`AI ne ${model} ke specs auto-fill kar diye!`);
+    }
+
+    // ==========================================
+    // VIP AI DIAGNOSTIC CALCULATOR (LIVE API + SLOT LIMITS)
+    // ==========================================
+    async function goVipStep(stepNum) {
+      if (stepNum === 2) {
+        const model = document.getElementById('vipPhoneModel').value.trim();
+        if (!model) {
+          showToast("Pehle apne phone ka model naam likhein!");
+          return;
+        }
+        if (model.toLowerCase() !== lastDetectedVipModel.toLowerCase()) {
+          await autoFillVipDeviceSpecs(false);
+        }
+      }
+      document.getElementById('vipStep1').classList.add('hidden');
+      document.getElementById('vipStep2').classList.add('hidden');
+      document.getElementById('vipStep3').classList.add('hidden');
+      document.getElementById('vipStep' + stepNum).classList.remove('hidden');
+    }
+
+    function computeLocalVipCalibration(params) {
+      let gen = params.oldGen;
+      let red = params.oldRed;
+      let fireBtn = 45;
+      let dpi = 510;
+      let diagnosisMsg = "";
+
+      if (params.problem === 'overdrag') {
+        gen = params.oldGen - 11;
+        red = params.oldRed - 13;
+        fireBtn = 48;
+        dpi = 480;
+        diagnosisMsg = `<strong>AI VIP Diagnosis (${params.model}):</strong> Aapki purani sensitivity (${params.oldGen}/${params.oldRed}) zyada hone se goli head ke upar ja rahi thi. AI ne recoil control ke liye General aur Red Dot ko stabilize kiya hai aur Fire Button (${fireBtn}%) set kiya hai taaki drag smooth ruke.`;
+      } else if (params.problem === 'bodylock') {
+        gen = params.oldGen + 14;
+        red = params.oldRed + 16;
+        fireBtn = 42;
+        dpi = 545;
+        diagnosisMsg = `<strong>AI VIP Diagnosis (${params.model}):</strong> Aim chest/body par lock ho raha tha kyunki drag speed kam thi. AI ne head-snap boost (+14/+16) aur chhota Fire Button (${fireBtn}%) set kiya hai taaki halke swipe se goli seedha head par lage.`;
+      } else if (params.problem === 'shake') {
+        gen = Math.round((params.oldGen + 178) / 2);
+        red = Math.round((params.oldRed + 174) / 2);
+        fireBtn = 47;
+        dpi = 495;
+        diagnosisMsg = `<strong>AI VIP Diagnosis (${params.model}):</strong> Aim aage-peeche bhaagne ki dikkat ko khatam karne ke liye AI ne horizontal-vertical balance lock kiya hai.`;
+      } else if (params.problem === 'lag') {
+        gen = params.oldGen + 15;
+        red = params.oldRed + 14;
+        fireBtn = 43;
+        dpi = 530;
+        diagnosisMsg = `<strong>AI VIP Diagnosis (${params.model}):</strong> Phone purana ya storage full hone ki wajah se touch response slow hota hai. AI ne touch latency compensate karne ke liye high response sensitivity set ki hai.`;
+      } else {
+        gen = params.oldGen + 6;
+        red = params.oldRed + 8;
+        fireBtn = 41;
+        dpi = 540;
+        diagnosisMsg = `<strong>AI VIP Diagnosis (${params.model}):</strong> Pro Sniper &amp; One-Tap timing ke liye quick scope switch aur sharp Red Dot lock calibrate kiya gaya hai.`;
+      }
+
+      if (params.age === '2yr' || params.age === 'old') { gen += 4; red += 3; }
+      if (params.storage === '64_low' || params.storage === '128_full') { gen += 3; }
+      if (params.ram <= 4) { gen += 5; red += 4; }
+      else if (params.ram >= 12) { gen -= 2; }
+      if (params.ui === 'hyperos' || params.ui === 'funtouch') { dpi += 10; }
+
+      if (params.fingers === 2) { fireBtn += 2; }
+      else if (params.fingers >= 4) { fireBtn -= 2; gen += 2; }
+
+      const clamp = (v, min = 70, max = 200) => Math.max(min, Math.min(max, Math.round(v)));
+      const isIphone = params.os === 'ios' || params.ui === 'ios_ui' || params.model.toLowerCase().includes('iphone');
+
+      return {
+        model: params.model,
+        fingers: params.fingers,
+        gen: clamp(gen),
+        red: clamp(red),
+        s2x: clamp(gen - 8),
+        s4x: clamp(gen - 16),
+        sniper: params.problem === 'sniper' ? clamp(gen - 32, 80, 185) : clamp(gen - 52, 50, 175),
+        free: clamp(gen - 12),
+        fire: Math.max(38, Math.min(58, fireBtn)) + "%",
+        dpi: isIphone ? "Default (iOS)" : Math.max(440, Math.min(600, dpi)),
+        diagnosis: diagnosisMsg
+      };
+    }
+
+    async function callLiveGeminiAi(params, fallbackResult) {
+      if (!GEMINI_AI_API_KEY) return fallbackResult;
+      try {
+        const promptText =
+          `You are a Free Fire MAX pro sensitivity & aim coach. First identify the hardware specs of "${params.model}" and analyze this player's setup. Return ONLY valid JSON with keys: gen (int 70-200), red (int 70-200), s2x (int 65-200), s4x (int 60-200), sniper (int 45-190), free (int 60-200), fire (string like "43%"), dpi (string like "530" or "Default (iOS)"), diagnosis (short 2-sentence Hinglish explanation of the device touch response and aim fix). ` +
+          `Phone: ${params.model}, Age: ${params.age}, OS: ${params.os}, UI: ${params.ui}, RAM: ${params.ram}GB, Storage: ${params.storage}, Claw: ${params.fingers}-Finger, Old General: ${params.oldGen}, Old Red Dot: ${params.oldRed}, Aim Problem: ${params.problem}.`;
+
+        const url = `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash-lite:generateContent?key=${encodeURIComponent(GEMINI_AI_API_KEY)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: promptText }] }],
+            generationConfig: { temperature: 0.4, maxOutputTokens: 320 }
+          })
+        });
+
+        if (!res.ok) return fallbackResult;
+        const data = await res.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) return fallbackResult;
+
+        const parsed = JSON.parse(jsonMatch[0]);
+        const clamp = (v, fb, min = 45, max = 200) => {
+          const n = Number(v);
+          return Number.isFinite(n) ? Math.max(min, Math.min(max, Math.round(n))) : fb;
+        };
+
+        return {
+          model: params.model,
+          fingers: params.fingers,
+          gen: clamp(parsed.gen, fallbackResult.gen, 70, 200),
+          red: clamp(parsed.red, fallbackResult.red, 70, 200),
+          s2x: clamp(parsed.s2x, fallbackResult.s2x, 60, 200),
+          s4x: clamp(parsed.s4x, fallbackResult.s4x, 60, 200),
+          sniper: clamp(parsed.sniper, fallbackResult.sniper, 45, 190),
+          free: clamp(parsed.free, fallbackResult.free, 60, 200),
+          fire: parsed.fire ? String(parsed.fire) : fallbackResult.fire,
+          dpi: parsed.dpi ? String(parsed.dpi) : fallbackResult.dpi,
+          diagnosis: parsed.diagnosis ? `<strong>AI Live VIP Diagnosis (${params.model}):</strong> ${parsed.diagnosis}` : fallbackResult.diagnosis
+        };
+      } catch (e) {
+        return fallbackResult;
+      }
+    }
+
+    async function generateVipAiSensi() {
+      const model = document.getElementById('vipPhoneModel').value.trim();
+      if (!model) { showToast("Phone model likhein!"); return; }
+
+      const isAdminUnlimited = isAdminLoggedIn && isAdminVipActive;
+      const userPlan = getUserPremiumState();
+
+      if (!isAdminUnlimited) {
+        if (!userPlan || userPlan.expired) {
+          syncAdminUI();
+          showToast("⚠️ Aapka VIP plan expire ho gaya hai! Naya plan lein.");
+          return;
+        }
+        const normalizedModel = model.toLowerCase();
+        const existingIdx = userPlan.generatedProfiles.findIndex(p => p.model.toLowerCase() === normalizedModel);
+        if (existingIdx === -1 && userPlan.generatedProfiles.length >= userPlan.maxModels) {
+          showToast(`❌ ₹${userPlan.planPrice} Plan Limit (${userPlan.maxModels} Model) poori ho gayi hai! ₹15 plan lein.`);
+          return;
+        }
+      }
+
+      const params = {
+        model,
+        age: document.getElementById('vipPhoneAge').value,
+        os: document.getElementById('vipOsVersion').value,
+        ui: document.getElementById('vipSoftware').value,
+        ram: Number(document.getElementById('vipRam').value),
+        storage: document.getElementById('vipStorage').value,
+        fingers: Number(document.getElementById('vipFingers').value),
+        oldGen: Math.max(0, Math.min(200, Number(document.getElementById('vipOldGen').value) || 180)),
+        oldRed: Math.max(0, Math.min(200, Number(document.getElementById('vipOldRed').value) || 175)),
+        problem: document.getElementById('vipProblem').value
+      };
+
+      const genBtn = document.getElementById('vipGenerateBtn');
+      genBtn.disabled = true;
+      genBtn.innerText = "AI ANALYZING DEVICE...";
+
+      const fallbackResult = computeLocalVipCalibration(params);
+      const finalSensi = await callLiveGeminiAi(params, fallbackResult);
+
+      genBtn.disabled = false;
+      genBtn.innerText = "ANALYZE & GENERATE";
+
+      if (!isAdminUnlimited && userPlan && !userPlan.expired) {
+        const normalizedModel = model.toLowerCase();
+        const existingIdx = userPlan.generatedProfiles.findIndex(p => p.model.toLowerCase() === normalizedModel);
+        if (existingIdx !== -1) {
+          userPlan.generatedProfiles[existingIdx] = finalSensi;
+        } else {
+          userPlan.generatedProfiles.push(finalSensi);
+        }
+        saveUserPremiumState(userPlan);
+      }
+
+      renderVipOutputCard(finalSensi);
+      syncAdminUI();
+      goVipStep(3);
+      showToast("✅ VIP AI Custom Sensitivity Ready!");
+    }
+
+    function renderVipOutputCard(finalSensi) {
+      lastVipAiResult = finalSensi;
+      document.getElementById('vipAiReportText').innerHTML = finalSensi.diagnosis;
+      document.getElementById('vModelName').innerText = finalSensi.model;
+      document.getElementById('vGen').innerText = finalSensi.gen;
+      document.getElementById('vRed').innerText = finalSensi.red;
+      document.getElementById('v2x').innerText = finalSensi.s2x;
+      document.getElementById('v4x').innerText = finalSensi.s4x;
+      document.getElementById('vSniper').innerText = finalSensi.sniper;
+      document.getElementById('vFree').innerText = finalSensi.free;
+      document.getElementById('vFire').innerText = finalSensi.fire;
+      document.getElementById('vDpi').innerText = finalSensi.dpi;
+    }
+
+    function openSavedVipModel(idx) {
+      const userPlan = getUserPremiumState();
+      if (!userPlan || !userPlan.generatedProfiles || !userPlan.generatedProfiles[idx]) return;
+      renderVipOutputCard(userPlan.generatedProfiles[idx]);
+      goVipStep(3);
+    }
+
+    function copyVipAiSensi() {
+      if (!lastVipAiResult) return;
+      const r = lastVipAiResult;
+      const txt =
+        `👑 JOD. MATRIX - FF AI SENSI PRO (VIP AI)\n` +
+        `Device: ${r.model} (${r.fingers}-Finger)\n` +
+        `General: ${r.gen} | Red Dot: ${r.red}\n` +
+        `2X: ${r.s2x} | 4X: ${r.s4x} | Sniper: ${r.sniper}\n` +
+        `Fire Button: ${r.fire} | DPI: ${r.dpi}`;
+      copyTextToClipboard(txt, "VIP AI Sensitivity Copied!");
+    }
+
+    // ==========================================
+    // MATRIX AI SENSI COACH — PREMIUM LIVE AI CHAT SUPPORT
+    // ==========================================
+    function openAiCoachModal() {
+      if (!hasPremiumOrAdminAccess()) {
+        document.getElementById('premiumModalReason').innerText =
+          "Matrix AI Sensi Coach (Live AI Chat Support) sirf Premium (₹9 / ₹15) users ke liye hai. Chat shuru karne ke liye apna plan activate karein!";
+        openPremiumModal();
+        showToast("🔒 AI Chat Support ke liye Premium zaroori hai!");
+        return;
+      }
+      document.getElementById('aiChatModal').classList.add('open');
+    }
+
+    function sendQuickChat(questionText) {
+      document.getElementById('aiChatInput').value = questionText;
+      sendAiChatMessage();
+    }
+
+    function appendChatBubble(role, htmlText) {
+      const box = document.getElementById('aiChatMessages');
+      const div = document.createElement('div');
+      div.className = `chat-msg ${role}`;
+      div.innerHTML = htmlText;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    async function sendAiChatMessage() {
+      if (!hasPremiumOrAdminAccess()) {
+        closeModal('aiChatModal');
+        openPremiumModal();
+        return;
+      }
+
+      const input = document.getElementById('aiChatInput');
+      const sendBtn = document.getElementById('aiChatSendBtn');
+      const userMsg = input.value.trim();
+      if (!userMsg) return;
+
+      input.value = "";
+      appendChatBubble('user', userMsg.replace(/</g, "&lt;"));
+      const typingBubble = appendChatBubble('ai', `<i class="fa-solid fa-spinner fa-spin"></i> AI soch raha hai...`);
+
+      sendBtn.disabled = true;
+      aiChatHistory.push({ role: "user", parts: [{ text: userMsg }] });
+
+      try {
+        const systemInstruction =
+          "You are Matrix AI Sensi Coach inside JOD. MATRIX (FF AI Sensi Pro) app. Reply in friendly, crisp Hinglish (Hindi + English) under 80 words. Give exact Free Fire MAX sensitivity numbers (0-200 scale), DPI, fire button %, drag technique, or HUD tips based on the user's phone and problem.";
+
+        const url = `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash-lite:generateContent?key=${encodeURIComponent(GEMINI_AI_API_KEY)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: aiChatHistory.slice(-8),
+            generationConfig: { temperature: 0.6, maxOutputTokens: 250 }
+          })
+        });
+
+        let aiReply = "";
+        if (res.ok) {
+          const data = await res.json();
+          aiReply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        }
+
+        if (!aiReply) {
+          aiReply = getLocalCoachFallbackReply(userMsg);
+        }
+
+        aiChatHistory.push({ role: "model", parts: [{ text: aiReply }] });
+        typingBubble.innerHTML = aiReply.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+      } catch (e) {
+        typingBubble.innerHTML = getLocalCoachFallbackReply(userMsg);
+      } finally {
+        sendBtn.disabled = false;
+        const box = document.getElementById('aiChatMessages');
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    function getLocalCoachFallbackReply(msg) {
+      const q = msg.toLowerCase();
+      if (q.includes("upar") || q.includes("over")) {
+        return "Agar goli head ke upar ja rahi hai, to apni <strong>General -10</strong> aur <strong>Red Dot -12</strong> kam karein, Fire Button size <strong>47%-49%</strong> rakhein aur straight drag ki jagah halka <strong>J-Shape drag</strong> maarein.";
+      }
+      if (q.includes("dpi") || q.includes("fire")) {
+        return "One-Tap ke liye Fire Button <strong>42%-44%</strong> best rehta hai. DPI apne phone ke default se sirf <strong>+80 se +110</strong> tak badhayein (e.g. 490–530) taaki touch smooth rahe.";
+      }
+      return "Best Headshot ke liye <strong>General 190-196</strong>, <strong>Red Dot 184-190</strong> aur Fire Button <strong>44%</strong> try karein. Apne phone ka model batayein to main exact setting bataunga!";
+    }
+
+    function goToProPresets() {
+      const playersNav = document.getElementById('nav-players');
+      switchTab('players', playersNav);
+      switchPlayersSubTab('sensi');
+      showToast("Pro & Community Presets Opened!");
+    }
+
+    // ==========================================
+    // NORMAL CALCULATOR (FREE USERS — NORMAL SENSI)
     // ==========================================
     function filterCalcPhones() {
       const brand = document.getElementById('calcBrandFilter').value;
@@ -1911,7 +2877,7 @@
       };
     }
 
-    function runCustomCalculator() {
+    async function runCustomCalculator() {
       const gameSel = document.getElementById('calcGame');
       const game = gameSel.value;
       const gameLabel = gameSel.options[gameSel.selectedIndex].text;
@@ -1920,7 +2886,14 @@
         ? document.getElementById('calcManualPhone').value.trim()
         : document.getElementById('calcPhoneSelect').value.trim();
 
-      const processor = document.getElementById('calcProcessor').value.trim();
+      if (!phone) { showToast("Please search & select a phone or enter manually!"); return; }
+
+      // If manual entry is active and specs aren't auto-detected yet, run AI spec detection first
+      if (isCalcManual && (!document.getElementById('calcProcessor').value.trim() || phone.toLowerCase() !== lastDetectedNormalModel.toLowerCase())) {
+        await autoFillNormalManualSpecs();
+      }
+
+      const processor = document.getElementById('calcProcessor').value.trim() || "Auto-Detected Processor";
       const tier = document.getElementById('calcTier').value;
       const ram = Number(document.getElementById('calcRam').value);
       const storage = document.getElementById('calcStorage').value;
@@ -1929,19 +2902,16 @@
       const style = styleSel.value;
       const styleLabel = styleSel.options[styleSel.selectedIndex].text;
 
-      if (!phone) { showToast("Please search & select a phone or enter manually!"); return; }
-      if (!processor) { showToast("Please enter your processor!"); return; }
-
       const sensi = computeSensitivityFormula({ game, phone, processor, tier, ram, storage, hz, style });
       lastGeneratedCalc = { game, gameLabel, phone, processor, tier, ram, storage, hz, style, styleLabel, sensi };
 
       displayCalcOutput(lastGeneratedCalc);
-      showToast("Sensitivity generated!");
+      showToast("Normal Sensitivity generated!");
     }
 
     function displayCalcOutput(profile) {
       document.getElementById('calcResultSummary').innerHTML =
-        `<strong style="color:#fff;">${profile.gameLabel}</strong> • <span style="color:var(--primary-red); font-weight:600;">${profile.phone}</span><br>` +
+        `<strong style="color:#fff;">${profile.gameLabel} (Normal Mode)</strong> • <span style="color:var(--primary-red); font-weight:600;">${profile.phone}</span><br>` +
         `Chipset: ${profile.processor} | ${profile.ram}GB / ${profile.storage} | ${profile.hz}Hz | ${profile.styleLabel}`;
 
       document.getElementById('cGen').innerText = profile.sensi.gen;
@@ -2022,9 +2992,9 @@
     }
 
     // ==========================================
-    // BRAZILIAN & PLAYERS (SENSI + CUSTOM HUD)
+    // BRAZILIAN SENSI (ADMIN CAN ADD & DELETE)
     // ==========================================
-    const brazilPros = [
+    const DEFAULT_BRAZIL_PROS = [
       { name: "Brazil Nobru", dpi: 520, gen: 195, red: 188, s2x: 182, s4x: 176, sniper: 145, free: 160, fire: "44%" },
       { name: "Brazil Thurzin", dpi: 580, gen: 199, red: 194, s2x: 188, s4x: 182, sniper: 155, free: 170, fire: "41%" },
       { name: "Brazil Bak", dpi: 550, gen: 197, red: 190, s2x: 185, s4x: 179, sniper: 150, free: 165, fire: "43%" },
@@ -2032,16 +3002,76 @@
       { name: "Brazil Cerol", dpi: 485, gen: 190, red: 184, s2x: 178, s4x: 172, sniper: 140, free: 155, fire: "46%" }
     ];
 
+    let brazilPros = JSON.parse(localStorage.getItem('jod_brazil_pros')) || DEFAULT_BRAZIL_PROS;
+
     function renderBrazil() {
-      document.getElementById('brazilList').innerHTML = brazilPros.map(p => `
+      document.getElementById('brazilList').innerHTML = brazilPros.map((p, idx) => `
         <div class="pro-card" onclick='openModalWithData("${p.name}", ${JSON.stringify(p)})'>
-          <div class="pro-avatar"><i class="fa-solid fa-user-ninja"></i></div>
-          <div class="pro-info">
-            <h4>${p.name}</h4>
-            <span>DPI: ${p.dpi}</span>
+          <div class="pro-card-left">
+            <div class="pro-avatar"><i class="fa-solid fa-user-ninja"></i></div>
+            <div class="pro-info">
+              <h4>${p.name}</h4>
+              <span>DPI: ${p.dpi} • Gen: ${p.gen}</span>
+            </div>
           </div>
+          ${isAdminLoggedIn ? `<button type="button" class="admin-del-icon" onclick="event.stopPropagation(); deleteBrazilianSensi(${idx})"><i class="fa-solid fa-trash"></i></button>` : ''}
         </div>
       `).join('');
+    }
+
+    function openAddBrazilModal() {
+      if (!isAdminLoggedIn) {
+        showToast("Sirf Admin hi Brazilian Sensi add kar sakta hai!");
+        return;
+      }
+      document.getElementById('addBrazilModal').classList.add('open');
+    }
+
+    function submitBrazilianSensi() {
+      if (!isAdminLoggedIn) return;
+      const name = document.getElementById('brName').value.trim();
+      const dpi = Number(document.getElementById('brDpi').value) || 520;
+      const fire = (document.getElementById('brFire').value.trim() || "44") + "%";
+      const gen = Number(document.getElementById('brGen').value) || 195;
+      const red = Number(document.getElementById('brRed').value) || 188;
+      const s2x = Number(document.getElementById('br2x').value) || 182;
+      const s4x = Number(document.getElementById('br4x').value) || 176;
+      const sniper = Number(document.getElementById('brSniper').value) || 150;
+      const free = Number(document.getElementById('brFree').value) || 162;
+
+      if (!name) { showToast("Player ka naam likhein!"); return; }
+
+      brazilPros.unshift({ name, dpi, gen, red, s2x, s4x, sniper, free, fire });
+      localStorage.setItem('jod_brazil_pros', JSON.stringify(brazilPros));
+      renderBrazil();
+      document.getElementById('brName').value = "";
+      closeModal('addBrazilModal');
+      showToast("✅ New Brazilian Sensi added!");
+    }
+
+    function deleteBrazilianSensi(idx) {
+      if (!isAdminLoggedIn) return;
+      brazilPros.splice(idx, 1);
+      localStorage.setItem('jod_brazil_pros', JSON.stringify(brazilPros));
+      renderBrazil();
+      showToast("🗑️ Brazilian Sensi deleted!");
+    }
+
+    // ==========================================
+    // PLAYERS TAB (SENSI + CUSTOM HUD — PREMIUM UPLOAD GATE)
+    // ==========================================
+    function handlePremiumUploadClick(type) {
+      if (!hasPremiumOrAdminAccess()) {
+        document.getElementById('premiumModalReason').innerText =
+          type === 'hud'
+            ? "Custom HUD upload karne ka feature sirf Premium (₹9 / ₹15) users ke liye hai. Normal users sirf HUD dekh aur copy kar sakte hain."
+            : "Apni Sensitivity upload karne ka feature sirf Premium (₹9 / ₹15) users ke liye hai. Normal users sirf dekh aur copy kar sakte hain.";
+        openPremiumModal();
+        showToast("🔒 Upload sirf Premium users ke liye hai!");
+        return;
+      }
+      if (type === 'hud') openHudModal();
+      else openUploadModal();
     }
 
     function switchPlayersSubTab(sub) {
@@ -2093,6 +3123,11 @@
     }
 
     function submitUserSensi() {
+      if (!hasPremiumOrAdminAccess()) {
+        closeModal('uploadModal');
+        openPremiumModal();
+        return;
+      }
       const title = document.getElementById('upTitle').value.trim();
       const author = document.getElementById('upAuthor').value.trim();
       const device = document.getElementById('upDevice').value.trim() || "All Devices";
@@ -2139,6 +3174,11 @@
     }
 
     async function submitCustomHud() {
+      if (!hasPremiumOrAdminAccess()) {
+        closeModal('hudModal');
+        openPremiumModal();
+        return;
+      }
       const finger = document.getElementById('hudFingerType').value;
       const player = document.getElementById('hudPlayerName').value.trim();
       const device = document.getElementById('hudDeviceName').value.trim() || "Custom Mobile Layout";
@@ -2165,7 +3205,7 @@
         const data = await res.json();
 
         if (!data.secure_url) {
-          throw new Error(data.error?.message || "Cloudinary upload failed! Check ff_hud_preset.");
+          throw new Error(data.error?.message || "Cloudinary upload failed! Check preset.");
         }
 
         customHuds.unshift({
@@ -2281,7 +3321,7 @@
     }
 
     // ==========================================
-    // ADMIN UI CONTROLS
+    // ADMIN & PLAN UI CONTROLS
     // ==========================================
     function openAdminModal() {
       syncAdminUI();
@@ -2307,7 +3347,7 @@
     function toggleAdminVip(checkbox) {
       isAdminVipActive = checkbox.checked;
       syncAdminUI();
-      showToast(isAdminVipActive ? "👑 VIP Secret Sensi Unlocked!" : "VIP Locked");
+      showToast(isAdminVipActive ? "👑 Unlimited Admin AI Unlocked!" : "VIP Lock Screen Preview Active");
     }
 
     function logoutAdmin() {
@@ -2331,29 +3371,128 @@
       const secretLocked = document.getElementById('secretLockedView');
       const secretUnlocked = document.getElementById('secretUnlockedView');
 
+      // Brazilian Admin Add button visibility
+      const addBrazilBtn = document.getElementById('adminAddBrazilBtn');
+      if (addBrazilBtn) {
+        if (isAdminLoggedIn) addBrazilBtn.classList.remove('hidden');
+        else addBrazilBtn.classList.add('hidden');
+      }
+
+      // Update Admin FF Update Date field & summary
+      const updateDateStr = getFfUpdateDateStr();
+      const expiryTs = getAutoExpiryTimestamp();
+      const dateInput = document.getElementById('adminFfUpdateDateInput');
+      const expirySummary = document.getElementById('adminExpirySummary');
+      if (dateInput) dateInput.value = updateDateStr;
+      if (expirySummary) {
+        expirySummary.innerText = `Next FF Update: ${updateDateStr} • Auto-Expiry: ${formatReadableDate(expiryTs)}`;
+      }
+
       if (isAdminLoggedIn) {
         topBadge.classList.remove('hidden');
         rowTitle.innerText = "Admin Dashboard (Active)";
-        rowSub.innerText = "Manage post deletions & VIP access";
+        rowSub.innerText = "Unlimited AI, Brazilian Add & post deletions";
         loginView.classList.add('hidden');
         activeView.classList.remove('hidden');
         if (vipToggle) vipToggle.checked = isAdminVipActive;
       } else {
         topBadge.classList.add('hidden');
         rowTitle.innerText = "Admin Control Login";
-        rowSub.innerText = "Delete posts & unlock VIP access";
+        rowSub.innerText = "Delete posts, set FF Update date & VIP access";
         loginView.classList.remove('hidden');
         activeView.classList.add('hidden');
       }
 
-      if (isAdminLoggedIn && isAdminVipActive) {
+      const isAdminUnlimited = isAdminLoggedIn && isAdminVipActive;
+      const userPlan = getUserPremiumState();
+      const hasValidUserPlan = userPlan && !userPlan.expired;
+      const isAnyPremium = isAdminUnlimited || hasValidUserPlan;
+
+      // Update Players Tab Upload Buttons (Locked for Normal Users, Unlocked for Premium/Admin)
+      const sensiUpBtn = document.getElementById('uploadSensiGateBtn');
+      const hudUpBtn = document.getElementById('uploadHudGateBtn');
+      if (sensiUpBtn) {
+        if (isAnyPremium) {
+          sensiUpBtn.classList.remove('locked-upload');
+          sensiUpBtn.innerHTML = `<i class="fa-solid fa-circle-plus"></i> Upload Your Sensi`;
+        } else {
+          sensiUpBtn.classList.add('locked-upload');
+          sensiUpBtn.innerHTML = `<i class="fa-solid fa-lock"></i> Upload Your Sensi (Premium Only)`;
+        }
+      }
+      if (hudUpBtn) {
+        if (isAnyPremium) {
+          hudUpBtn.classList.remove('locked-upload');
+          hudUpBtn.innerHTML = `<i class="fa-solid fa-camera"></i> Upload Custom HUD (2/3/4/5 Finger)`;
+        } else {
+          hudUpBtn.classList.add('locked-upload');
+          hudUpBtn.innerHTML = `<i class="fa-solid fa-lock"></i> Upload Custom HUD (Premium Only)`;
+        }
+      }
+
+      // Update AI Coach Card status (Locked for Normal Users, Live AI Chat for Premium/Admin)
+      const coachBadge = document.getElementById('aiCoachBadge');
+      const coachSub = document.getElementById('aiCoachCardSub');
+      if (coachBadge && coachSub) {
+        if (isAnyPremium) {
+          coachBadge.innerText = "LIVE AI CHAT";
+          coachBadge.style.color = "#6ee7b7";
+          coachBadge.style.borderColor = "#10b981";
+          coachSub.innerText = "Tap karein: Matrix AI Coach se live chat karke apni sensitivity & aim fix karein.";
+        } else {
+          coachBadge.innerText = "🔒 PREMIUM ONLY";
+          coachBadge.style.color = "var(--gold)";
+          coachBadge.style.borderColor = "rgba(245,176,65,0.45)";
+          coachSub.innerText = "Sirf Premium users ke liye Live AI Chat Support. Upgrade karne ke liye tap karein.";
+        }
+      }
+
+      if (isAnyPremium) {
         secretLocked.classList.add('hidden');
         secretUnlocked.classList.remove('hidden');
+
+        const planTitleEl = document.getElementById('vipPlanTitle');
+        const planExpiryEl = document.getElementById('vipPlanExpiryInfo');
+        const slotsEl = document.getElementById('vipSlotsRemaining');
+        const savedWrap = document.getElementById('vipSavedModelsWrap');
+        const savedList = document.getElementById('vipSavedModelsList');
+
+        if (isAdminUnlimited) {
+          planTitleEl.innerText = "🛡️ ADMIN UNLIMITED ACCESS";
+          planExpiryEl.innerText = "Unlimited Models • No Expiry";
+          slotsEl.innerText = "Slots: ∞ Unlimited";
+          savedWrap.classList.add('hidden');
+        } else {
+          const used = userPlan.generatedProfiles.length;
+          const max = userPlan.maxModels;
+          planTitleEl.innerText = `👑 ₹${userPlan.planPrice} PREMIUM PACK (${max} ${max === 1 ? 'Model' : 'Models'})`;
+          planExpiryEl.innerText = `Expires: ${formatReadableDate(expiryTs)} (1 day before FF Update)`;
+          slotsEl.innerText = `Used: ${used}/${max} Models`;
+
+          if (used > 0) {
+            savedWrap.classList.remove('hidden');
+            savedList.innerHTML = userPlan.generatedProfiles.map((p, idx) => `
+              <span class="saved-model-chip" onclick="openSavedVipModel(${idx})">
+                <i class="fa-solid fa-mobile-screen"></i> ${p.model}
+              </span>
+            `).join('');
+          } else {
+            savedWrap.classList.add('hidden');
+          }
+        }
       } else {
         secretLocked.classList.remove('hidden');
         secretUnlocked.classList.add('hidden');
+
+        const lockSub = document.getElementById('secretLockSubtitle');
+        if (userPlan && userPlan.expired) {
+          lockSub.innerHTML = `<span style="color:#ff6b6b; font-weight:600;">Aapka pichhla VIP plan Free Fire update se 1 din pehle expire ho gaya hai!</span> Naye update ke liye apna pack chunein:`;
+        } else {
+          lockSub.innerText = "Unlock Personal AI Sensitivity Analyzer, Live AI Chat Coach & VIP uploads securely via Razorpay.";
+        }
       }
 
+      renderBrazil();
       renderCommunity();
       renderCustomHuds(currentHudFilter);
     }
@@ -2466,7 +3605,6 @@
     // Initialize Everything
     filterCalcPhones();
     renderDevices(PHONE_DATABASE);
-    renderBrazil();
     syncAdminUI();
     syncAuthUI();
   </script>
