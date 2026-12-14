@@ -149,9 +149,16 @@
     .app-header h1 span { color: var(--primary-red); }
     .app-header p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
+    .header-badges {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
     .admin-top-pill {
       display: inline-block;
-      margin-top: 6px;
       padding: 3px 10px;
       border-radius: 20px;
       font-size: 10px;
@@ -160,6 +167,17 @@
       background: rgba(16, 185, 129, 0.16);
       border: 1px solid #10b981;
       color: #6ee7b7;
+    }
+
+    .cloud-live-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 600;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
     }
 
     .tab-section {
@@ -271,6 +289,24 @@
       padding: 8px 10px;
       border-radius: 8px;
       margin-top: 8px;
+    }
+
+    .dpi-guide-box {
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #dbeafe;
+      line-height: 1.5;
+    }
+
+    .dpi-guide-box strong {
+      color: #60a5fa;
+      display: block;
+      margin-bottom: 3px;
+      font-size: 12px;
     }
 
     .secondary-btn {
@@ -1118,7 +1154,10 @@
     <header class="app-header">
       <h1>JOD. <span>MATRIX</span></h1>
       <p>Custom Sensi Calculator &amp; 115+ Verified Devices</p>
-      <div id="adminActiveBadge" class="admin-top-pill hidden">🛡️ ADMIN MODE ACTIVE</div>
+      <div class="header-badges">
+        <div id="cloudSyncBadge" class="cloud-live-pill">☁️ CLOUD LIVE</div>
+        <div id="adminActiveBadge" class="admin-top-pill hidden">🛡️ ADMIN MODE ACTIVE</div>
+      </div>
     </header>
 
     <!-- TAB 1: SENSI (CALCULATOR + ALL DEVICES) -->
@@ -1260,9 +1299,12 @@
           <div class="sensi-stat"><span>Fire Button Size</span><span id="cFire">0%</span></div>
           <div class="sensi-stat" style="border:none;"><span>Recommended DPI</span><span id="cDpi">500</span></div>
 
+          <!-- Step-by-Step DPI Setup Guide -->
+          <div class="dpi-guide-box" id="cDpiGuideBox"></div>
+
           <div class="grid-2" style="margin-top:10px;">
             <button type="button" class="secondary-btn" style="background:var(--primary-red); border:none;" onclick="copyCalcResult()">COPY SENSI</button>
-            <button type="button" class="secondary-btn" onclick="saveCalcResult()">SAVE PROFILE</button>
+            <button type="button" class="secondary-btn" onclick="saveCalcResult()">SAVE TO CLOUD</button>
           </div>
         </div>
       </div>
@@ -1302,15 +1344,15 @@
       <div class="device-list" id="deviceList"></div>
     </section>
 
-    <!-- TAB 2: BRAZILIAN SENSI (ADMIN CAN ADD & DELETE) -->
+    <!-- TAB 2: BRAZILIAN SENSI (CLOUD SYNCED — ADMIN CAN ADD & DELETE) -->
     <section id="tab-brazil" class="tab-section">
       <button id="adminAddBrazilBtn" class="upload-banner-btn hidden" style="background: linear-gradient(135deg, #10b981, #047857); box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);" onclick="openAddBrazilModal()">
-        <i class="fa-solid fa-plus"></i> Add Brazilian Pro Sensi (Admin)
+        <i class="fa-solid fa-plus"></i> Add Brazilian Pro Sensi (Live Cloud)
       </button>
       <div id="brazilList"></div>
     </section>
 
-    <!-- TAB 3: PLAYERS (COMMUNITY SENSI + CUSTOM HUD UPLOAD — PREMIUM ONLY UPLOAD) -->
+    <!-- TAB 3: PLAYERS (REAL-TIME CLOUD COMMUNITY SENSI + CUSTOM HUD UPLOAD) -->
     <section id="tab-players" class="tab-section">
       <div class="sub-tab-row">
         <button type="button" class="sub-tab-btn active" id="subSensiBtn" onclick="switchPlayersSubTab('sensi')">🔥 Player Sensi</button>
@@ -1366,7 +1408,7 @@
 
         <!-- Payment Confirmation / Activation Box -->
         <div style="margin-top:12px; padding-top:12px; border-top:1px solid #262630;">
-          <p style="font-size:11px; margin-bottom:8px;">Razorpay payment complete karne ke baad apna plan activate karein:</p>
+          <p style="font-size:11px; margin-bottom:8px;">Razorpay payment complete karne ke baad apna plan activate karein (Cloud par save hoga):</p>
           <div class="grid-2">
             <button type="button" class="secondary-btn" onclick="activatePaidPlan(1)">Activate ₹9 (1 Model)</button>
             <button type="button" class="secondary-btn" style="border-color:var(--gold); color:var(--gold);" onclick="activatePaidPlan(3)">Activate ₹15 (3 Models)</button>
@@ -1395,7 +1437,7 @@
 
         <!-- Previously Generated VIP Models Chips -->
         <div id="vipSavedModelsWrap" class="hidden" style="margin-bottom:12px;">
-          <label class="field-label" style="margin-top:0;">Aapke Unlocked Models (Tap to View):</label>
+          <label class="field-label" style="margin-top:0;">Aapke Cloud Unlocked Models (Tap to View):</label>
           <div id="vipSavedModelsList" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;"></div>
         </div>
 
@@ -1530,6 +1572,8 @@
             <div class="sensi-stat" style="border:none;"><span>Recommended DPI</span><span id="vDpi">500</span></div>
           </div>
 
+          <div class="dpi-guide-box" id="vDpiGuideBox"></div>
+
           <div class="grid-2" style="margin-top:12px;">
             <button type="button" class="secondary-btn" onclick="goVipStep(1)">NEW MODEL / RE-CHECK</button>
             <button type="button" class="get-started-btn" style="padding:11px; font-size:12px;" onclick="copyVipAiSensi()">COPY VIP SENSI</button>
@@ -1570,7 +1614,7 @@
             <div class="setting-icon green"><i class="fa-solid fa-shield-halved"></i></div>
             <div class="setting-text">
               <h4 id="adminRowTitle">Admin Control Login</h4>
-              <p id="adminRowSub">Delete posts, set FF Update date &amp; VIP access</p>
+              <p id="adminRowSub">Delete posts, manage VIP users &amp; FF Update date</p>
             </div>
           </div>
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
@@ -1623,7 +1667,7 @@
           </label>
         </div>
 
-        <div class="setting-row" onclick="openInfoModal('About JOD. MATRIX', 'JOD. MATRIX (FF AI SENSI PRO) is a professional sensitivity, Custom HUD & DPI optimization app featuring an AI Diagnostic Analyzer and 115+ verified devices. Owner: JOD. MATRIX | YouTube: @jod.matrixff | Instagram: @jod.matrix')">
+        <div class="setting-row" onclick="openInfoModal('About JOD. MATRIX', 'JOD. MATRIX (FF AI SENSI PRO) is a professional sensitivity, Custom HUD & DPI optimization app featuring an AI Diagnostic Analyzer, Real-Time Community Cloud & 115+ verified devices. Owner: JOD. MATRIX | YouTube: @jod.matrixff | Instagram: @jod.matrix')">
           <div class="setting-left">
             <div class="setting-icon blue"><i class="fa-solid fa-circle-info"></i></div>
             <div class="setting-text">
@@ -1656,12 +1700,12 @@
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
         </div>
 
-        <div class="setting-row" onclick="showToast('You are on the latest version (v2.2)!')">
+        <div class="setting-row" onclick="checkCloudAppVersion()">
           <div class="setting-left">
             <div class="setting-icon"><i class="fa-solid fa-rotate"></i></div>
             <div class="setting-text">
               <h4>Check Update</h4>
-              <p>Check for app updates</p>
+              <p id="appVersionSubText">Version v2.5 (Cloud Connected)</p>
             </div>
           </div>
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
@@ -1722,7 +1766,7 @@
     </div>
   </div>
 
-  <!-- 1. Quick Device / Preset Modal -->
+  <!-- 1. Quick Device / Preset Modal (With Step-by-Step DPI Setup Guide) -->
   <div class="modal-overlay" id="sensiModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1737,15 +1781,18 @@
       <div class="sensi-stat"><span>Free Look</span><span id="sFree">160</span></div>
       <div class="sensi-stat"><span>Fire Button Size</span><span id="sBtn">44%</span></div>
       <div class="sensi-stat" style="border:none;"><span>Recommended DPI</span><span id="sDpi">520</span></div>
+
+      <div class="dpi-guide-box" id="modalDpiGuideBox"></div>
+
       <button class="get-started-btn" style="margin-top:12px; padding:12px; font-size:13px;" onclick="copyModalSensi()">COPY SENSITIVITY</button>
     </div>
   </div>
 
-  <!-- 2. Upload Your Sensi Modal (Premium & Admin) -->
+  <!-- 2. Upload Your Sensi Modal (Premium & Admin — Live Cloud Synced) -->
   <div class="modal-overlay" id="uploadModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>UPLOAD YOUR SENSI</h3>
+        <h3>UPLOAD YOUR SENSI (CLOUD)</h3>
         <button class="close-modal" onclick="closeModal('uploadModal')">&times;</button>
       </div>
       <input type="text" id="upTitle" class="calc-input" style="margin-bottom:10px;" placeholder="Sensi Title (e.g. MATRIX HEADSHOT)">
@@ -1759,15 +1806,15 @@
         <input type="number" id="upBtn" class="calc-input" placeholder="Fire Button %">
         <input type="number" id="upDpi" class="calc-input" placeholder="DPI (e.g. 520)">
       </div>
-      <button class="get-started-btn" style="padding:12px; font-size:13px;" onclick="submitUserSensi()">PUBLISH SENSI</button>
+      <button id="publishSensiBtn" class="get-started-btn" style="padding:12px; font-size:13px;" onclick="submitUserSensi()">PUBLISH TO ALL USERS</button>
     </div>
   </div>
 
-  <!-- 3. Upload Custom HUD Modal (Premium & Admin) -->
+  <!-- 3. Upload Custom HUD Modal (Premium & Admin — Cloudinary + Firestore Live) -->
   <div class="modal-overlay" id="hudModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>UPLOAD CUSTOM HUD</h3>
+        <h3>UPLOAD CUSTOM HUD (CLOUD)</h3>
         <button class="close-modal" onclick="closeModal('hudModal')">&times;</button>
       </div>
 
@@ -1791,7 +1838,7 @@
 
       <img id="hudPreviewImg" class="hidden" style="width:100%; max-height:170px; object-fit:cover; border-radius:10px; border:1px solid #32323e; margin-bottom:10px;" />
 
-      <button id="publishHudBtn" class="get-started-btn" style="padding:12px; font-size:13px;" onclick="submitCustomHud()">PUBLISH CUSTOM HUD</button>
+      <button id="publishHudBtn" class="get-started-btn" style="padding:12px; font-size:13px;" onclick="submitCustomHud()">PUBLISH HUD TO ALL USERS</button>
     </div>
   </div>
 
@@ -1874,18 +1921,18 @@
     </div>
   </div>
 
-  <!-- 7. Admin Login & Control Modal -->
+  <!-- 7. Admin Login & Full Cloud Control Modal -->
   <div class="modal-overlay" id="adminModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 style="color:#10b981;">ADMIN DASHBOARD</h3>
+        <h3 style="color:#10b981;">ADMIN CLOUD DASHBOARD</h3>
         <button class="close-modal" onclick="closeModal('adminModal')">&times;</button>
       </div>
 
       <!-- Admin Login Form UI -->
       <div id="adminLoginView">
         <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px; line-height:1.5;">
-          Firebase Admin Email aur Password se login karke aap koi bhi HUD ya Sensi post delete kar sakte hain, Brazilian Sensi add kar sakte hain aur Unlimited VIP AI chala sakte hain.
+          Firebase Admin Email aur Password se login karke aap koi bhi HUD ya Sensi post delete kar sakte hain, kisi bhi user ka VIP plan activate/revoke kar sakte hain aur FF Update date live set kar sakte hain.
         </p>
         <input type="email" id="adminIdInput" class="calc-input" style="margin-bottom:10px;" placeholder="Admin Email">
         <input type="password" id="adminPassInput" class="calc-input" style="margin-bottom:12px;" placeholder="Admin Password">
@@ -1895,7 +1942,7 @@
       <!-- Admin Active Controls UI -->
       <div id="adminActiveView" class="hidden">
         <div class="auto-badge" style="margin-bottom:12px;">
-          ✅ Admin Logged In: Unlimited VIP AI, AI Chat Support &amp; Full Edit Controls Active.
+          ✅ Admin Cloud Connected: Sabhi changes turant sabhi users ke phone par sync honge.
         </div>
 
         <div class="setting-row" style="margin-bottom:12px;">
@@ -1909,17 +1956,31 @@
           </label>
         </div>
 
-        <!-- Next FF Update Date Control -->
+        <!-- Live Cloud FF Update Date & App Version Control -->
         <div style="background:#0d0d11; border:1px solid #292933; border-radius:12px; padding:12px; margin-bottom:12px;">
-          <label class="field-label" style="margin-top:0; color:var(--gold);">Next Free Fire OB Update Date</label>
+          <label class="field-label" style="margin-top:0; color:var(--gold);">Global Free Fire OB Update Date (Live Sync)</label>
           <p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
             Is date se <strong>1 din pehle</strong> sabhi paid users ka premium pack auto-expire ho jayega.
           </p>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
             <input type="date" id="adminFfUpdateDateInput" class="calc-input" style="flex:1;">
-            <button type="button" class="secondary-btn" style="width:auto; padding:0 14px; background:#10b981; color:#000; border:none;" onclick="saveFfUpdateDate()">SAVE</button>
+            <button type="button" class="secondary-btn" style="width:auto; padding:0 14px; background:#10b981; color:#000; border:none;" onclick="saveFfUpdateDate()">SAVE LIVE</button>
           </div>
-          <p id="adminExpirySummary" style="font-size:11px; color:#6ee7b7; margin-top:6px;"></p>
+          <p id="adminExpirySummary" style="font-size:11px; color:#6ee7b7;"></p>
+        </div>
+
+        <!-- Admin Grant / Revoke VIP Access by User Email -->
+        <div style="background:#0d0d11; border:1px solid #292933; border-radius:12px; padding:12px; margin-bottom:12px;">
+          <label class="field-label" style="margin-top:0; color:#60a5fa;">Manage User VIP Plan (By Email)</label>
+          <p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
+            Kisi bhi registered user ki email dalkar uska ₹9 / ₹15 VIP plan turant on ya off karein:
+          </p>
+          <input type="email" id="adminTargetUserEmail" class="calc-input" style="margin-bottom:8px;" placeholder="User Email (e.g. player@gmail.com)">
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+            <button type="button" class="secondary-btn" style="padding:8px 4px; font-size:11px; border-color:#10b981; color:#6ee7b7;" onclick="adminSetUserVip(1)">Give ₹9 (1)</button>
+            <button type="button" class="secondary-btn" style="padding:8px 4px; font-size:11px; border-color:var(--gold); color:var(--gold);" onclick="adminSetUserVip(3)">Give ₹15 (3)</button>
+            <button type="button" class="secondary-btn" style="padding:8px 4px; font-size:11px; border-color:#ef4444; color:#ff6b6b;" onclick="adminSetUserVip(0)">Remove VIP</button>
+          </div>
         </div>
 
         <button type="button" class="secondary-btn" style="border-color:var(--primary-red); color:#ff6b6b;" onclick="logoutAdmin()">LOGOUT ADMIN</button>
@@ -1927,11 +1988,11 @@
     </div>
   </div>
 
-  <!-- 8. Add Brazilian Pro Sensi Modal (Admin Only) -->
+  <!-- 8. Add Brazilian Pro Sensi Modal (Admin Only — Live Cloud Synced) -->
   <div class="modal-overlay" id="addBrazilModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 style="color:#10b981;">ADD BRAZILIAN SENSI</h3>
+        <h3 style="color:#10b981;">ADD BRAZILIAN SENSI (CLOUD)</h3>
         <button class="close-modal" onclick="closeModal('addBrazilModal')">&times;</button>
       </div>
       <input type="text" id="brName" class="calc-input" style="margin-bottom:10px;" placeholder="Player Name (e.g. Brazil Apelapato)">
@@ -1945,7 +2006,7 @@
         <input type="number" id="brSniper" class="calc-input" placeholder="Sniper (0-200)">
         <input type="number" id="brFree" class="calc-input" placeholder="Free Look (0-200)">
       </div>
-      <button type="button" class="get-started-btn" style="background: linear-gradient(135deg, #10b981, #047857); padding:12px; font-size:13px;" onclick="submitBrazilianSensi()">SAVE BRAZILIAN SENSI</button>
+      <button type="button" class="get-started-btn" style="background: linear-gradient(135deg, #10b981, #047857); padding:12px; font-size:13px;" onclick="submitBrazilianSensi()">PUBLISH TO ALL USERS</button>
     </div>
   </div>
 
@@ -1987,6 +2048,7 @@
     const CLOUDINARY_CLOUD_NAME = "kem3besd";
     const CLOUDINARY_UPLOAD_PRESET = "FF AI SENSI PRO";
     const GEMINI_AI_API_KEY = "AQ.Ab8RN6JctgrdhGGQmdlzfK4HhFR_1wB5IDjKmIqO1e959NBZDA";
+    const LOCAL_APP_VERSION = "v2.5";
 
     // Admin & Plan State
     let isAdminLoggedIn = false;
@@ -1996,12 +2058,13 @@
     let lastDetectedVipModel = "";
     let lastDetectedNormalModel = "";
     let aiChatHistory = [];
-
-    // Default Next FF Update Date (Admin can update anytime from Admin Dashboard)
-    const DEFAULT_FF_UPDATE_DATE = "2027-02-05";
+    let cloudAppConfig = {
+      ffUpdateDate: localStorage.getItem('jod_ff_next_update_date') || "2027-02-05",
+      latestVersion: LOCAL_APP_VERSION
+    };
 
     function getFfUpdateDateStr() {
-      return localStorage.getItem('jod_ff_next_update_date') || DEFAULT_FF_UPDATE_DATE;
+      return cloudAppConfig.ffUpdateDate || localStorage.getItem('jod_ff_next_update_date') || "2027-02-05";
     }
 
     function getAutoExpiryTimestamp() {
@@ -2018,6 +2081,33 @@
     }
 
     // ==========================================
+    // STEP-BY-STEP DPI & SMALLEST WIDTH GUIDE GENERATOR
+    // ==========================================
+    function buildDpiSetupGuideHtml(deviceName, dpiVal) {
+      const lower = (deviceName || "").toLowerCase();
+      const isIphone = lower.includes("iphone") || lower.includes("ipad") || String(dpiVal).toLowerCase().includes("default") || String(dpiVal).toLowerCase().includes("ios");
+
+      if (isIphone) {
+        return `
+          <strong>📱 iOS / iPhone Touch Speed Guide (${deviceName}):</strong>
+          1. iPhone mein Android jaisa DPI nahi hota, isliye <b>Settings → Accessibility → Touch → Touch Accommodations</b> kholein.<br>
+          2. <b>Hold Duration</b> ko OFF rakhein aur <b>Settings → Accessibility → Display & Text Size</b> mein text normal rakhein.<br>
+          3. Free Fire MAX mein Fire Button <b>${dpiVal === "Default" ? "43%" : "42%-44%"}</b> par rakhein.
+        `;
+      }
+
+      const numDpi = Number(dpiVal) || 500;
+      const safeMax = Math.min(600, numDpi + 40);
+      return `
+        <strong>⚙️ Step-by-Step DPI Setup (${numDpi} Smallest Width):</strong>
+        1. Phone ki <b>Settings → About Phone → Software Info</b> mein जाकर <b>Build Number</b> par 7 baar tap karein.<br>
+        2. Ab <b>Settings → System → Developer Options</b> kholein.<br>
+        3. Neeche scroll karke <b>Smallest Width (Minimum Width)</b> dhoondhein aur <b>${numDpi} dp</b> set karein.<br>
+        <span style="color:#fcd34d;">⚠️ Safety Limit:</span> Apne phone ko hang/reset se bachane ke liye DPI <b>${safeMax} dp</b> se zyada na badhayein.
+      `;
+    }
+
+    // ==========================================
     // USER PREMIUM ACCESS CHECK (9 RS / 15 RS / ADMIN)
     // ==========================================
     function getUserPremiumState() {
@@ -2025,6 +2115,7 @@
       if (!raw) return null;
       try {
         const plan = JSON.parse(raw);
+        if (!plan || !plan.maxModels) return null;
         const expiryTs = getAutoExpiryTimestamp();
         if (Date.now() >= expiryTs) {
           localStorage.removeItem('jod_user_vip_plan');
@@ -2043,7 +2134,18 @@
     }
 
     function saveUserPremiumState(planObj) {
-      localStorage.setItem('jod_user_vip_plan', JSON.stringify(planObj));
+      if (planObj) {
+        localStorage.setItem('jod_user_vip_plan', JSON.stringify(planObj));
+      } else {
+        localStorage.removeItem('jod_user_vip_plan');
+      }
+      if (window._fbSyncUserDoc) {
+        window._fbSyncUserDoc({
+          isPremium: !!planObj,
+          planType: planObj ? `${planObj.planPrice}_pack` : "free",
+          vipPlan: planObj || null
+        });
+      }
     }
 
     function onSelectPlanPurchase(maxModels) {
@@ -2066,15 +2168,42 @@
       saveUserPremiumState(planData);
       closeModal('premiumModal');
       syncAdminUI();
-      showToast(`🎉 ₹${planData.planPrice} Premium Active! AI Analyzer, Live AI Chat & Uploads unlock ho gaye hain.`);
+      showToast(`🎉 ₹${planData.planPrice} Premium Cloud par Active! AI Analyzer, Live AI Chat & Uploads unlock ho gaye hain.`);
     }
 
-    function saveFfUpdateDate() {
+    async function saveFfUpdateDate() {
       const val = document.getElementById('adminFfUpdateDateInput').value;
       if (!val) { showToast("Valid date chunein!"); return; }
+      cloudAppConfig.ffUpdateDate = val;
       localStorage.setItem('jod_ff_next_update_date', val);
+      if (window._fbSaveGlobalConfig) {
+        await window._fbSaveGlobalConfig({ ffUpdateDate: val });
+      }
       syncAdminUI();
-      showToast("✅ FF Update Date saved! Plans 1 din pehle auto-expire honge.");
+      showToast("✅ Live FF Update Date saved! Sabhi users ke liye update ho gaya.");
+    }
+
+    async function adminSetUserVip(maxModels) {
+      if (!isAdminLoggedIn) return;
+      const email = document.getElementById('adminTargetUserEmail').value.trim().toLowerCase();
+      if (!email || !email.includes('@')) {
+        showToast("Sahi User Email likhein!");
+        return;
+      }
+      if (window._fbAdminUpdateUserPlan) {
+        await window._fbAdminUpdateUserPlan(email, maxModels);
+      } else {
+        showToast("Firebase connect ho raha hai...");
+      }
+    }
+
+    function checkCloudAppVersion() {
+      const remoteVer = cloudAppConfig.latestVersion || LOCAL_APP_VERSION;
+      if (remoteVer === LOCAL_APP_VERSION) {
+        showToast(`✅ You are on the latest Cloud version (${LOCAL_APP_VERSION})!`);
+      } else {
+        showToast(`🚀 New version ${remoteVer} available! Refresh app.`);
+      }
     }
 
     // ==========================================
@@ -2273,7 +2402,6 @@
     // ==========================================
     function guessSpecsFromBrandHeuristics(modelName) {
       const m = modelName.toLowerCase();
-      // First check exact or partial match in verified database
       const exact = PHONE_DATABASE.find(p => p.model.toLowerCase() === m) ||
                     PHONE_DATABASE.find(p => p.model.toLowerCase().includes(m) || m.includes(p.model.toLowerCase()));
       if (exact) {
@@ -2288,7 +2416,6 @@
         };
       }
 
-      // Brand & tier heuristics for unknown models
       let os = "android14";
       let ui = "stock";
       let processor = "Octa-Core Gaming Processor";
@@ -2366,7 +2493,6 @@
       }
     }
 
-    // Auto-fill specs in Normal Calculator when manual phone name is entered
     async function autoFillNormalManualSpecs() {
       const model = document.getElementById('calcManualPhone').value.trim();
       if (!model || model.toLowerCase() === lastDetectedNormalModel.toLowerCase()) return;
@@ -2391,7 +2517,6 @@
       if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> AI Fill`; }
     }
 
-    // Auto-fill specs in VIP Calculator when phone model is typed
     let vipTypingTimer = null;
     function onVipModelTyping() {
       clearTimeout(vipTypingTimer);
@@ -2426,7 +2551,7 @@
     }
 
     // ==========================================
-    // VIP AI DIAGNOSTIC CALCULATOR (LIVE API + SLOT LIMITS)
+    // VIP AI DIAGNOSTIC CALCULATOR (LIVE API + CLOUD SLOT LIMITS)
     // ==========================================
     async function goVipStep(stepNum) {
       if (stepNum === 2) {
@@ -2616,7 +2741,7 @@
       renderVipOutputCard(finalSensi);
       syncAdminUI();
       goVipStep(3);
-      showToast("✅ VIP AI Custom Sensitivity Ready!");
+      showToast("✅ VIP AI Custom Sensitivity Ready & Cloud Saved!");
     }
 
     function renderVipOutputCard(finalSensi) {
@@ -2631,6 +2756,7 @@
       document.getElementById('vFree').innerText = finalSensi.free;
       document.getElementById('vFire').innerText = finalSensi.fire;
       document.getElementById('vDpi').innerText = finalSensi.dpi;
+      document.getElementById('vDpiGuideBox').innerHTML = buildDpiSetupGuideHtml(finalSensi.model, finalSensi.dpi);
     }
 
     function openSavedVipModel(idx) {
@@ -2888,7 +3014,6 @@
 
       if (!phone) { showToast("Please search & select a phone or enter manually!"); return; }
 
-      // If manual entry is active and specs aren't auto-detected yet, run AI spec detection first
       if (isCalcManual && (!document.getElementById('calcProcessor').value.trim() || phone.toLowerCase() !== lastDetectedNormalModel.toLowerCase())) {
         await autoFillNormalManualSpecs();
       }
@@ -2922,6 +3047,7 @@
       document.getElementById('cFree').innerText = profile.sensi.free;
       document.getElementById('cFire').innerText = profile.sensi.fire;
       document.getElementById('cDpi').innerText = profile.sensi.dpi;
+      document.getElementById('cDpiGuideBox').innerHTML = buildDpiSetupGuideHtml(profile.phone, profile.sensi.dpi);
 
       document.getElementById('calcResultArea').classList.remove('hidden');
     }
@@ -2942,7 +3068,10 @@
     function saveCalcResult() {
       if (!lastGeneratedCalc) return;
       localStorage.setItem('jod_saved_calc_profile', JSON.stringify(lastGeneratedCalc));
-      showToast("Profile saved for " + lastGeneratedCalc.phone);
+      if (window._fbSyncUserDoc) {
+        window._fbSyncUserDoc({ savedCalcProfile: lastGeneratedCalc });
+      }
+      showToast("Profile saved to Cloud for " + lastGeneratedCalc.phone);
     }
 
     function loadSavedCalc() {
@@ -2992,14 +3121,14 @@
     }
 
     // ==========================================
-    // BRAZILIAN SENSI (ADMIN CAN ADD & DELETE)
+    // BRAZILIAN SENSI (REAL-TIME CLOUD + LOCAL FALLBACK)
     // ==========================================
     const DEFAULT_BRAZIL_PROS = [
-      { name: "Brazil Nobru", dpi: 520, gen: 195, red: 188, s2x: 182, s4x: 176, sniper: 145, free: 160, fire: "44%" },
-      { name: "Brazil Thurzin", dpi: 580, gen: 199, red: 194, s2x: 188, s4x: 182, sniper: 155, free: 170, fire: "41%" },
-      { name: "Brazil Bak", dpi: 550, gen: 197, red: 190, s2x: 185, s4x: 179, sniper: 150, free: 165, fire: "43%" },
-      { name: "Brazil Two9", dpi: 490, gen: 192, red: 186, s2x: 180, s4x: 174, sniper: 142, free: 158, fire: "45%" },
-      { name: "Brazil Cerol", dpi: 485, gen: 190, red: 184, s2x: 178, s4x: 172, sniper: 140, free: 155, fire: "46%" }
+      { id: "br_1", name: "Brazil Nobru", dpi: 520, gen: 195, red: 188, s2x: 182, s4x: 176, sniper: 145, free: 160, fire: "44%" },
+      { id: "br_2", name: "Brazil Thurzin", dpi: 580, gen: 199, red: 194, s2x: 188, s4x: 182, sniper: 155, free: 170, fire: "41%" },
+      { id: "br_3", name: "Brazil Bak", dpi: 550, gen: 197, red: 190, s2x: 185, s4x: 179, sniper: 150, free: 165, fire: "43%" },
+      { id: "br_4", name: "Brazil Two9", dpi: 490, gen: 192, red: 186, s2x: 180, s4x: 174, sniper: 142, free: 158, fire: "45%" },
+      { id: "br_5", name: "Brazil Cerol", dpi: 485, gen: 190, red: 184, s2x: 178, s4x: 172, sniper: 140, free: 155, fire: "46%" }
     ];
 
     let brazilPros = JSON.parse(localStorage.getItem('jod_brazil_pros')) || DEFAULT_BRAZIL_PROS;
@@ -3027,7 +3156,7 @@
       document.getElementById('addBrazilModal').classList.add('open');
     }
 
-    function submitBrazilianSensi() {
+    async function submitBrazilianSensi() {
       if (!isAdminLoggedIn) return;
       const name = document.getElementById('brName').value.trim();
       const dpi = Number(document.getElementById('brDpi').value) || 520;
@@ -3041,24 +3170,40 @@
 
       if (!name) { showToast("Player ka naam likhein!"); return; }
 
-      brazilPros.unshift({ name, dpi, gen, red, s2x, s4x, sniper, free, fire });
-      localStorage.setItem('jod_brazil_pros', JSON.stringify(brazilPros));
-      renderBrazil();
+      const newEntry = {
+        id: "br_" + Date.now(),
+        name, dpi, gen, red, s2x, s4x, sniper, free, fire,
+        createdAt: Date.now()
+      };
+
+      if (window._fbAddBrazilDoc) {
+        await window._fbAddBrazilDoc(newEntry);
+      } else {
+        brazilPros.unshift(newEntry);
+        localStorage.setItem('jod_brazil_pros', JSON.stringify(brazilPros));
+        renderBrazil();
+      }
+
       document.getElementById('brName').value = "";
       closeModal('addBrazilModal');
-      showToast("✅ New Brazilian Sensi added!");
+      showToast("✅ Live Cloud Brazilian Sensi published!");
     }
 
-    function deleteBrazilianSensi(idx) {
+    async function deleteBrazilianSensi(idx) {
       if (!isAdminLoggedIn) return;
-      brazilPros.splice(idx, 1);
-      localStorage.setItem('jod_brazil_pros', JSON.stringify(brazilPros));
-      renderBrazil();
+      const item = brazilPros[idx];
+      if (item && item.docId && window._fbDeleteDocByPath) {
+        await window._fbDeleteDocByPath("BRAZILIAN_SENSI", item.docId);
+      } else {
+        brazilPros.splice(idx, 1);
+        localStorage.setItem('jod_brazil_pros', JSON.stringify(brazilPros));
+        renderBrazil();
+      }
       showToast("🗑️ Brazilian Sensi deleted!");
     }
 
     // ==========================================
-    // PLAYERS TAB (SENSI + CUSTOM HUD — PREMIUM UPLOAD GATE)
+    // PLAYERS TAB (REAL-TIME CLOUD SENSI + CUSTOM HUD)
     // ==========================================
     function handlePremiumUploadClick(type) {
       if (!hasPremiumOrAdminAccess()) {
@@ -3093,11 +3238,13 @@
       }
     }
 
-    let communitySensi = JSON.parse(localStorage.getItem('jod_community_sensi')) || [
-      { id: 1, name: "JOD MATRIX OFFICIAL", author: "JOD. MATRIX", device: "Vivo T4 Ultra", gen: 196, red: 189, s2x: 184, s4x: 178, sniper: 150, free: 165, fire: "43%", dpi: 530 },
-      { id: 2, name: "WHITE 444 DRAG", author: "Uday Kumar", device: "All Devices", gen: 198, red: 192, s2x: 186, s4x: 180, sniper: 152, free: 168, fire: "42%", dpi: 540 },
-      { id: 3, name: "RAISTAR ONE TAP", author: "Anand Chauhan", device: "iQOO 12 5G", gen: 197, red: 191, s2x: 185, s4x: 179, sniper: 148, free: 164, fire: "43%", dpi: 520 }
+    const DEFAULT_COMMUNITY_SENSI = [
+      { id: "c_1", name: "JOD MATRIX OFFICIAL", author: "JOD. MATRIX", device: "Vivo T4 Ultra", gen: 196, red: 189, s2x: 184, s4x: 178, sniper: 150, free: 165, fire: "43%", dpi: 530 },
+      { id: "c_2", name: "WHITE 444 DRAG", author: "Uday Kumar", device: "All Devices", gen: 198, red: 192, s2x: 186, s4x: 180, sniper: 152, free: 168, fire: "42%", dpi: 540 },
+      { id: "c_3", name: "RAISTAR ONE TAP", author: "Anand Chauhan", device: "iQOO 12 5G", gen: 197, red: 191, s2x: 185, s4x: 179, sniper: 148, free: 164, fire: "43%", dpi: 520 }
     ];
+
+    let communitySensi = JSON.parse(localStorage.getItem('jod_community_sensi')) || DEFAULT_COMMUNITY_SENSI;
 
     function renderCommunity() {
       document.getElementById('communityList').innerHTML = communitySensi.map((c, idx) => `
@@ -3114,15 +3261,20 @@
       `).join('');
     }
 
-    function deleteCommunitySensi(idx) {
+    async function deleteCommunitySensi(idx) {
       if (!isAdminLoggedIn) return;
-      communitySensi.splice(idx, 1);
-      localStorage.setItem('jod_community_sensi', JSON.stringify(communitySensi));
-      renderCommunity();
-      showToast("🗑️ Sensi post deleted!");
+      const item = communitySensi[idx];
+      if (item && item.docId && window._fbDeleteDocByPath) {
+        await window._fbDeleteDocByPath("COMMUNITY_SENSI", item.docId);
+      } else {
+        communitySensi.splice(idx, 1);
+        localStorage.setItem('jod_community_sensi', JSON.stringify(communitySensi));
+        renderCommunity();
+      }
+      showToast("🗑️ Sensi post deleted from Cloud!");
     }
 
-    function submitUserSensi() {
+    async function submitUserSensi() {
       if (!hasPremiumOrAdminAccess()) {
         closeModal('uploadModal');
         openPremiumModal();
@@ -3131,26 +3283,49 @@
       const title = document.getElementById('upTitle').value.trim();
       const author = document.getElementById('upAuthor').value.trim();
       const device = document.getElementById('upDevice').value.trim() || "All Devices";
-      const gen = document.getElementById('upGen').value || 190;
-      const red = document.getElementById('upRed').value || 185;
-      const s2x = document.getElementById('up2x').value || 180;
-      const s4x = document.getElementById('up4x').value || 175;
+      const gen = Number(document.getElementById('upGen').value) || 190;
+      const red = Number(document.getElementById('upRed').value) || 185;
+      const s2x = Number(document.getElementById('up2x').value) || 180;
+      const s4x = Number(document.getElementById('up4x').value) || 175;
       const fire = (document.getElementById('upBtn').value || 45) + "%";
-      const dpi = document.getElementById('upDpi').value || 500;
+      const dpi = Number(document.getElementById('upDpi').value) || 500;
 
       if (!title || !author) { showToast("Please enter Title and Your Name!"); return; }
 
-      communitySensi.unshift({ id: Date.now(), name: title.toUpperCase(), author, device, gen, red, s2x, s4x, sniper: 145, free: 160, fire, dpi });
-      localStorage.setItem('jod_community_sensi', JSON.stringify(communitySensi));
-      renderCommunity();
-      closeModal('uploadModal');
-      showToast("Your Sensi is now live!");
+      const btn = document.getElementById('publishSensiBtn');
+      btn.disabled = true;
+      btn.innerText = "PUBLISHING TO CLOUD...";
+
+      const newPost = {
+        id: "cs_" + Date.now(),
+        name: title.toUpperCase(),
+        author, device, gen, red, s2x, s4x,
+        sniper: 145, free: 160, fire, dpi,
+        createdAt: Date.now()
+      };
+
+      try {
+        if (window._fbAddCommunitySensi) {
+          await window._fbAddCommunitySensi(newPost);
+        } else {
+          communitySensi.unshift(newPost);
+          localStorage.setItem('jod_community_sensi', JSON.stringify(communitySensi));
+          renderCommunity();
+        }
+        closeModal('uploadModal');
+        showToast("🔥 Live! Ab sabhi players ko aapki Sensi dikhegi!");
+      } catch (e) {
+        showToast("❌ Error: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "PUBLISH TO ALL USERS";
+      }
     }
 
-    // Custom HUD Gallery & Cloudinary Photo Upload
-    let customHuds = JSON.parse(localStorage.getItem('jod_custom_huds')) || [
+    // Custom HUD Gallery & Cloudinary + Firestore Live Sync
+    const DEFAULT_CUSTOM_HUDS = [
       {
-        id: 101,
+        id: "hud_101",
         finger: "5-Finger Claw",
         player: "JOD MATRIX",
         device: "Vivo T4 Ultra",
@@ -3159,6 +3334,8 @@
         img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80"
       }
     ];
+
+    let customHuds = JSON.parse(localStorage.getItem('jod_custom_huds')) || DEFAULT_CUSTOM_HUDS;
 
     function previewHudPhoto(input) {
       const file = input.files && input.files[0];
@@ -3190,7 +3367,7 @@
       if (!pendingHudFile) { showToast("Please select a Custom HUD photo!"); return; }
 
       btn.disabled = true;
-      btn.innerText = "UPLOADING TO CLOUDINARY...";
+      btn.innerText = "UPLOADING TO CLOUD...";
 
       try {
         const formData = new FormData();
@@ -3208,39 +3385,47 @@
           throw new Error(data.error?.message || "Cloudinary upload failed! Check preset.");
         }
 
-        customHuds.unshift({
-          id: Date.now(),
-          finger,
-          player,
-          device,
-          code,
-          desc,
-          img: data.secure_url
-        });
+        const newHud = {
+          id: "hud_" + Date.now(),
+          finger, player, device, code, desc,
+          img: data.secure_url,
+          createdAt: Date.now()
+        };
 
-        localStorage.setItem('jod_custom_huds', JSON.stringify(customHuds));
+        if (window._fbAddCustomHud) {
+          await window._fbAddCustomHud(newHud);
+        } else {
+          customHuds.unshift(newHud);
+          localStorage.setItem('jod_custom_huds', JSON.stringify(customHuds));
+          renderCustomHuds(currentHudFilter);
+        }
+
         pendingHudFile = null;
         document.getElementById('hudPreviewImg').classList.add('hidden');
         document.getElementById('hudPhotoInput').value = "";
         document.getElementById('hudShareCode').value = "";
         document.getElementById('hudDescription').value = "";
-        renderCustomHuds(currentHudFilter);
         closeModal('hudModal');
-        showToast(`✅ ${finger} HUD Uploaded to Cloud!`);
+        showToast(`✅ ${finger} HUD Live for All Players!`);
       } catch (err) {
         showToast("❌ " + err.message);
       } finally {
         btn.disabled = false;
-        btn.innerText = "PUBLISH CUSTOM HUD";
+        btn.innerText = "PUBLISH HUD TO ALL USERS";
       }
     }
 
-    function deleteCustomHud(hudId) {
+    async function deleteCustomHud(hudId) {
       if (!isAdminLoggedIn) return;
-      customHuds = customHuds.filter(h => h.id !== hudId);
-      localStorage.setItem('jod_custom_huds', JSON.stringify(customHuds));
-      renderCustomHuds(currentHudFilter);
-      showToast("🗑️ Custom HUD deleted!");
+      const target = customHuds.find(h => String(h.id) === String(hudId));
+      if (target && target.docId && window._fbDeleteDocByPath) {
+        await window._fbDeleteDocByPath("CUSTOM_HUDS", target.docId);
+      } else {
+        customHuds = customHuds.filter(h => String(h.id) !== String(hudId));
+        localStorage.setItem('jod_custom_huds', JSON.stringify(customHuds));
+        renderCustomHuds(currentHudFilter);
+      }
+      showToast("🗑️ Custom HUD deleted from Cloud!");
     }
 
     function copyHudCodeByIndex(idx) {
@@ -3286,7 +3471,7 @@
                 </button>
               ` : '<div style="flex:1;"></div>'}
               ${isAdminLoggedIn ? `
-                <button type="button" class="hud-admin-del-btn" onclick="deleteCustomHud(${h.id})">
+                <button type="button" class="hud-admin-del-btn" onclick="deleteCustomHud('${h.id}')">
                   <i class="fa-solid fa-trash"></i>
                 </button>
               ` : ''}
@@ -3305,7 +3490,9 @@
       document.getElementById('sSniper').innerText = data.sniper || 145;
       document.getElementById('sFree').innerText = data.free || 160;
       document.getElementById('sBtn').innerText = data.fire || data.btn || "44%";
-      document.getElementById('sDpi').innerText = data.dpi || 520;
+      const dpiVal = data.dpi || 520;
+      document.getElementById('sDpi').innerText = dpiVal;
+      document.getElementById('modalDpiGuideBox').innerHTML = buildDpiSetupGuideHtml(title, dpiVal);
       document.getElementById('sensiModal').classList.add('open');
     }
 
@@ -3371,14 +3558,12 @@
       const secretLocked = document.getElementById('secretLockedView');
       const secretUnlocked = document.getElementById('secretUnlockedView');
 
-      // Brazilian Admin Add button visibility
       const addBrazilBtn = document.getElementById('adminAddBrazilBtn');
       if (addBrazilBtn) {
         if (isAdminLoggedIn) addBrazilBtn.classList.remove('hidden');
         else addBrazilBtn.classList.add('hidden');
       }
 
-      // Update Admin FF Update Date field & summary
       const updateDateStr = getFfUpdateDateStr();
       const expiryTs = getAutoExpiryTimestamp();
       const dateInput = document.getElementById('adminFfUpdateDateInput');
@@ -3390,15 +3575,15 @@
 
       if (isAdminLoggedIn) {
         topBadge.classList.remove('hidden');
-        rowTitle.innerText = "Admin Dashboard (Active)";
-        rowSub.innerText = "Unlimited AI, Brazilian Add & post deletions";
+        rowTitle.innerText = "Admin Cloud Dashboard (Active)";
+        rowSub.innerText = "Manage VIP users, FF Update date & live posts";
         loginView.classList.add('hidden');
         activeView.classList.remove('hidden');
         if (vipToggle) vipToggle.checked = isAdminVipActive;
       } else {
         topBadge.classList.add('hidden');
         rowTitle.innerText = "Admin Control Login";
-        rowSub.innerText = "Delete posts, set FF Update date & VIP access";
+        rowSub.innerText = "Delete posts, manage VIP users & FF Update date";
         loginView.classList.remove('hidden');
         activeView.classList.add('hidden');
       }
@@ -3408,13 +3593,12 @@
       const hasValidUserPlan = userPlan && !userPlan.expired;
       const isAnyPremium = isAdminUnlimited || hasValidUserPlan;
 
-      // Update Players Tab Upload Buttons (Locked for Normal Users, Unlocked for Premium/Admin)
       const sensiUpBtn = document.getElementById('uploadSensiGateBtn');
       const hudUpBtn = document.getElementById('uploadHudGateBtn');
       if (sensiUpBtn) {
         if (isAnyPremium) {
           sensiUpBtn.classList.remove('locked-upload');
-          sensiUpBtn.innerHTML = `<i class="fa-solid fa-circle-plus"></i> Upload Your Sensi`;
+          sensiUpBtn.innerHTML = `<i class="fa-solid fa-circle-plus"></i> Upload Your Sensi (Live Cloud)`;
         } else {
           sensiUpBtn.classList.add('locked-upload');
           sensiUpBtn.innerHTML = `<i class="fa-solid fa-lock"></i> Upload Your Sensi (Premium Only)`;
@@ -3423,14 +3607,13 @@
       if (hudUpBtn) {
         if (isAnyPremium) {
           hudUpBtn.classList.remove('locked-upload');
-          hudUpBtn.innerHTML = `<i class="fa-solid fa-camera"></i> Upload Custom HUD (2/3/4/5 Finger)`;
+          hudUpBtn.innerHTML = `<i class="fa-solid fa-camera"></i> Upload Custom HUD (Live Cloud)`;
         } else {
           hudUpBtn.classList.add('locked-upload');
           hudUpBtn.innerHTML = `<i class="fa-solid fa-lock"></i> Upload Custom HUD (Premium Only)`;
         }
       }
 
-      // Update AI Coach Card status (Locked for Normal Users, Live AI Chat for Premium/Admin)
       const coachBadge = document.getElementById('aiCoachBadge');
       const coachSub = document.getElementById('aiCoachCardSub');
       if (coachBadge && coachSub) {
@@ -3465,7 +3648,7 @@
         } else {
           const used = userPlan.generatedProfiles.length;
           const max = userPlan.maxModels;
-          planTitleEl.innerText = `👑 ₹${userPlan.planPrice} PREMIUM PACK (${max} ${max === 1 ? 'Model' : 'Models'})`;
+          planTitleEl.innerText = `👑 ₹${userPlan.planPrice} CLOUD PREMIUM (${max} ${max === 1 ? 'Model' : 'Models'})`;
           planExpiryEl.innerText = `Expires: ${formatReadableDate(expiryTs)} (1 day before FF Update)`;
           slotsEl.innerText = `Used: ${used}/${max} Models`;
 
@@ -3609,10 +3792,24 @@
     syncAuthUI();
   </script>
 
-  <!-- ================= YOUR FIREBASE CONFIGURATION & AUTH ================= -->
+  <!-- ================= FIREBASE CONFIGURATION, AUTH & REAL-TIME FIRESTORE ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      getDoc,
+      getDocs,
+      addDoc,
+      deleteDoc,
+      query,
+      where,
+      orderBy,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
     import {
       getAuth,
       GoogleAuthProvider,
@@ -3631,15 +3828,177 @@
       projectId: "ff-ai-sensi-pro",
       storageBucket: "ff-ai-sensi-pro.firebasestorage.app",
       messagingSenderId: "464284596090",
-      appId: "1:464284596090:web:d9b57e4e19f23f3cab48c3",
-      measurementId: "G-WWE5SYWTX2"
+      appId: "1:464284596090:web:e82d87661399b2c4ab48c3",
+      measurementId: "G-1NN91RK3VX"
     };
 
     const app = initializeApp(firebaseConfig);
     const analytics = getAnalytics(app);
     const auth = getAuth(app);
+    const db = getFirestore(app);
 
     const ADMIN_EMAIL = "rajputns016@gmail.com";
+
+    // ==========================================
+    // 1. REAL-TIME LISTENERS (COMMUNITY, HUDS, BRAZILIAN, GLOBAL CONFIG)
+    // ==========================================
+    try {
+      // Live Global App Config (FF Update Date & Version)
+      onSnapshot(doc(db, "APP_CONFIG", "settings"), (snap) => {
+        if (snap.exists()) {
+          const cfg = snap.data();
+          if (cfg.ffUpdateDate) {
+            cloudAppConfig.ffUpdateDate = cfg.ffUpdateDate;
+            localStorage.setItem('jod_ff_next_update_date', cfg.ffUpdateDate);
+          }
+          if (cfg.latestVersion) {
+            cloudAppConfig.latestVersion = cfg.latestVersion;
+            const verEl = document.getElementById('appVersionSubText');
+            if (verEl) verEl.innerText = `Version ${LOCAL_APP_VERSION} (Cloud: ${cfg.latestVersion})`;
+          }
+          syncAdminUI();
+        }
+      });
+
+      // Live Community Sensitivity Feed
+      onSnapshot(query(collection(db, "COMMUNITY_SENSI"), orderBy("createdAt", "desc")), (snap) => {
+        const cloudItems = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+        if (cloudItems.length > 0) {
+          communitySensi = [...cloudItems, ...DEFAULT_COMMUNITY_SENSI];
+        } else {
+          communitySensi = DEFAULT_COMMUNITY_SENSI;
+        }
+        localStorage.setItem('jod_community_sensi', JSON.stringify(communitySensi));
+        renderCommunity();
+      });
+
+      // Live Custom HUDs Gallery Feed
+      onSnapshot(query(collection(db, "CUSTOM_HUDS"), orderBy("createdAt", "desc")), (snap) => {
+        const cloudHuds = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+        if (cloudHuds.length > 0) {
+          customHuds = [...cloudHuds, ...DEFAULT_CUSTOM_HUDS];
+        } else {
+          customHuds = DEFAULT_CUSTOM_HUDS;
+        }
+        localStorage.setItem('jod_custom_huds', JSON.stringify(customHuds));
+        renderCustomHuds(currentHudFilter);
+      });
+
+      // Live Brazilian Pro Sensi Feed
+      onSnapshot(query(collection(db, "BRAZILIAN_SENSI"), orderBy("createdAt", "desc")), (snap) => {
+        const cloudBrazil = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+        if (cloudBrazil.length > 0) {
+          brazilPros = [...cloudBrazil, ...DEFAULT_BRAZIL_PROS];
+        } else {
+          brazilPros = DEFAULT_BRAZIL_PROS;
+        }
+        localStorage.setItem('jod_brazil_pros', JSON.stringify(brazilPros));
+        renderBrazil();
+      });
+    } catch (err) {
+      console.warn("Realtime listener standby:", err.message);
+    }
+
+    // Cloud Write Helpers
+    window._fbAddCommunitySensi = async (postObj) => {
+      await addDoc(collection(db, "COMMUNITY_SENSI"), postObj);
+    };
+
+    window._fbAddCustomHud = async (hudObj) => {
+      await addDoc(collection(db, "CUSTOM_HUDS"), hudObj);
+    };
+
+    window._fbAddBrazilDoc = async (brObj) => {
+      await addDoc(collection(db, "BRAZILIAN_SENSI"), brObj);
+    };
+
+    window._fbDeleteDocByPath = async (colName, docId) => {
+      await deleteDoc(doc(db, colName, docId));
+    };
+
+    window._fbSaveGlobalConfig = async (cfgObj) => {
+      await setDoc(doc(db, "APP_CONFIG", "settings"), {
+        ...cfgObj,
+        updatedAt: new Date().toISOString()
+      }, { merge: true });
+    };
+
+    // Admin Grant / Revoke VIP Plan by Email in 'USER' collection
+    window._fbAdminUpdateUserPlan = async (targetEmail, maxModels) => {
+      try {
+        const q = query(collection(db, "USER"), where("emailLower", "==", targetEmail));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          showToast("❌ Is email se koi user abhi login nahi hua hai!");
+          return;
+        }
+        const userDoc = snap.docs[0];
+        if (maxModels === 0) {
+          await setDoc(doc(db, "USER", userDoc.id), {
+            isPremium: false,
+            planType: "free",
+            vipPlan: null
+          }, { merge: true });
+          showToast(`🗑️ ${targetEmail} ka VIP plan hata diya gaya!`);
+        } else {
+          const newPlan = {
+            planPrice: maxModels === 1 ? 9 : 15,
+            maxModels: maxModels,
+            generatedProfiles: [],
+            activatedAt: Date.now()
+          };
+          await setDoc(doc(db, "USER", userDoc.id), {
+            isPremium: true,
+            planType: `${newPlan.planPrice}_pack`,
+            vipPlan: newPlan
+          }, { merge: true });
+          showToast(`✅ ${targetEmail} ko ₹${newPlan.planPrice} VIP Plan mil gaya!`);
+        }
+      } catch (e) {
+        showToast("❌ Error: " + e.message);
+      }
+    };
+
+    // ==========================================
+    // 2. USER PROFILE & VIP PLAN CLOUD SYNC ('USER' COLLECTION)
+    // ==========================================
+    window._fbSyncUserDoc = async (extraData = {}) => {
+      const user = auth.currentUser;
+      if (!user) return;
+      try {
+        const emailStr = user.email || "";
+        await setDoc(doc(db, "USER", user.uid), {
+          uid: user.uid,
+          name: user.displayName || emailStr.split('@')[0] || "JOD Player",
+          email: emailStr,
+          emailLower: emailStr.toLowerCase(),
+          lastActive: new Date().toISOString(),
+          ...extraData
+        }, { merge: true });
+      } catch (e) {
+        console.warn("Firestore sync note:", e.message);
+      }
+    };
+
+    // Live listener on logged-in user's own 'USER' document so Admin VIP changes reflect immediately
+    let unsubscribeUserDoc = null;
+    function watchUserDocFromFirestore(uid) {
+      if (unsubscribeUserDoc) unsubscribeUserDoc();
+      unsubscribeUserDoc = onSnapshot(doc(db, "USER", uid), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (data.isPremium === false) {
+          localStorage.removeItem('jod_user_vip_plan');
+          syncAdminUI();
+        } else if (data.vipPlan && data.vipPlan.maxModels) {
+          localStorage.setItem('jod_user_vip_plan', JSON.stringify(data.vipPlan));
+          syncAdminUI();
+        }
+        if (data.savedCalcProfile) {
+          localStorage.setItem('jod_saved_calc_profile', JSON.stringify(data.savedCalcProfile));
+        }
+      });
+    }
 
     async function verifyAdminClaim(user) {
       if (!user) return false;
@@ -3654,18 +4013,24 @@
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         const providerId = user.providerData[0]?.providerId || "Firebase";
+        const providerLabel = providerId.includes("google") ? "Google" : (providerId.includes("apple") ? "Apple" : "Email");
         localStorage.setItem('jod_user_session', JSON.stringify({
           name: user.displayName || user.email?.split('@')[0] || "JOD Player",
           email: user.email || "",
-          provider: providerId.includes("google") ? "Google" : (providerId.includes("apple") ? "Apple" : "Email")
+          provider: providerLabel
         }));
         syncAuthUI();
+
+        await window._fbSyncUserDoc({ provider: providerLabel });
+        watchUserDocFromFirestore(user.uid);
 
         if (await verifyAdminClaim(user)) {
           isAdminLoggedIn = true;
           isAdminVipActive = true;
           syncAdminUI();
         }
+      } else {
+        if (unsubscribeUserDoc) unsubscribeUserDoc();
       }
     });
 
@@ -3682,6 +4047,7 @@
           provider: providerName
         }));
         syncAuthUI();
+        await window._fbSyncUserDoc({ provider: providerName });
 
         if (await verifyAdminClaim(u)) {
           isAdminLoggedIn = true;
@@ -3712,6 +4078,10 @@
           provider: "Email"
         }));
         syncAuthUI();
+        await window._fbSyncUserDoc({
+          name: displayName || u.displayName || email.split('@')[0],
+          provider: "Email"
+        });
 
         if (await verifyAdminClaim(u)) {
           isAdminLoggedIn = true;
@@ -3740,9 +4110,10 @@
 
         isAdminLoggedIn = true;
         isAdminVipActive = true;
+        await window._fbSyncUserDoc({ role: "admin" });
         syncAdminUI();
         closeModal('adminModal');
-        showToast("🛡️ Admin Login Successful!");
+        showToast("🛡️ Admin Cloud Login Successful!");
       } catch (err) {
         showToast("❌ Admin Login Error: " + err.message);
       }
