@@ -1153,7 +1153,7 @@
   <div id="app-container">
     <header class="app-header">
       <h1>JOD. <span>MATRIX</span></h1>
-      <p>Custom Sensi Calculator &amp; 115+ Verified Devices</p>
+      <p>OB56 Updated Sensi &amp; 150+ Devices (Auto AI)</p>
       <div class="header-badges">
         <div id="cloudSyncBadge" class="cloud-live-pill">☁️ CLOUD LIVE</div>
         <div id="adminActiveBadge" class="admin-top-pill hidden">🛡️ ADMIN MODE ACTIVE</div>
@@ -1705,7 +1705,7 @@
             <div class="setting-icon"><i class="fa-solid fa-rotate"></i></div>
             <div class="setting-text">
               <h4>Check Update</h4>
-              <p id="appVersionSubText">Version v2.5 (Cloud Connected)</p>
+              <p id="appVersionSubText">Version v3.0 OB56 (Cloud Connected)</p>
             </div>
           </div>
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
@@ -2048,7 +2048,7 @@
     const CLOUDINARY_CLOUD_NAME = "kem3besd";
     const CLOUDINARY_UPLOAD_PRESET = "FF AI SENSI PRO";
     const GEMINI_AI_API_KEY = "AQ.Ab8RN6JctgrdhGGQmdlzfK4HhFR_1wB5IDjKmIqO1e959NBZDA";
-    const LOCAL_APP_VERSION = "v2.5";
+    const LOCAL_APP_VERSION = "v3.0 (OB56)";
 
     // Admin & Plan State
     let isAdminLoggedIn = false;
@@ -2210,86 +2210,132 @@
     // 115+ VERIFIED MULTI-BRAND PHONE DATABASE
     // ==========================================
     const PHONE_DATABASE = [
-      // Vivo
+      // Vivo (including T5x, T4 series, V50, X200)
+      { brand: "Vivo", model: "Vivo T5x 5G", processor: "MediaTek Dimensity 7300 / Snapdragon 7s Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo T5 5G", processor: "MediaTek Dimensity 7400", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "funtouch" },
       { brand: "Vivo", model: "Vivo T4 Ultra", processor: "MediaTek Dimensity 9300+", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo T4x 5G", processor: "MediaTek Dimensity 7300", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android15", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo T4 5G", processor: "Qualcomm Snapdragon 7s Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "funtouch" },
       { brand: "Vivo", model: "Vivo T3 Ultra", processor: "MediaTek Dimensity 9200+", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
       { brand: "Vivo", model: "Vivo T3 Pro 5G", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
       { brand: "Vivo", model: "Vivo T3 5G", processor: "MediaTek Dimensity 7200", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
       { brand: "Vivo", model: "Vivo T3x 5G", processor: "Qualcomm Snapdragon 6 Gen 1", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "funtouch" },
       { brand: "Vivo", model: "Vivo T2 Pro 5G", processor: "MediaTek Dimensity 7200", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo V50 Pro 5G", processor: "MediaTek Dimensity 9300", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo V50 5G", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "funtouch" },
       { brand: "Vivo", model: "Vivo V40 Pro", processor: "MediaTek Dimensity 9200+", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
       { brand: "Vivo", model: "Vivo V40 5G", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
       { brand: "Vivo", model: "Vivo V30 Pro", processor: "MediaTek Dimensity 8200", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo X200 Pro", processor: "MediaTek Dimensity 9400", tier: "flagship", defaultRam: 16, suggestedHz: 120, os: "android15", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo X200 5G", processor: "MediaTek Dimensity 9400", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "funtouch" },
       { brand: "Vivo", model: "Vivo X100 Pro", processor: "MediaTek Dimensity 9300", tier: "flagship", defaultRam: 16, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "Vivo", model: "Vivo Y300 5G", processor: "Qualcomm Snapdragon 4 Gen 2", tier: "entry", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
       { brand: "Vivo", model: "Vivo Y28 5G", processor: "MediaTek Dimensity 6020", tier: "entry", defaultRam: 6, suggestedHz: 90, os: "android14", ui: "funtouch" },
 
+      // Realme (including Realme 15 series, 14 series, GT 7 Pro)
+      { brand: "Realme", model: "Realme 15 Pro+ 5G", processor: "Qualcomm Snapdragon 7 Gen 4", tier: "upper_mid", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "oxygen" },
+      { brand: "Realme", model: "Realme 15 Pro 5G", processor: "Qualcomm Snapdragon 7s Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "oxygen" },
+      { brand: "Realme", model: "Realme 15 5G", processor: "MediaTek Dimensity 7300+", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "oxygen" },
+      { brand: "Realme", model: "Realme 15x 5G", processor: "MediaTek Dimensity 6300+", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android15", ui: "oxygen" },
+      { brand: "Realme", model: "Realme 14 Pro+ 5G", processor: "Qualcomm Snapdragon 7s Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "oxygen" },
+      { brand: "Realme", model: "Realme 14 Pro 5G", processor: "MediaTek Dimensity 7300 Energy", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "oxygen" },
+      { brand: "Realme", model: "Realme 14x 5G", processor: "MediaTek Dimensity 6300", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "Realme", model: "Realme GT 7 Pro", processor: "Qualcomm Snapdragon 8 Elite", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "oxygen" },
+      { brand: "Realme", model: "Realme GT 6", processor: "Qualcomm Snapdragon 8s Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "Realme", model: "Realme GT 6T", processor: "Qualcomm Snapdragon 7+ Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "Realme", model: "Realme 13 Pro+ 5G", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "Realme", model: "Realme 12 Pro 5G", processor: "Qualcomm Snapdragon 6 Gen 1", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "Realme", model: "Realme 12x 5G", processor: "MediaTek Dimensity 6100+", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "Realme", model: "Realme Narzo 80 Pro 5G", processor: "MediaTek Dimensity 7400", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "oxygen" },
+      { brand: "Realme", model: "Realme Narzo 70 Turbo 5G", processor: "MediaTek Dimensity 7300 Energy", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "Realme", model: "Realme Narzo 70 Pro 5G", processor: "MediaTek Dimensity 7050", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "Realme", model: "Realme Narzo 60x 5G", processor: "MediaTek Dimensity 6100+", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android13", ui: "oxygen" },
+      { brand: "Realme", model: "Realme C67 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 4, suggestedHz: 120, os: "android13", ui: "oxygen" },
+
       // iQOO
+      { brand: "iQOO", model: "iQOO Neo 10R 5G", processor: "Qualcomm Snapdragon 8s Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 144, os: "android15", ui: "funtouch" },
       { brand: "iQOO", model: "iQOO 13 5G", processor: "Qualcomm Snapdragon 8 Elite", tier: "flagship", defaultRam: 12, suggestedHz: 144, os: "android15", ui: "funtouch" },
       { brand: "iQOO", model: "iQOO 12 5G", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 144, os: "android14", ui: "funtouch" },
       { brand: "iQOO", model: "iQOO Neo 9 Pro", processor: "Qualcomm Snapdragon 8 Gen 2", tier: "flagship", defaultRam: 8, suggestedHz: 144, os: "android14", ui: "funtouch" },
       { brand: "iQOO", model: "iQOO Neo 7 Pro", processor: "Qualcomm Snapdragon 8+ Gen 1", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
+      { brand: "iQOO", model: "iQOO Z10 5G", processor: "Qualcomm Snapdragon 7s Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "funtouch" },
+      { brand: "iQOO", model: "iQOO Z10x 5G", processor: "MediaTek Dimensity 7300", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android15", ui: "funtouch" },
       { brand: "iQOO", model: "iQOO Z9s Pro 5G", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
       { brand: "iQOO", model: "iQOO Z9 5G", processor: "MediaTek Dimensity 7200", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
       { brand: "iQOO", model: "iQOO Z9x 5G", processor: "Qualcomm Snapdragon 6 Gen 1", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "funtouch" },
       { brand: "iQOO", model: "iQOO Z7 Pro 5G", processor: "MediaTek Dimensity 7200", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "funtouch" },
 
       // Redmi & Xiaomi
+      { brand: "Redmi", model: "Redmi Note 15 Pro+ 5G", processor: "Qualcomm Snapdragon 7s Gen 4", tier: "upper_mid", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "hyperos" },
       { brand: "Redmi", model: "Redmi Note 14 Pro+ 5G", processor: "Qualcomm Snapdragon 7s Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
+      { brand: "Redmi", model: "Redmi Note 14 Pro 5G", processor: "MediaTek Dimensity 7300 Ultra", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
+      { brand: "Redmi", model: "Redmi Note 14 5G", processor: "MediaTek Dimensity 7025 Ultra", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "hyperos" },
       { brand: "Redmi", model: "Redmi Note 13 Pro+ 5G", processor: "MediaTek Dimensity 7200-Ultra", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
       { brand: "Redmi", model: "Redmi Note 13 Pro 5G", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
       { brand: "Redmi", model: "Redmi Note 13 5G", processor: "MediaTek Dimensity 6080", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "hyperos" },
       { brand: "Redmi", model: "Redmi Note 13 4G", processor: "Qualcomm Snapdragon 685", tier: "entry", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "hyperos" },
       { brand: "Redmi", model: "Redmi Note 12 5G", processor: "Qualcomm Snapdragon 4 Gen 1", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android13", ui: "hyperos" },
+      { brand: "Redmi", model: "Redmi 14C 5G", processor: "Qualcomm Snapdragon 4 Gen 2", tier: "entry", defaultRam: 4, suggestedHz: 120, os: "android14", ui: "hyperos" },
       { brand: "Redmi", model: "Redmi 13C 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 4, suggestedHz: 90, os: "android14", ui: "hyperos" },
       { brand: "Redmi", model: "Redmi 12 5G", processor: "Qualcomm Snapdragon 4 Gen 2", tier: "mid", defaultRam: 6, suggestedHz: 90, os: "android14", ui: "hyperos" },
+      { brand: "Xiaomi", model: "Xiaomi 15 Ultra", processor: "Qualcomm Snapdragon 8 Elite", tier: "flagship", defaultRam: 16, suggestedHz: 120, os: "android15", ui: "hyperos" },
+      { brand: "Xiaomi", model: "Xiaomi 15", processor: "Qualcomm Snapdragon 8 Elite", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "hyperos" },
       { brand: "Xiaomi", model: "Xiaomi 14", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "hyperos" },
       { brand: "Xiaomi", model: "Xiaomi 14 CIVI", processor: "Qualcomm Snapdragon 8s Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
 
       // POCO
+      { brand: "POCO", model: "POCO X7 Pro 5G", processor: "MediaTek Dimensity 8400 Ultra", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "hyperos" },
+      { brand: "POCO", model: "POCO X7 5G", processor: "MediaTek Dimensity 7300 Ultra", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
+      { brand: "POCO", model: "POCO F7 Pro 5G", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "hyperos" },
       { brand: "POCO", model: "POCO F6 5G", processor: "Qualcomm Snapdragon 8s Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
       { brand: "POCO", model: "POCO X6 Pro 5G", processor: "MediaTek Dimensity 8300-Ultra", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
       { brand: "POCO", model: "POCO X6 5G", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "hyperos" },
+      { brand: "POCO", model: "POCO M7 Pro 5G", processor: "MediaTek Dimensity 7025 Ultra", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "hyperos" },
       { brand: "POCO", model: "POCO M6 Pro 5G", processor: "Qualcomm Snapdragon 4 Gen 2", tier: "mid", defaultRam: 6, suggestedHz: 90, os: "android14", ui: "hyperos" },
+      { brand: "POCO", model: "POCO C75 5G", processor: "Qualcomm Snapdragon 4s Gen 2", tier: "entry", defaultRam: 4, suggestedHz: 120, os: "android14", ui: "hyperos" },
       { brand: "POCO", model: "POCO C65", processor: "MediaTek Helio G85", tier: "entry", defaultRam: 4, suggestedHz: 90, os: "android13", ui: "hyperos" },
 
       // Samsung
+      { brand: "Samsung", model: "Samsung Galaxy S25 Ultra", processor: "Qualcomm Snapdragon 8 Elite", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "oneui" },
+      { brand: "Samsung", model: "Samsung Galaxy S25+", processor: "Qualcomm Snapdragon 8 Elite", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "oneui" },
+      { brand: "Samsung", model: "Samsung Galaxy S25", processor: "Qualcomm Snapdragon 8 Elite", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "oneui" },
       { brand: "Samsung", model: "Samsung Galaxy S24 Ultra", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "oneui" },
       { brand: "Samsung", model: "Samsung Galaxy S23 Ultra", processor: "Qualcomm Snapdragon 8 Gen 2", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android14", ui: "oneui" },
       { brand: "Samsung", model: "Samsung Galaxy S23 FE", processor: "Samsung Exynos 2200", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oneui" },
+      { brand: "Samsung", model: "Samsung Galaxy A56 5G", processor: "Samsung Exynos 1580", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "oneui" },
       { brand: "Samsung", model: "Samsung Galaxy A55 5G", processor: "Samsung Exynos 1480", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oneui" },
+      { brand: "Samsung", model: "Samsung Galaxy A36 5G", processor: "Qualcomm Snapdragon 6 Gen 3", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "oneui" },
       { brand: "Samsung", model: "Samsung Galaxy A35 5G", processor: "Samsung Exynos 1380", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oneui" },
       { brand: "Samsung", model: "Samsung Galaxy M35 5G", processor: "Samsung Exynos 1380", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "oneui" },
       { brand: "Samsung", model: "Samsung Galaxy M34 5G", processor: "Samsung Exynos 1280", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "oneui" },
+      { brand: "Samsung", model: "Samsung Galaxy A16 5G", processor: "MediaTek Dimensity 6300", tier: "entry", defaultRam: 6, suggestedHz: 90, os: "android14", ui: "oneui" },
       { brand: "Samsung", model: "Samsung Galaxy A15 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 6, suggestedHz: 90, os: "android14", ui: "oneui" },
       { brand: "Samsung", model: "Samsung Galaxy F15 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 4, suggestedHz: 90, os: "android14", ui: "oneui" },
 
-      // Realme
-      { brand: "Realme", model: "Realme GT 6", processor: "Qualcomm Snapdragon 8s Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android14", ui: "oxygen" },
-      { brand: "Realme", model: "Realme GT 6T", processor: "Qualcomm Snapdragon 7+ Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
-      { brand: "Realme", model: "Realme 13 Pro+ 5G", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
-      { brand: "Realme", model: "Realme 12 Pro 5G", processor: "Qualcomm Snapdragon 6 Gen 1", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
-      { brand: "Realme", model: "Realme 12x 5G", processor: "MediaTek Dimensity 6100+", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "oxygen" },
-      { brand: "Realme", model: "Realme Narzo 70 Pro 5G", processor: "MediaTek Dimensity 7050", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
-      { brand: "Realme", model: "Realme Narzo 60x 5G", processor: "MediaTek Dimensity 6100+", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android13", ui: "oxygen" },
-      { brand: "Realme", model: "Realme C67 5G", processor: "MediaTek Dimensity 6100+", tier: "entry", defaultRam: 4, suggestedHz: 120, os: "android13", ui: "oxygen" },
-
       // OnePlus
+      { brand: "OnePlus", model: "OnePlus 13R", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "oxygen" },
       { brand: "OnePlus", model: "OnePlus 13", processor: "Qualcomm Snapdragon 8 Elite", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "oxygen" },
       { brand: "OnePlus", model: "OnePlus 12", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android14", ui: "oxygen" },
       { brand: "OnePlus", model: "OnePlus 12R", processor: "Qualcomm Snapdragon 8 Gen 2", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "OnePlus", model: "OnePlus Nord 5", processor: "Qualcomm Snapdragon 8s Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "oxygen" },
       { brand: "OnePlus", model: "OnePlus Nord 4", processor: "Qualcomm Snapdragon 7+ Gen 3", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "OnePlus", model: "OnePlus Nord CE 5", processor: "MediaTek Dimensity 8350", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "oxygen" },
       { brand: "OnePlus", model: "OnePlus Nord CE 4", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
       { brand: "OnePlus", model: "OnePlus Nord CE 4 Lite", processor: "Qualcomm Snapdragon 695", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
       { brand: "OnePlus", model: "OnePlus Nord CE 3 Lite", processor: "Qualcomm Snapdragon 695", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android13", ui: "oxygen" },
 
       // OPPO
+      { brand: "OPPO", model: "OPPO Reno 13 Pro 5G", processor: "MediaTek Dimensity 8350", tier: "upper_mid", defaultRam: 12, suggestedHz: 120, os: "android15", ui: "oxygen" },
+      { brand: "OPPO", model: "OPPO Reno 13 5G", processor: "MediaTek Dimensity 8350", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "oxygen" },
       { brand: "OPPO", model: "OPPO Reno 12 Pro 5G", processor: "MediaTek Dimensity 7300-Energy", tier: "upper_mid", defaultRam: 12, suggestedHz: 120, os: "android14", ui: "oxygen" },
       { brand: "OPPO", model: "OPPO Reno 11 5G", processor: "MediaTek Dimensity 7050", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
+      { brand: "OPPO", model: "OPPO F29 Pro 5G", processor: "MediaTek Dimensity 7300 Energy", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "oxygen" },
       { brand: "OPPO", model: "OPPO F27 Pro+ 5G", processor: "MediaTek Dimensity 7050", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "oxygen" },
       { brand: "OPPO", model: "OPPO K12x 5G", processor: "MediaTek Dimensity 6300", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "oxygen" },
       { brand: "OPPO", model: "OPPO A59 5G", processor: "MediaTek Dimensity 6020", tier: "entry", defaultRam: 4, suggestedHz: 90, os: "android13", ui: "oxygen" },
 
       // Motorola
+      { brand: "Motorola", model: "Motorola Edge 60 Pro", processor: "MediaTek Dimensity 8350 Extreme", tier: "flagship", defaultRam: 12, suggestedHz: 144, os: "android15", ui: "stock" },
       { brand: "Motorola", model: "Motorola Edge 50 Pro", processor: "Qualcomm Snapdragon 7 Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 144, os: "android14", ui: "stock" },
       { brand: "Motorola", model: "Motorola Edge 50 Fusion", processor: "Qualcomm Snapdragon 7s Gen 2", tier: "upper_mid", defaultRam: 8, suggestedHz: 144, os: "android14", ui: "stock" },
       { brand: "Motorola", model: "Moto G85 5G", processor: "Qualcomm Snapdragon 6s Gen 3", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
@@ -2297,23 +2343,31 @@
       { brand: "Motorola", model: "Moto G34 5G", processor: "Qualcomm Snapdragon 695", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
 
       // Nothing
+      { brand: "Nothing", model: "Nothing Phone (3a) Pro", processor: "Qualcomm Snapdragon 7s Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "stock" },
+      { brand: "Nothing", model: "Nothing Phone (3a)", processor: "Qualcomm Snapdragon 7s Gen 3", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "stock" },
       { brand: "Nothing", model: "Nothing Phone (2)", processor: "Qualcomm Snapdragon 8+ Gen 1", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android14", ui: "stock" },
       { brand: "Nothing", model: "Nothing Phone (2a)", processor: "MediaTek Dimensity 7200 Pro", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
+      { brand: "Nothing", model: "CMF Phone 2 Pro", processor: "MediaTek Dimensity 7300 Pro", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "stock" },
       { brand: "Nothing", model: "CMF Phone 1", processor: "MediaTek Dimensity 7300", tier: "mid", defaultRam: 6, suggestedHz: 120, os: "android14", ui: "stock" },
 
       // Infinix & Tecno
+      { brand: "Infinix", model: "Infinix GT 30 Pro", processor: "MediaTek Dimensity 8350 Ultimate", tier: "upper_mid", defaultRam: 8, suggestedHz: 144, os: "android15", ui: "stock" },
       { brand: "Infinix", model: "Infinix GT 20 Pro", processor: "MediaTek Dimensity 8200 Ultimate", tier: "upper_mid", defaultRam: 8, suggestedHz: 144, os: "android14", ui: "stock" },
+      { brand: "Infinix", model: "Infinix Note 50 Pro 5G", processor: "MediaTek Dimensity 7300", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "stock" },
       { brand: "Infinix", model: "Infinix Note 40 Pro 5G", processor: "MediaTek Dimensity 7020", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
       { brand: "Infinix", model: "Infinix Hot 40i", processor: "Unisoc T606", tier: "entry", defaultRam: 4, suggestedHz: 90, os: "android13", ui: "stock" },
+      { brand: "Tecno", model: "Tecno Pova 7 Pro 5G", processor: "MediaTek Dimensity 7300", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "stock" },
       { brand: "Tecno", model: "Tecno Pova 6 Pro 5G", processor: "MediaTek Dimensity 6080", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
       { brand: "Tecno", model: "Tecno Camon 30 5G", processor: "MediaTek Dimensity 7020", tier: "mid", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
       { brand: "Tecno", model: "Tecno Spark 20C", processor: "MediaTek Helio G36", tier: "entry", defaultRam: 4, suggestedHz: 90, os: "android13", ui: "stock" },
 
       // Asus ROG
+      { brand: "Asus", model: "Asus ROG Phone 9 Pro", processor: "Qualcomm Snapdragon 8 Elite", tier: "flagship", defaultRam: 16, suggestedHz: 144, os: "android15", ui: "stock" },
       { brand: "Asus", model: "Asus ROG Phone 8 Pro", processor: "Qualcomm Snapdragon 8 Gen 3", tier: "flagship", defaultRam: 16, suggestedHz: 144, os: "android14", ui: "stock" },
       { brand: "Asus", model: "Asus ROG Phone 7 Ultimate", processor: "Qualcomm Snapdragon 8 Gen 2", tier: "flagship", defaultRam: 16, suggestedHz: 144, os: "android14", ui: "stock" },
 
       // Google Pixel
+      { brand: "Google Pixel", model: "Google Pixel 9a", processor: "Google Tensor G4", tier: "upper_mid", defaultRam: 8, suggestedHz: 120, os: "android15", ui: "stock" },
       { brand: "Google Pixel", model: "Google Pixel 9 Pro XL", processor: "Google Tensor G4", tier: "flagship", defaultRam: 16, suggestedHz: 120, os: "android15", ui: "stock" },
       { brand: "Google Pixel", model: "Google Pixel 8 Pro", processor: "Google Tensor G3", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "android14", ui: "stock" },
       { brand: "Google Pixel", model: "Google Pixel 8a", processor: "Google Tensor G3", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "android14", ui: "stock" },
@@ -2326,6 +2380,7 @@
       { brand: "Apple iPhone", model: "iPhone 17 Pro Max", processor: "Apple A19 Pro", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "ios", ui: "ios_ui" },
       { brand: "Apple iPhone", model: "iPhone 17 Pro", processor: "Apple A19 Pro", tier: "flagship", defaultRam: 12, suggestedHz: 120, os: "ios", ui: "ios_ui" },
       { brand: "Apple iPhone", model: "iPhone 17", processor: "Apple A19", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "ios", ui: "ios_ui" },
+      { brand: "Apple iPhone", model: "iPhone 16e", processor: "Apple A18", tier: "upper_mid", defaultRam: 8, suggestedHz: 60, os: "ios", ui: "ios_ui" },
       { brand: "Apple iPhone", model: "iPhone 16 Pro Max", processor: "Apple A18 Pro", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "ios", ui: "ios_ui" },
       { brand: "Apple iPhone", model: "iPhone 16 Pro", processor: "Apple A18 Pro", tier: "flagship", defaultRam: 8, suggestedHz: 120, os: "ios", ui: "ios_ui" },
       { brand: "Apple iPhone", model: "iPhone 16", processor: "Apple A18", tier: "flagship", defaultRam: 8, suggestedHz: 60, os: "ios", ui: "ios_ui" },
@@ -2974,8 +3029,9 @@
       if (params.ram <= 4) base += 4;
       else if (params.ram >= 12) base -= 2;
 
-      const gameAdjustMap = { ff_max: 2, ff_standard: 0, ff_india: 1, ff_regional: 0 };
-      base += (gameAdjustMap[params.game] ?? 0);
+      // OB56 Update Calibration
+      const gameAdjustMap = { ff_max: 5, ff_standard: 3, ff_india: 4, ff_regional: 3 };
+      base += (gameAdjustMap[params.game] ?? 3);
 
       const styleAdjustMap = { one: 9, drag: 4, balanced: -4 };
       base += (styleAdjustMap[params.style] ?? 0);
